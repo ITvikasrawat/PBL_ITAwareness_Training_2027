@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PBL Annual Awareness Training 2027 | Interactive Presentation</title>
+  <style>
+    /* ============================================================
+       PBL AWARENESS PRESENTATION DECK — JAN-2027
+       Primary: 1280x1024 (5:4 Projector) | Secondary: 1920x1080
+       100% Offline Ready • Zero External CDN Dependencies
+    ============================================================ */
+    :root {
+      --navy: #0b1f4b;
+      --navy-2: #1e3a8a;
+      --royal: #1d4ed8;
+      --violet: #6d28d9;
+      --gold: #d97706;
+      --gold-light: #fde68a;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --ok-bdr: #6ee7b7;
+      --bad: #dc2626;
+      --bad-soft: #fef2f2;
+      --bad-bdr: #fca5a5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-bdr: #fcd34d;
+
+      --slide-bg: #ffffff;
+      --surface: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #334155;
+      --soft: #64748b;
+      --border: #cbd5e1;
+      --stage-bg: #081229;
+      --hud-h: 54px;
+    }
+
+    body.proj-dark {
+      --slide-bg: #0f172a;
+      --surface: #1e293b;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --border: #334155;
+      --ok-soft: rgba(5, 150, 105, 0.16);
+      --bad-soft: rgba(220, 38, 38, 0.16);
+      --warn-soft: rgba(217, 119, 6, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--stage-bg); color: var(--text); }
+
+    /* ---------- STAGE & SLIDES ---------- */
+    .deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+
+    .slide {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      background: var(--slide-bg);
+      padding: 36px 52px calc(var(--hud-h) + 22px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      opacity: 0; pointer-events: none;
+      transform: translateX(42px) scale(0.99);
+      transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); z-index: 2; }
+    .slide.prev { opacity: 0; transform: translateX(-42px) scale(0.99); }
+
+    /* Dark Hero / Section Divider Slides */
+    .slide.dark {
+      background: radial-gradient(circle at 85% 18%, #1e3a8a 0%, #0b1f4b 52%, #061028 100%);
+      color: #ffffff;
+    }
+    .slide.dark::before {
+      content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+      border: 60px solid rgba(255,255,255,0.03); right: -160px; bottom: -180px; pointer-events: none;
+    }
+    .slide.divider-violet { background: radial-gradient(circle at 82% 20%, #6d28d9 0%, #1e1b4b 58%, #0b0a21 100%); }
+    .slide.divider-green  { background: radial-gradient(circle at 82% 20%, #047857 0%, #064e3b 58%, #032119 100%); }
+    .slide.divider-red    { background: radial-gradient(circle at 82% 20%, #b91c1c 0%, #450a0a 62%, #1d0404 100%); }
+
+    /* Slide Header */
+    .s-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 18px;
+      border-bottom: 3px solid var(--border); padding-bottom: 14px; flex-shrink: 0;
+    }
+    .s-eyebrow {
+      display: inline-block; font-size: 13px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 1.2px; color: var(--royal); margin-bottom: 5px;
+    }
+    body.proj-dark .s-eyebrow { color: #93c5fd; }
+    .s-title { font-size: 38px; font-weight: 900; color: var(--text); letter-spacing: -0.6px; line-height: 1.12; }
+    .s-badge {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px; border-radius: 99px;
+      background: #eff6ff; border: 2px solid #bfdbfe; color: #1e3a8a;
+      font-size: 13px; font-weight: 800; white-space: nowrap; flex-shrink: 0; margin-top: 6px;
+    }
+    body.proj-dark .s-badge { background: rgba(37,99,235,0.22); border-color: #3b82f6; color: #dbeafe; }
+
+    .s-body {
+      flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center;
+      padding: 18px 0 6px; gap: 18px;
+    }
+
+    /* ---------- COVER SLIDE ---------- */
+    .cover-wrap { flex: 1; display: grid; grid-template-columns: 1.28fr 0.72fr; align-items: center; gap: 40px; }
+    .cover-logo-row { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .cover-logo-box { background: #fff; padding: 8px 14px; border-radius: 12px; display: inline-flex; align-items: center; }
+    .cover-logo-box img { height: 48px; width: auto; }
+    .cover-brand-txt { font-size: 16px; font-weight: 800; color: #fde68a; letter-spacing: 1px; text-transform: uppercase; }
+    .cover-title { font-size: 56px; font-weight: 900; line-height: 1.08; letter-spacing: -1px; margin-bottom: 18px; }
+    .cover-title span { color: #60a5fa; }
+    .cover-sub { font-size: 22px; line-height: 1.45; color: rgba(255,255,255,0.88); max-width: 720px; margin-bottom: 26px; font-weight: 500; }
+    .cover-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .c-chip { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.28); color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 14px; font-weight: 800; }
+
+    .cover-seal-panel { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+    .iso-big-seal {
+      width: 240px; height: 240px; border-radius: 50%;
+      background: linear-gradient(145deg, #1e3a8a, #0b1f4b);
+      border: 7px solid #f59e0b; outline: 3px solid rgba(255,255,255,0.35); outline-offset: -16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.45);
+    }
+    .iso-big-seal .k { font-size: 18px; font-weight: 800; color: #fde68a; letter-spacing: 2px; }
+    .iso-big-seal .v { font-size: 32px; font-weight: 900; color: #fff; margin: 4px 0; }
+    .iso-big-seal .s { font-size: 13px; font-weight: 800; color: #bfdbfe; letter-spacing: 1.4px; text-transform: uppercase; }
+    .cover-cert-by { font-size: 15px; color: rgba(255,255,255,0.88); font-weight: 600; line-height: 1.45; }
+    .cover-cert-by strong { color: #fde68a; display: block; font-size: 17px; }
+    .cover-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.18); padding-top: 14px;
+      font-size: 15px; color: rgba(255,255,255,0.82); font-weight: 600;
+    }
+
+    /* ---------- DIVIDER SLIDES ---------- */
+    .div-center { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 980px; }
+    .div-num { font-size: 22px; font-weight: 900; color: #fde68a; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
+    .div-title { font-size: 62px; font-weight: 900; line-height: 1.08; letter-spacing: -1px; margin-bottom: 18px; }
+    .div-desc { font-size: 24px; color: rgba(255,255,255,0.85); line-height: 1.45; max-width: 780px; font-weight: 500; }
+
+    /* ---------- GRIDS & CARDS ---------- */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: stretch; }
+
+    .p-card {
+      background: var(--card-bg); border: 2px solid var(--border); border-radius: 18px;
+      padding: 24px 26px; display: flex; flex-direction: column; justify-content: center;
+      box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.2);
+    }
+    .p-card.ok { background: var(--ok-soft); border-color: var(--ok-bdr); border-left: 8px solid var(--ok); }
+    .p-card.bad { background: var(--bad-soft); border-color: var(--bad-bdr); border-left: 8px solid var(--bad); }
+    .p-card.warn { background: var(--warn-soft); border-color: var(--warn-bdr); border-left: 8px solid var(--warn); }
+    .p-card.navy { background: var(--navy); border-color: var(--navy-2); color: #fff; }
+    .p-card.interactive { cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    .p-card.interactive:hover { transform: translateY(-4px); border-color: var(--royal); }
+
+    .big-icon { font-size: 46px; line-height: 1; margin-bottom: 14px; }
+    .card-h { font-size: 24px; font-weight: 900; color: var(--text); margin-bottom: 10px; line-height: 1.2; }
+    .p-card.navy .card-h { color: #fff; }
+    .card-p { font-size: 18px; color: var(--muted); line-height: 1.48; font-weight: 500; }
+    .p-card.navy .card-p { color: rgba(255,255,255,0.86); }
+    .big-list { list-style: none; display: flex; flex-direction: column; gap: 13px; font-size: 19px; font-weight: 600; color: var(--text); }
+    .big-list li { display: flex; align-items: flex-start; gap: 11px; line-height: 1.38; }
+
+    /* Stat strip */
+    .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .stat-box { background: var(--surface); border: 2px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; }
+    .stat-box strong { display: block; font-size: 38px; font-weight: 900; color: var(--royal); line-height: 1.1; }
+    body.proj-dark .stat-box strong { color: #60a5fa; }
+    .stat-box span { display: block; font-size: 13px; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
+
+    /* Country Flag Cards (Slide 3) */
+    .eu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .eu-card { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 20px; text-align: center; }
+    .eu-code {
+      width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: #fff; background: var(--navy-2);
+    }
+    .eu-card strong { display: block; font-size: 22px; color: var(--text); }
+    .eu-card span { display: block; font-size: 14px; color: var(--soft); font-weight: 700; margin-top: 3px; }
+
+    /* CIA Triad Interactive (Slide 4) */
+    .cia-card { text-align: center; padding: 30px 24px; border-top: 8px solid var(--royal); }
+    .cia-card.i-card { border-top-color: var(--ok); }
+    .cia-card.a-card { border-top-color: var(--gold); }
+    .cia-letter { font-size: 72px; font-weight: 900; line-height: 1; color: var(--royal); margin-bottom: 8px; }
+    .cia-card.i-card .cia-letter { color: var(--ok); }
+    .cia-card.a-card .cia-letter { color: var(--gold); }
+    .cia-detail {
+      margin-top: 14px; padding: 13px 14px; border-radius: 10px; background: var(--surface);
+      font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.4;
+      max-height: 0; opacity: 0; overflow: hidden; padding-top: 0; padding-bottom: 0;
+      transition: all 0.3s ease;
+    }
+    .cia-card.open .cia-detail { max-height: 160px; opacity: 1; padding: 13px 14px; }
+    .click-hint { font-size: 13px; color: var(--soft); font-weight: 700; margin-top: 10px; }
+
+    /* Password Lab (Slide 6) */
+    .pw-lab { background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: 24px 28px; }
+    .pw-input {
+      width: 100%; font-size: 26px; font-weight: 800; padding: 14px 18px; border-radius: 12px;
+      border: 2.5px solid var(--border); background: var(--card-bg); color: var(--text);
+      outline: none; letter-spacing: 0.6px; margin-bottom: 14px;
+    }
+    .pw-input:focus { border-color: var(--royal); }
+    .pw-meter { height: 14px; background: #cbd5e1; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+    .pw-fill { height: 100%; width: 0%; background: var(--bad); transition: width 0.25s ease, background 0.25s ease; }
+    .pw-status { font-size: 18px; font-weight: 900; margin-bottom: 14px; }
+    .pw-checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 15px; font-weight: 700; color: var(--soft); }
+    .pw-checks .met { color: var(--ok); }
+    .preset-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .mini-btn {
+      border: 1.5px solid var(--border); background: var(--card-bg); color: var(--text);
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--royal); color: var(--royal); }
+
+    /* Win + L Visual (Slide 7) */
+    .kbd-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 16px 0; }
+    .kbd {
+      background: linear-gradient(180deg, #fff, #e2e8f0); color: #0f172a;
+      border: 2px solid #94a3b8; border-bottom-width: 7px; border-radius: 14px;
+      padding: 18px 32px; font-size: 38px; font-weight: 900; min-width: 110px; text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.14);
+    }
+    .kbd-plus { font-size: 38px; font-weight: 900; color: var(--royal); }
+
+    /* Interactive Phishing Email (Slide 9) */
+    .mail-mock {
+      background: #ffffff; color: #0f172a; border: 3px solid #94a3b8; border-radius: 16px;
+      overflow: hidden; box-shadow: 0 16px 40px rgba(15,23,42,0.18);
+    }
+    .mail-top { background: #1e293b; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; }
+    .mail-headers { padding: 14px 22px; background: #f8fafc; border-bottom: 2px solid #e2e8f0; font-size: 18px; line-height: 1.7; }
+    .mail-body { padding: 20px 22px; font-size: 20px; line-height: 1.6; }
+    .phish-spot {
+      display: inline-block; padding: 2px 8px; border-radius: 7px; cursor: pointer;
+      border: 2px dashed transparent; transition: all 0.25s ease;
+    }
+    .phish-spot:hover { background: #fef9c3; }
+    .phish-spot.found { background: #fee2e2; color: #991b1b; border: 2.5px solid #dc2626; font-weight: 900; }
+    .fake-btn {
+      display: inline-block; background: #2563eb; color: #fff; padding: 11px 26px; border-radius: 9px;
+      font-weight: 800; font-size: 19px; margin: 12px 0; cursor: pointer; border: 3px solid transparent;
+    }
+    .fake-btn.found { background: #dc2626; border-color: #7f1d1d; }
+    .clue-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .clue-tag {
+      padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 2px solid var(--border);
+      font-size: 14px; font-weight: 800; color: var(--soft); text-align: center; transition: all 0.25s ease;
+    }
+    .clue-tag.found { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+
+    /* Scareware Popup (Slide 10) */
+    .scare-mock {
+      background: #fff; color: #0f172a; border: 4px solid #dc2626; border-radius: 14px;
+      overflow: hidden; position: relative; box-shadow: 0 18px 36px rgba(220,38,38,0.22);
+    }
+    .scare-hdr { background: #dc2626; color: #fff; padding: 12px 18px; font-size: 19px; font-weight: 900; display: flex; justify-content: space-between; }
+    .scare-body { padding: 24px; text-align: center; }
+    .scare-stamp {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-12deg);
+      border: 6px solid #dc2626; color: #dc2626; background: rgba(255,255,255,0.92);
+      padding: 10px 24px; font-size: 28px; font-weight: 900; border-radius: 12px;
+      letter-spacing: 1px; box-shadow: 0 8px 20px rgba(0,0,0,0.22); white-space: nowrap;
+    }
+
+    /* Annotated Invoice (Slide 13) */
+    .inv-mock {
+      background: #fff; color: #0f172a; border: 2.5px solid #94a3b8; border-radius: 14px;
+      padding: 22px 26px; font-size: 18px; line-height: 1.7; box-shadow: 0 12px 28px rgba(15,23,42,0.14);
+    }
+    .pii-hl { background: #fef08a; color: #713f12; font-weight: 800; padding: 2px 7px; border-radius: 6px; border-bottom: 2.5px solid #ca8a04; }
+
+    /* Flow Diagram (Slide 14) */
+    .flow-row { display: grid; grid-template-columns: 1fr 70px 1.25fr; align-items: center; gap: 14px; }
+    .flow-arrow { font-size: 44px; font-weight: 900; text-align: center; }
+    .blocked-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .bpill { background: #dc2626; color: #fff; padding: 8px 14px; border-radius: 99px; font-size: 15px; font-weight: 800; }
+
+    /* Clean Desk Toggle (Slide 15) */
+    .desk-switch { display: inline-flex; background: var(--surface); border: 2px solid var(--border); border-radius: 12px; padding: 5px; gap: 6px; align-self: center; }
+    .desk-btn { border: none; background: transparent; padding: 10px 26px; border-radius: 9px; font-size: 16px; font-weight: 900; color: var(--muted); cursor: pointer; }
+    .desk-btn.active.risk { background: var(--bad); color: #fff; }
+    .desk-btn.active.safe { background: var(--ok); color: #fff; }
+    .desk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .desk-tile { border-radius: 16px; padding: 24px 18px; text-align: center; border: 3px solid var(--bad-bdr); background: var(--bad-soft); transition: all 0.25s ease; }
+    .desk-tile.safe { border-color: var(--ok-bdr); background: var(--ok-soft); }
+    .desk-tile .di { font-size: 52px; margin-bottom: 12px; }
+    .desk-tile strong { display: block; font-size: 20px; margin-bottom: 6px; }
+    .desk-tile span { font-size: 15px; font-weight: 600; color: var(--muted); line-height: 1.38; display: block; }
+
+    /* 3-Step Incident Flow (Slide 18) */
+    .step3-row { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: center; gap: 10px; }
+    .s3-num { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #fff; margin: 0 auto 12px; }
+
+    /* Rapid-Fire Quiz (Slide 19) */
+    .poll-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .poll-item {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 18px; cursor: pointer;
+    }
+    .poll-q { font-size: 19px; font-weight: 800; color: var(--text); }
+    .poll-ans {
+      padding: 8px 16px; border-radius: 99px; font-size: 15px; font-weight: 900;
+      background: #cbd5e1; color: #334155; white-space: nowrap; min-width: 190px; text-align: center;
+      transition: all 0.25s ease;
+    }
+    .poll-item.revealed.ans-ok { border-color: var(--ok); background: var(--ok-soft); }
+    .poll-item.revealed.ans-ok .poll-ans { background: var(--ok); color: #fff; }
+    .poll-item.revealed.ans-bad { border-color: var(--bad); background: var(--bad-soft); }
+    .poll-item.revealed.ans-bad .poll-ans { background: var(--bad); color: #fff; }
+
+    /* ---------- PRESENTER HUD ---------- */
+    .progress-rail { position: fixed; bottom: var(--hud-h); left: 0; right: 0; height: 5px; background: rgba(148,163,184,0.28); z-index: 900; }
+    .progress-rail-fill { height: 100%; width: 5%; background: linear-gradient(90deg, #2563eb, #f59e0b); transition: width 0.3s ease; }
+
+    .hud {
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--hud-h);
+      background: rgba(11, 31, 75, 0.96); color: #fff; z-index: 950;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 22px; gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; }
+    .hud-brand { font-size: 13px; font-weight: 800; color: #fde68a; letter-spacing: 0.6px; }
+    .hud-count { font-family: Consolas, monospace; font-size: 15px; font-weight: 900; background: rgba(255,255,255,0.14); padding: 5px 12px; border-radius: 99px; }
+    .hud-btn {
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff;
+      padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .hud-btn:hover { background: rgba(255,255,255,0.22); }
+    .hud-btn.on { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+
+    /* Speaker Notes Drawer */
+    .notes-bar {
+      display: none; position: fixed; left: 22px; right: 22px; bottom: calc(var(--hud-h) + 12px);
+      background: rgba(15, 23, 42, 0.94); color: #f8fafc; border-left: 5px solid #f59e0b;
+      padding: 12px 18px; border-radius: 10px; font-size: 15px; line-height: 1.45; z-index: 980;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .notes-bar.open { display: block; }
+    .notes-bar strong { color: #fde68a; margin-right: 6px; }
+
+    /* Overview Grid */
+    .overview-bg {
+      display: none; position: fixed; inset: 0; background: rgba(6, 16, 40, 0.95);
+      z-index: 1500; padding: 30px 40px; overflow-y: auto;
+    }
+    .overview-bg.open { display: block; }
+    .ov-head { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 20px; }
+    .ov-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .ov-tile {
+      background: #1e293b; border: 2px solid #334155; border-radius: 12px; padding: 16px;
+      color: #fff; cursor: pointer; text-align: left; transition: all 0.15s ease;
+    }
+    .ov-tile:hover, .ov-tile.curr { border-color: #f59e0b; background: #1e3a8a; }
+    .ov-tile span { font-size: 11px; color: #fde68a; font-weight: 900; display: block; margin-bottom: 5px; }
+    .ov-tile strong { font-size: 14px; line-height: 1.3; display: block; }
+
+    /* Virtual Laser Pointer */
+    .laser-dot {
+      display: none; position: fixed; width: 18px; height: 18px; border-radius: 50%;
+      background: #ef4444; box-shadow: 0 0 0 5px rgba(239,68,68,0.35), 0 0 18px rgba(239,68,68,0.95);
+      pointer-events: none; z-index: 2500; transform: translate(-50%, -50%);
+    }
+    body.laser-on, body.laser-on * { cursor: none !important; }
+    body.laser-on .laser-dot { display: block; }
+
+    /* Blackout Screen */
+    .blackout {
+      display: none; position: fixed; inset: 0; background: #000; z-index: 2400;
+      align-items: center; justify-content: center; color: rgba(255,255,255,0.22); font-size: 16px; font-weight: 700;
+    }
+    .blackout.open { display: flex; }
+
+    /* ---------- 1920x1080 (FULL HD) ENLARGE ---------- */
+    @media (min-width: 1600px) {
+      .slide { padding: 46px 76px calc(var(--hud-h) + 28px); }
+      .s-title { font-size: 46px; }
+      .cover-title { font-size: 68px; }
+      .cover-sub { font-size: 25px; }
+      .div-title { font-size: 74px; }
+      .card-h { font-size: 27px; }
+      .card-p, .big-list { font-size: 21px; }
+      .mail-body { font-size: 23px; }
+      .inv-mock { font-size: 21px; }
+    }
+
+    /* ---------- 1280x1024 (PRIMARY 5:4 PROJECTOR) TUNE ---------- */
+    @media (max-width: 1360px) {
+      .slide { padding: 28px 36px calc(var(--hud-h) + 18px); }
+      .s-title { font-size: 33px; }
+      .cover-title { font-size: 48px; }
+      .div-title { font-size: 52px; }
+      .iso-big-seal { width: 210px; height: 210px; }
+      .iso-big-seal .v { font-size: 28px; }
+      .card-h { font-size: 21px; }
+      .card-p { font-size: 16.5px; }
+      .big-list { font-size: 17px; }
+      .mail-headers { font-size: 16px; }
+      .mail-body { font-size: 18px; }
+      .ov-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* ---------- PRINT TO PDF HANDOUT (ISO AUDIT EVIDENCE) ---------- */
+    @media print {
+      html, body { overflow: visible; height: auto; background: #fff; }
+      .hud, .progress-rail, .notes-bar, .overview-bg, .laser-dot, .blackout { display: none !important; }
+      .deck { height: auto; overflow: visible; }
+      .slide {
+        position: relative !important; opacity: 1 !important; pointer-events: auto !important;
+        transform: none !important; width: 100% !important; height: 100vh !important;
+        page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main id="deck" class="deck">
+
+    <!-- ================= SLIDE 1: COVER ================= -->
+    <section class="slide dark active"
+      data-title="Welcome &amp; Title"
+      data-note="Welcome Noida &amp; Dehradun teams! Briefly introduce today's annual ISO/IEC 27001:2022, EU GDPR &amp; POSH session (25 min talk + 10 min online exam).">
+      <div class="cover-wrap">
+        <div>
+          <div class="cover-logo-row">
+            <div class="cover-logo-box">
+              <img src="pbl-logo.png" alt="PBL Logo" onerror="this.parentElement.innerHTML='<strong style=&quot;color:#0b1f4b;font-size:22px;letter-spacing:2px;&quot;>PBL</strong>';">
+            </div>
+            <div class="cover-brand-txt">Pan Business Lists Pvt. Ltd.</div>
+          </div>
+          <h1 class="cover-title">Annual Awareness<br>Training <span>2027</span></h1>
+          <p class="cover-sub">
+            IT Security &bull; Phishing Defense &bull; EU GDPR Data Privacy &bull; DLP &bull; POSH Workplace Respect
+          </p>
+          <div class="cover-chips">
+            <span class="c-chip">JAN-2027 Cycle</span>
+            <span class="c-chip">Noida HQ &amp; Dehradun</span>
+            <span class="c-chip">Mandatory for All Teams</span>
+            <span class="c-chip">Interactive Session + Exam</span>
+          </div>
+        </div>
+        <div class="cover-seal-panel">
+          <div class="iso-big-seal">
+            <span class="k">ISO/IEC</span>
+            <span class="v">27001:2022</span>
+            <span class="s">Certified ISMS</span>
+          </div>
+          <div class="cover-cert-by">
+            Certified by
+            <strong>Euroglobal Certifications (UK) Limited</strong>
+            Clause 7.2 / 7.3 &amp; Annex A.6.3
+          </div>
+        </div>
+      </div>
+      <div class="cover-foot">
+        <span>Presented by: <strong>Vikas Rawat (IT Head) &amp; HR Team</strong></span>
+        <span>January 2027 &bull; Press <strong>&rarr;</strong> or <strong>Space</strong> to Begin</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: ROADMAP ================= -->
+    <section class="slide"
+      data-title="Today's Roadmap"
+      data-note="Walk through the 4 modules quickly. Reassure everyone that the English is simple and every exam question has a Hinglish Hint button!">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Session Agenda</span>
+          <h2 class="s-title">What We Will Cover Today</h2>
+        </div>
+        <span class="s-badge">4 Modules &bull; Easy &amp; Practical</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-4">
+          <div class="p-card" style="border-top:8px solid #1d4ed8;">
+            <div class="big-icon">🔐</div>
+            <div class="card-h">1. Passwords &amp; Lock</div>
+            <p class="card-p">10+ character rule, 90-day expiry, Win + L habit &amp; never sharing IDs.</p>
+          </div>
+          <div class="p-card" style="border-top:8px solid #6d28d9;">
+            <div class="big-icon">🎣</div>
+            <div class="card-h">2. Phishing &amp; Edge</div>
+            <p class="card-p">Spot fake emails, close scareware popups &amp; safe browsing rules.</p>
+          </div>
+          <div class="p-card" style="border-top:8px solid #059669;">
+            <div class="big-icon">🛡️</div>
+            <div class="card-h">3. EU GDPR &amp; DLP</div>
+            <p class="card-p">Protect European client invoices, use Server P: Drive &amp; clean desk.</p>
+          </div>
+          <div class="p-card" style="border-top:8px solid #dc2626;">
+            <div class="big-icon">🤝</div>
+            <div class="card-h">4. POSH &amp; Reporting</div>
+            <p class="card-p">Respectful workplace, IC / HR reporting &amp; fast alerts to Team IT.</p>
+          </div>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-box"><strong>20 Qs</strong><span>Online Assessment</span></div>
+          <div class="stat-box"><strong>10 Min</strong><span>Time Limit</span></div>
+          <div class="stat-box"><strong style="color:#059669;">15 / 20</strong><span>Passing Score (75%)</span></div>
+          <div class="stat-box"><strong style="color:#d97706;">💡 Hints</strong><span>Hinglish Help Included</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: WHO WE PROTECT ================= -->
+    <section class="slide"
+      data-title="Who We Protect"
+      data-note="Connect daily work to real European clients. One accidental leak or photo affects 20+ years of company trust and brings serious EU GDPR penalties.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Why Security Matters at PBL</span>
+          <h2 class="s-title">We Protect Real European Client Data Every Day</h2>
+        </div>
+        <span class="s-badge">20+ Years of Trust</span>
+      </div>
+      <div class="s-body">
+        <div class="eu-grid">
+          <div class="eu-card"><div class="eu-code" style="background:#1e293b;">DE</div><strong>Germany</strong><span>Invoices &amp; Financial Data</span></div>
+          <div class="eu-card"><div class="eu-code" style="background:#b91c1c;">AT</div><strong>Austria</strong><span>Documents &amp; Forms</span></div>
+          <div class="eu-card"><div class="eu-code" style="background:#059669;">IT</div><strong>Italy</strong><span>Data Capture &amp; QA</span></div>
+          <div class="eu-card"><div class="eu-code" style="background:#1d4ed8;">SI</div><strong>Slovenia</strong><span>OCR / ICR &amp; Processing</span></div>
+        </div>
+        <div class="grid-2">
+          <div class="p-card navy">
+            <div class="card-h">Our Core Work</div>
+            <p class="card-p">Invoice Processing &bull; Mail Response &bull; Financial Statements Data Capture &bull; OCR / ICR / OMR &bull; Document Management &amp; XML Coding</p>
+          </div>
+          <div class="p-card bad">
+            <div class="card-h">Why One Small Mistake Hurts</div>
+            <p class="card-p">A single leaked invoice, shared password, or phone photo can cause <strong>loss of client trust</strong>, contract cancellation, and <strong>heavy EU GDPR fines</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: INTERACTIVE CIA TRIAD ================= -->
+    <section class="slide"
+      data-title="ISO 27001:2022 &amp; CIA Triad"
+      data-note="Click each card C, I, A one by one while explaining! Easy rule: right people only, accurate data, ready systems.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">ISO/IEC 27001:2022 Foundation</span>
+          <h2 class="s-title">The 3 Simple Pillars of Security (CIA)</h2>
+        </div>
+        <span class="s-badge">Click Each Card Live</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-3">
+          <div class="p-card interactive cia-card" onclick="this.classList.toggle('open')">
+            <div class="cia-letter">C</div>
+            <div class="card-h">Confidentiality</div>
+            <p class="card-p">Keep data private — only authorized people should see it.</p>
+            <div class="cia-detail">PBL Example: No WhatsApp, no USB drives, no mobile photos of German client invoices.</div>
+            <div class="click-hint">Click to show example</div>
+          </div>
+          <div class="p-card interactive cia-card i-card" onclick="this.classList.toggle('open')">
+            <div class="cia-letter">I</div>
+            <div class="card-h">Integrity</div>
+            <p class="card-p">Keep data accurate — no wrong edits, viruses, or fake changes.</p>
+            <div class="cia-detail">PBL Example: Never share passwords &amp; never run unknown .exe / .bat files from Downloads.</div>
+            <div class="click-hint">Click to show example</div>
+          </div>
+          <div class="p-card interactive cia-card a-card" onclick="this.classList.toggle('open')">
+            <div class="cia-letter">A</div>
+            <div class="card-h">Availability</div>
+            <p class="card-p">Keep systems ready — work should never stop when needed.</p>
+            <div class="cia-detail">PBL Example: Avoid malware / popups &amp; save files safely on Company Server (P: Drive).</div>
+            <div class="click-hint">Click to show example</div>
+          </div>
+        </div>
+        <div style="text-align:center;font-size:17px;font-weight:800;color:var(--soft);">
+          Certified under <span style="color:var(--navy);">ISO/IEC 27001:2022</span> by <span style="color:var(--royal);">Euroglobal Certifications (UK) Limited</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: MODULE 1 DIVIDER ================= -->
+    <section class="slide dark"
+      data-title="Module 1: Passwords &amp; Lock"
+      data-note="Pause for 3 seconds. Now enter Module 1 — Access Control, Passwords &amp; Screen Lock (5 Exam Questions).">
+      <div class="div-center">
+        <div class="div-num">Module 01 of 04 &bull; 5 Exam Questions</div>
+        <h2 class="div-title">Access, Passwords &amp; Screen Lock</h2>
+        <p class="div-desc">Your password is the main key to client data. Let's check PBL's real Active Directory rules so you never get locked out.</p>
+      </div>
+      <div class="cover-foot">
+        <span>ISO/IEC 27001:2022 &bull; Annex A.5.17</span>
+        <span>Press <strong>&rarr;</strong> to Continue</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 6: LIVE PASSWORD LAB ================= -->
+    <section class="slide"
+      data-title="Live Password Policy Lab"
+      data-note="Demo live! Click 'Weak Example' then 'Strong Example' (or type any password) to show how the meter jumps green!">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 1 &bull; Active Directory Policy</span>
+          <h2 class="s-title">PBL Password Rules &amp; Live Strength Lab</h2>
+        </div>
+        <span class="s-badge">Try Typing Live!</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-2" style="align-items:center;">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="stat-strip" style="grid-template-columns:1fr 1fr;">
+              <div class="stat-box"><strong>10+ Chars</strong><span>Minimum Length</span></div>
+              <div class="stat-box"><strong>90 Days</strong><span>Password Expiry</span></div>
+              <div class="stat-box"><strong style="color:#d97706;">Last 10</strong><span>Reuse Blocked</span></div>
+              <div class="stat-box"><strong style="color:#dc2626;">5 Tries</strong><span>15-Min Lockout</span></div>
+            </div>
+            <div class="p-card ok" style="padding:18px 22px;">
+              <div class="card-h" style="font-size:21px;">Easy Tip to Remember</div>
+              <p class="card-p" style="font-size:17px;">Pick a short phrase + number + symbol! Example: <strong>Blue#Mango27!</strong> (Never use your name, birth year, or <em>Password@123</em>.)</p>
+            </div>
+          </div>
+
+          <div class="pw-lab">
+            <div style="font-size:15px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Live Demo — Test Any Password</div>
+            <input id="pwDemo" type="text" class="pw-input" placeholder="Type a sample password here..." autocomplete="off" oninput="testPassword(this.value)">
+            <div class="pw-meter"><div id="pwFill" class="pw-fill"></div></div>
+            <div id="pwStatus" class="pw-status" style="color:var(--soft);">Waiting for input...</div>
+            <div class="pw-checks">
+              <div id="pwLen">☐ At least 10 characters</div>
+              <div id="pwUp">☐ Uppercase (A–Z)</div>
+              <div id="pwLow">☐ Lowercase (a–z)</div>
+              <div id="pwNum">☐ Number (0–9)</div>
+              <div id="pwSym">☐ Symbol (! @ # $ %)</div>
+              <div id="pwNoBad">☐ Not too common (e.g. 123456)</div>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="mini-btn" onclick="setDemoPw('rahul123')">Try Weak</button>
+              <button type="button" class="mini-btn" onclick="setDemoPw('Pass@2027')">Try 9-Char (Too Short!)</button>
+              <button type="button" class="mini-btn" onclick="setDemoPw('Safe#Desk27!')">Try Strong</button>
+              <button type="button" class="mini-btn" onclick="setDemoPw('')">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 7: SCREEN LOCK & NO SHARING ================= -->
+    <section class="slide"
+      data-title="Screen Lock &amp; No Sharing"
+      data-note="Emphasize both numbers: Manual Win + L immediately + 3-minute (180s) automatic lock. If a teammate needs urgent access, call IT/TL — NEVER share password.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 1 &bull; Annex A.5.17</span>
+          <h2 class="s-title">Lock Every Time &amp; Never Share Your Login</h2>
+        </div>
+        <span class="s-badge">Mandatory Habit</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="p-card" style="text-align:center;">
+            <div class="card-h">Leaving Your Desk? Press This!</div>
+            <div class="kbd-row">
+              <div class="kbd">⊞ Win</div>
+              <div class="kbd-plus">+</div>
+              <div class="kbd">L</div>
+            </div>
+            <div class="stat-box" style="margin-top:12px;border-color:var(--ok-bdr);background:var(--ok-soft);">
+              <strong style="color:var(--ok);">3 Minutes (180s)</strong>
+              <span>Auto-Lock Corporate Screensaver Safety Net</span>
+            </div>
+            <p class="card-p" style="margin-top:14px;font-size:17px;">Turning off only the monitor does <strong>NOT</strong> lock your PC!</p>
+          </div>
+
+          <div class="p-card bad">
+            <div class="big-icon">🚫</div>
+            <div class="card-h">Real Scenario: "Bro, Give Me Your Password!"</div>
+            <p class="card-p" style="margin-bottom:14px;">A teammate says their PC is slow and asks for your login to finish an urgent German client batch.</p>
+            <ul class="big-list">
+              <li><span>❌</span><span>Do NOT send on WhatsApp or sticky note</span></li>
+              <li><span>❌</span><span>Do NOT let anyone work under your ID</span></li>
+              <li><span>✅</span><span>Politely refuse &amp; call <strong>Team IT / Team Leader</strong></span></li>
+            </ul>
+            <p class="card-p" style="margin-top:14px;font-size:16px;"><em>Every action done on your login ID is legally tracked to <strong>YOU</strong>.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 8: MODULE 2 DIVIDER ================= -->
+    <section class="slide dark divider-violet"
+      data-title="Module 2: Phishing &amp; Browsing"
+      data-note="Energy shift! Tell the room the next slide is a live audience game — everyone has to spot the 4 fake clues!">
+      <div class="div-center">
+        <div class="div-num">Module 02 of 04 &bull; 5 Exam Questions</div>
+        <h2 class="div-title">Phishing, Popups &amp; Safe Browsing</h2>
+        <p class="div-desc">Hackers rarely break firewalls — they send smart fake emails and scary popups to trick humans into clicking.</p>
+      </div>
+      <div class="cover-foot">
+        <span>Next Slide: Live Audience Game!</span>
+        <span>Press <strong>&rarr;</strong> to Continue</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 9: INTERACTIVE PHISHING GAME ================= -->
+    <section class="slide"
+      data-title="Game: Spot the Phishing Clues"
+      data-note="Ask the audience to shout out suspicious things! Click each highlighted spot (or click Reveal All) to light them up in red.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 2 &bull; Live Audience Game</span>
+          <h2 class="s-title">Spot All 4 Phishing Clues in This Email!</h2>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="mini-btn" style="font-size:14px;padding:9px 14px;" onclick="revealAllPhish()">Reveal All Clues</button>
+          <button type="button" class="mini-btn" style="font-size:14px;padding:9px 14px;" onclick="resetPhish()">Reset</button>
+        </div>
+      </div>
+      <div class="s-body">
+        <div class="mail-mock">
+          <div class="mail-top"><span>📥 Inbox — Suspicious Message</span><span>10:14 AM</span></div>
+          <div class="mail-headers">
+            <strong>From:</strong> IT Support Desk &lt;<span class="phish-spot" data-clue="c1" onclick="hitPhish(this)">support@panbusines-secure.com</span>&gt;<br>
+            <strong>Subject:</strong> <span class="phish-spot" data-clue="c2" onclick="hitPhish(this)">URGENT!! Your mailbox closes in 1 HOUR!</span>
+          </div>
+          <div class="mail-body">
+            Dear <span class="phish-spot" data-clue="c3" onclick="hitPhish(this)">Valued User</span>,<br>
+            To stop your account from being deleted today, click below and enter your <strong>Windows Password</strong> immediately:<br>
+            <span class="fake-btn phish-spot" data-clue="c4" onclick="hitPhish(this)">http://verify-login-now.xyz/reset</span><br>
+            <em>— IT Security Team</em>
+          </div>
+        </div>
+        <div class="clue-bar">
+          <div id="c1" class="clue-tag">1. Fake Sender Domain Spelling</div>
+          <div id="c2" class="clue-tag">2. Urgent Fear / Time Pressure</div>
+          <div id="c3" class="clue-tag">3. Generic Greeting + Password Ask</div>
+          <div id="c4" class="clue-tag">4. Suspicious .xyz Web Link</div>
+        </div>
+        <div style="text-align:center;font-size:18px;font-weight:900;color:var(--bad);">
+          Golden Rule: Never click or reply — Report immediately to Team IT!
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 10: SCAREWARE & BLOCKED APPS ================= -->
+    <section class="slide"
+      data-title="Fake Popups &amp; Blocked Apps"
+      data-note="Explain both: Fake 'PC Infected' popups try to trick you into calling scammers or downloading FixNow.exe. Also explain why .exe/.bat in Downloads are blocked by GPO.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 2 &bull; Malware Defense</span>
+          <h2 class="s-title">Fake Virus Popups &amp; Blocked Downloads</h2>
+        </div>
+        <span class="s-badge">PBL GPO Protected</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-2" style="align-items:center;">
+          <div class="scare-mock">
+            <div class="scare-hdr"><span>⚠️ CRITICAL VIRUS ALERT!</span><span>×</span></div>
+            <div class="scare-body">
+              <div style="font-size:48px;margin-bottom:8px;">🚨</div>
+              <div style="font-size:24px;font-weight:900;color:#b91c1c;margin-bottom:8px;">Your PC is Infected!</div>
+              <p style="font-size:17px;color:#334155;margin-bottom:14px;">Call <strong>1800-FAKE-HELP</strong> or download <strong>FixNow.exe</strong> immediately!</p>
+              <div style="display:inline-block;background:#dc2626;color:#fff;padding:10px 24px;border-radius:8px;font-weight:900;font-size:16px;">DOWNLOAD FIXNOW.EXE</div>
+            </div>
+            <div class="scare-stamp">CLOSE TAB ❌ — FAKE!</div>
+          </div>
+
+          <div class="p-card warn">
+            <div class="card-h">Why PBL Blocks User-Folder Files</div>
+            <p class="card-p" style="margin-bottom:14px;">Windows blocks portable programs from <strong>Desktop, Downloads &amp; Documents</strong> to stop ransomware &amp; spyware:</p>
+            <div class="blocked-pills" style="margin-bottom:16px;">
+              <span class="bpill">.exe</span>
+              <span class="bpill">.msi</span>
+              <span class="bpill">.bat</span>
+              <span class="bpill">.cmd</span>
+              <span class="bpill">.vbs</span>
+            </div>
+            <ul class="big-list">
+              <li><span>✅</span><span>Just <strong>close the browser tab</strong> on fake popups</span></li>
+              <li><span>✅</span><span>Inform <strong>Team IT</strong> if a popup keeps returning</span></li>
+              <li><span>❌</span><span>Never call popup numbers or type your password</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+	
+	<!-- ================= SLIDE 11: SAFE MICROSOFT EDGE RULES ================= -->
+    <section class="slide"
+      data-title="Safe Microsoft Edge Rules"
+      data-note="Explain in 1 simple line: Personal browser sign-in or saving passwords sends office logins straight to someone's personal cloud. That is why PBL locks these down.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 2 &bull; Browser Hardening Policy</span>
+          <h2 class="s-title">Why Microsoft Edge Is Hardened on PBL PCs</h2>
+        </div>
+        <span class="s-badge">Office Data &ne; Personal Cloud</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-4">
+          <div class="p-card" style="border-top:7px solid #6d28d9;text-align:center;">
+            <div class="big-icon">👤</div>
+            <div class="card-h">Personal Sign-In OFF</div>
+            <p class="card-p">Never link a personal Microsoft or Google account on work PCs.</p>
+          </div>
+          <div class="p-card" style="border-top:7px solid #dc2626;text-align:center;">
+            <div class="big-icon">☁️</div>
+            <div class="card-h">Cloud Sync OFF</div>
+            <p class="card-p">Work history, favorites &amp; data stay inside PBL — never on personal clouds.</p>
+          </div>
+          <div class="p-card" style="border-top:7px solid #d97706;text-align:center;">
+            <div class="big-icon">🔑</div>
+            <div class="card-h">Saved Passwords OFF</div>
+            <p class="card-p">Never save client portal passwords inside browser password manager.</p>
+          </div>
+          <div class="p-card" style="border-top:7px solid #059669;text-align:center;">
+            <div class="big-icon">🧩</div>
+            <div class="card-h">Extensions Blocked</div>
+            <p class="card-p">Fake extensions can read screen data &amp; steal active login tokens.</p>
+          </div>
+        </div>
+        <div class="p-card ok" style="text-align:center;padding:18px 24px;">
+          <div class="card-h" style="margin-bottom:4px;">Use Only Approved PBL Favorites</div>
+          <p class="card-p">PBL Connect (<strong>pblconnect.local</strong>) &bull; GDP-207 (Generali) &bull; Citrix Portal &bull; PBL Webmail &bull; Rediff Mail</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 12: MODULE 3 DIVIDER ================= -->
+    <section class="slide dark divider-green"
+      data-title="Module 3: EU GDPR &amp; DLP"
+      data-note="Highlight that this is the MOST important module for our German, Austrian, Italian &amp; Slovenian invoice/form workflows!">
+      <div class="div-center">
+        <div class="div-num">Module 03 of 04 &bull; 5 Exam Questions</div>
+        <h2 class="div-title">EU GDPR, Client Data &amp; DLP</h2>
+        <p class="div-desc">Every name, address, phone number, email, and bank detail on our European client files is protected by law.</p>
+      </div>
+      <div class="cover-foot">
+        <span>ISO/IEC 27001:2022 &bull; Annex A.7.7 &amp; EU GDPR</span>
+        <span>Press <strong>&rarr;</strong> to Continue</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 13: ANNOTATED EU GDPR INVOICE ================= -->
+    <section class="slide"
+      data-title="What Is Personal Data? (GDPR)"
+      data-note="Point to the yellow boxes with the laser (press L)! Remind everyone: GDPR protects ANY data that can identify a living person — not just passports or names.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 3 &bull; EU GDPR Basics</span>
+          <h2 class="s-title">What Counts as "Personal Data"?</h2>
+        </div>
+        <span class="s-badge">Sample European Invoice</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-2" style="align-items:center;">
+          <div class="inv-mock">
+            <div style="display:flex;justify-content:space-between;border-bottom:2px solid #cbd5e1;padding-bottom:8px;margin-bottom:12px;">
+              <strong style="font-size:21px;color:#0b1f4b;">RECHNUNG / INVOICE #DE-2027-418</strong>
+              <span style="color:#64748b;font-weight:700;">Germany</span>
+            </div>
+            <strong>Customer:</strong> <span class="pii-hl">Hans M&uuml;ller</span><br>
+            <strong>Address:</strong> <span class="pii-hl">Berliner Str. 42, 10115 Berlin</span><br>
+            <strong>Email:</strong> <span class="pii-hl">h.mueller@example.de</span><br>
+            <strong>Phone:</strong> <span class="pii-hl">+49 30 1234 5678</span><br>
+            <strong>Customer ID:</strong> <span class="pii-hl">CUST-88412-DE</span><br>
+            <strong>Bank / IBAN:</strong> <span class="pii-hl">DE89 3704 0044 0532 0130 00</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="p-card navy">
+              <div class="card-h">Simple GDPR Definition</div>
+              <p class="card-p"><strong>Personal Data</strong> = ANY information that can identify a living person — directly or indirectly.</p>
+            </div>
+            <div class="p-card warn">
+              <div class="card-h">NOT Personal Data</div>
+              <p class="card-p">Public holiday calendars, daily weather reports, or blank office templates.</p>
+            </div>
+            <div class="p-card bad" style="padding:16px 22px;">
+              <p class="card-p" style="font-size:18px;"><strong>Rule:</strong> Every yellow field on an invoice or handwritten form MUST stay strictly confidential!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 14: SAFE VS BLOCKED DATA FLOW ================= -->
+    <section class="slide"
+      data-title="Safe vs Blocked Storage (DLP)"
+      data-note="VERY IMPORTANT: Remind everyone who took the 2026 training — OneDrive is NOT allowed! ONLY Company Server (P: Drive / Production Share) is approved.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 3 &bull; Data Loss Prevention (DLP)</span>
+          <h2 class="s-title">Where MUST Office Files Go?</h2>
+        </div>
+        <span class="s-badge">Strict Storage Policy</span>
+      </div>
+      <div class="s-body">
+        <div class="flow-row">
+          <div class="p-card navy" style="text-align:center;">
+            <div class="big-icon">💻</div>
+            <div class="card-h">Your PBL Workstation</div>
+            <p class="card-p">Official Invoices, QA &amp; Production Files</p>
+          </div>
+          <div class="flow-arrow" style="color:var(--ok);">&rarr;</div>
+          <div class="p-card ok">
+            <div class="card-h" style="color:var(--ok);">✅ APPROVED — ONLY SAVE HERE</div>
+            <ul class="big-list" style="margin-top:6px;">
+              <li><span>🖥️</span><span><strong>Company Server (P: Drive / Production Share)</strong></span></li>
+              <li><span>🌐</span><span>Authorized Portals: <strong>PBL Connect, Citrix, GDP-207</strong></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-row">
+          <div class="p-card" style="text-align:center;border-style:dashed;">
+            <div class="card-h" style="color:var(--bad);">Never Transfer Outside!</div>
+            <p class="card-p">Even for "backup" or "checking later at home"</p>
+          </div>
+          <div class="flow-arrow" style="color:var(--bad);">&times;</div>
+          <div class="p-card bad">
+            <div class="card-h" style="color:var(--bad);">❌ STRICTLY BLOCKED (DLP VIOLATION)</div>
+            <div class="blocked-pills">
+              <span class="bpill">OneDrive</span>
+              <span class="bpill">Google Drive</span>
+              <span class="bpill">Dropbox</span>
+              <span class="bpill">WeTransfer</span>
+              <span class="bpill">USB Pen Drives</span>
+              <span class="bpill">WhatsApp Web</span>
+              <span class="bpill">Telegram Web</span>
+              <span class="bpill">Personal Email</span>
+              <span class="bpill">Local Desktop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 15: INTERACTIVE CLEAN DESK TOGGLE ================= -->
+    <section class="slide"
+      data-title="Clean Desk &amp; Mobile Photo Rule"
+      data-note="Start on Risky Desk — ask the room what's wrong! Then click 'Safe Desk' to flip all 4 items green live! Emphasize mobile photos are a serious GDPR breach even if deleted next day.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 3 &bull; ISO/IEC 27001:2022 &bull; Annex A.7.7</span>
+          <h2 class="s-title">Clean Desk, Clean Screen &amp; Mobile Photo Rule</h2>
+        </div>
+        <span class="s-badge">Click Toggle Live</span>
+      </div>
+      <div class="s-body">
+        <div class="desk-switch">
+          <button id="deskRiskBtn" type="button" class="desk-btn active risk" onclick="setDeskMode('risk')">❌ Risky Desk</button>
+          <button id="deskSafeBtn" type="button" class="desk-btn safe" onclick="setDeskMode('safe')">✅ Safe PBL Desk</button>
+        </div>
+
+        <div id="deskGrid" class="desk-grid">
+          <div class="desk-tile">
+            <div class="di">📝</div>
+            <strong>Sticky Note Password</strong>
+            <span>Password written on monitor frame — anyone walking past can steal it!</span>
+          </div>
+          <div class="desk-tile">
+            <div class="di">📄</div>
+            <strong>Open Client Papers</strong>
+            <span>German handwritten forms left open during lunch or shift change.</span>
+          </div>
+          <div class="desk-tile">
+            <div class="di">🔓</div>
+            <strong>Unlocked Screen</strong>
+            <span>PC left open while away — unauthorized viewing or misuse risk.</span>
+          </div>
+          <div class="desk-tile">
+            <div class="di">📸</div>
+            <strong>Mobile Photo Breach</strong>
+            <span>Clicking a screen/invoice photo on personal phone — serious GDPR breach even if deleted!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 16: MODULE 4 DIVIDER ================= -->
+    <section class="slide dark divider-red"
+      data-title="Module 4: POSH &amp; Reporting"
+      data-note="Slow down and speak calmly here. Both workplace respect (POSH) and fast honest IT incident reporting protect our people.">
+      <div class="div-center">
+        <div class="div-num">Module 04 of 04 &bull; 5 Exam Questions</div>
+        <h2 class="div-title">POSH &amp; Incident Reporting</h2>
+        <p class="div-desc">A safe workplace treats every colleague with dignity — and reports mistakes quickly without fear.</p>
+      </div>
+      <div class="cover-foot">
+        <span>ISO/IEC 27001:2022 &bull; Annex A.6.8 &amp; POSH Act</span>
+        <span>Press <strong>&rarr;</strong> to Continue</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 17: POSH RESPECTFUL WORKPLACE ================= -->
+    <section class="slide"
+      data-title="Respectful Workplace (POSH)"
+      data-note="Clarify the full form clearly: Prevention of Sexual Harassment. Emphasize zero tolerance and confidential reporting ONLY to IC / HR.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 4 &bull; Safe &amp; Respectful Culture</span>
+          <h2 class="s-title">POSH — Prevention of Sexual Harassment</h2>
+        </div>
+        <span class="s-badge" style="background:var(--bad-soft);border-color:var(--bad-bdr);color:var(--bad);">Zero Tolerance Policy</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="p-card ok">
+            <div class="card-h" style="color:var(--ok);">✅ Professional &amp; Respectful</div>
+            <ul class="big-list" style="margin-top:8px;">
+              <li><span>🤝</span><span>Polite greetings &amp; respectful language</span></li>
+              <li><span>💬</span><span>Constructive feedback about work accuracy</span></li>
+              <li><span>👥</span><span>Inclusive meetings &amp; team collaboration</span></li>
+              <li><span>🔒</span><span>Protecting dignity of every colleague</span></li>
+            </ul>
+          </div>
+          <div class="p-card bad">
+            <div class="card-h" style="color:var(--bad);">❌ Unacceptable Under POSH</div>
+            <ul class="big-list" style="margin-top:8px;">
+              <li><span>🚫</span><span>Unwelcome jokes, comments or teasing</span></li>
+              <li><span>🚫</span><span>Suggestive messages, images or stares</span></li>
+              <li><span>🚫</span><span>Any unwanted physical contact</span></li>
+              <li><span>🚫</span><span>Sharing gossip or posting on social media</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="p-card navy" style="text-align:center;padding:18px 24px;">
+          <div class="card-h" style="margin-bottom:4px;">Need Help or Witnessed an Incident?</div>
+          <p class="card-p">Report confidentially to the <strong>Internal Committee (IC) / HR Department</strong> &mdash; never stay silent &amp; never post online.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 18: 3-STEP INCIDENT REPORTING ================= -->
+    <section class="slide"
+      data-title="Incident Reporting &amp; Shared Duty"
+      data-note="Make everyone feel safe to speak up! Clicking a bad link is a human mistake — hiding it is the real danger. Security is everyone's job.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Module 4 &bull; ISO/IEC 27001:2022 &bull; Annex A.6.8</span>
+          <h2 class="s-title">Clicked a Bad Link or Suspect a Leak? Do This!</h2>
+        </div>
+        <span class="s-badge">Fast Action Saves Data</span>
+      </div>
+      <div class="s-body">
+        <div class="step3-row">
+          <div class="p-card bad" style="text-align:center;">
+            <div class="s3-num" style="background:var(--bad);">1</div>
+            <div class="card-h">STOP Immediately</div>
+            <p class="card-p">Stop clicking, close the popup, and disconnect from risky activity.</p>
+          </div>
+          <div class="flow-arrow" style="color:var(--soft);">&rarr;</div>
+          <div class="p-card warn" style="text-align:center;">
+            <div class="s3-num" style="background:var(--warn);">2</div>
+            <div class="card-h">DO NOT HIDE</div>
+            <p class="card-p">Never stay quiet, restart 5 times, or post screenshots on WhatsApp.</p>
+          </div>
+          <div class="flow-arrow" style="color:var(--soft);">&rarr;</div>
+          <div class="p-card ok" style="text-align:center;">
+            <div class="s3-num" style="background:var(--ok);">3</div>
+            <div class="card-h">REPORT TO TEAM IT</div>
+            <p class="card-p">Alert <strong>Team IT immediately</strong> so we can check &amp; stop damage fast.</p>
+          </div>
+        </div>
+        <div class="p-card navy" style="text-align:center;padding:20px 26px;">
+          <div class="card-h" style="color:#fde68a;font-size:28px;margin-bottom:4px;">Who Is Responsible for Security at PBL?</div>
+          <p class="card-p" style="font-size:22px;color:#fff;">Not only IT. Not only Management. <strong>EVERY EMPLOYEE, EQUALLY!</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 19: RAPID-FIRE AUDIENCE POLL ================= -->
+    <section class="slide"
+      data-title="Rapid-Fire Warm-Up Quiz"
+      data-note="Ask audience to raise hands for YES/NO or answer out loud! Click each row to reveal the green/red official answer before starting the exam.">
+      <div class="s-head">
+        <div>
+          <span class="s-eyebrow">Quick Check Before Exam</span>
+          <h2 class="s-title">Rapid-Fire Warm-Up! (Click Each Row)</h2>
+        </div>
+        <button type="button" class="mini-btn" style="font-size:14px;padding:9px 14px;" onclick="revealAllPolls()">Reveal All</button>
+      </div>
+      <div class="s-body">
+        <div class="poll-grid">
+          <div class="poll-item ans-bad" onclick="this.classList.toggle('revealed')">
+            <span class="poll-q">1. Is an 8-character password like <em>Pass@123</em> allowed on PBL domain PCs?</span>
+            <span class="poll-ans" data-ans="❌ NO — Needs 10+ chars!">Click to Reveal</span>
+          </div>
+          <div class="poll-item ans-ok" onclick="this.classList.toggle('revealed')">
+            <span class="poll-q">2. Does the PBL screensaver auto-lock after 3 minutes of no activity?</span>
+            <span class="poll-ans" data-ans="✅ YES — 180 seconds!">Click to Reveal</span>
+          </div>
+          <div class="poll-item ans-bad" onclick="this.classList.toggle('revealed')">
+            <span class="poll-q">3. Can you save German client files on personal OneDrive for backup?</span>
+            <span class="poll-ans" data-ans="❌ NO — P: Drive ONLY!">Click to Reveal</span>
+          </div>
+          <div class="poll-item ans-bad" onclick="this.classList.toggle('revealed')">
+            <span class="poll-q">4. Is it okay to click a photo of a client invoice and delete it tomorrow?</span>
+            <span class="poll-ans" data-ans="❌ NO — GDPR Breach!">Click to Reveal</span>
+          </div>
+          <div class="poll-item ans-ok" onclick="this.classList.toggle('revealed')">
+            <span class="poll-q">5. Should you report a fake click immediately to Team IT instead of hiding it?</span>
+            <span class="poll-ans" data-ans="✅ YES — Always Report!">Click to Reveal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 20: CLOSING & EXAM LAUNCH ================= -->
+    <section class="slide dark"
+      data-title="Exam Time &amp; Q&amp;A"
+      data-note="Open Q&amp;A for 2 minutes, then ask everyone to open the link on their workstation and complete the JAN-2027 assessment. Good luck to all!">
+      <div class="cover-wrap">
+        <div>
+          <div class="cover-logo-row" style="margin-bottom:14px;">
+            <span class="c-chip" style="background:rgba(5,150,105,0.28);border-color:#6ee7b7;color:#ecfdf5;">✅ Briefing Complete</span>
+            <span class="c-chip">JAN-2027 Assessment Open</span>
+          </div>
+          <h1 class="cover-title" style="font-size:52px;">Time for Your<br><span>2027 Assessment!</span></h1>
+          <div class="stat-strip" style="margin:18px 0 22px;">
+            <div class="stat-box" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.22);"><strong style="color:#fff;">20</strong><span style="color:#dbeafe;">Questions</span></div>
+            <div class="stat-box" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.22);"><strong style="color:#fff;">10 Min</strong><span style="color:#dbeafe;">Timer</span></div>
+            <div class="stat-box" style="background:rgba(5,150,105,0.22);border-color:#6ee7b7;"><strong style="color:#6ee7b7;">15/20</strong><span style="color:#ecfdf5;">Pass (75%)</span></div>
+            <div class="stat-box" style="background:rgba(217,119,6,0.24);border-color:#fde68a;"><strong style="color:#fde68a;">3 Max</strong><span style="color:#fef3c7;">Attempts</span></div>
+          </div>
+          <p class="cover-sub" style="font-size:19px;margin-bottom:14px;">Open this portal link on your workstation (optional Hinglish Hint on every question):</p>
+          <a href="https://itvikasrawat.github.io/PBL_ITAwareness_Training_2027/" target="_blank"
+             style="display:inline-block;background:#f59e0b;color:#0b1f4b;text-decoration:none;font-size:18px;font-weight:900;padding:13px 24px;border-radius:12px;">
+            itvikasrawat.github.io/PBL_ITAwareness_Training_2027/ &rarr;
+          </a>
+        </div>
+        <div class="cover-seal-panel">
+          <div class="iso-big-seal" style="width:215px;height:215px;">
+            <span class="k">ISO/IEC</span>
+            <span class="v" style="font-size:29px;">27001:2022</span>
+            <span class="s">Certified ISMS</span>
+          </div>
+          <div class="cover-cert-by">
+            Thank You! Any Questions?
+            <strong>Euroglobal Certifications (UK) Limited</strong>
+            Noida HQ &amp; Dehradun Branch
+          </div>
+        </div>
+      </div>
+      <div class="cover-foot">
+        <span>Pan Business Lists Pvt. Ltd. &bull; IT &amp; HR Compliance Team</span>
+        <span>Press <strong>P</strong> / Print to Save Deck PDF (Annex A.6.3 Evidence)</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PROGRESS RAIL ================= -->
+  <div class="progress-rail"><div id="progressFill" class="progress-rail-fill"></div></div>
+
+  <!-- ================= PRESENTER HUD ================= -->
+  <footer class="hud">
+    <div class="hud-left">
+      <span class="hud-brand">PBL &bull; JAN-2027</span>
+      <button type="button" class="hud-btn" onclick="prevSlide()">&larr; Prev</button>
+      <span id="slideCount" class="hud-count">01 / 20</span>
+      <button type="button" class="hud-btn" onclick="nextSlide()">Next &rarr;</button>
+    </div>
+    <div class="hud-right">
+      <span id="sessionTimer" class="hud-count" style="display:none;color:#fde68a;">00:00</span>
+      <button id="btnTimer" type="button" class="hud-btn" title="Session Timer (T)" onclick="toggleTimer()">⏱ Timer</button>
+      <button id="btnLaser" type="button" class="hud-btn" title="Laser Pointer (L)" onclick="toggleLaser()">🔴 Laser</button>
+      <button id="btnNotes" type="button" class="hud-btn" title="On-Slide Quick Tip (S)" onclick="toggleNotes()">📝 Notes</button>
+      <button id="btnPresenter" type="button" class="hud-btn" title="Private Dual-Screen Presenter View (V)" onclick="openPresenterView()">🎙 Presenter</button>
+      <button id="btnOv" type="button" class="hud-btn" title="Slide Overview (O)" onclick="toggleOverview()">▦ Slides</button>
+      <button id="btnTheme" type="button" class="hud-btn" title="Light/Dark Projector Contrast" onclick="toggleTheme()">🌙 Dark</button>
+      <button id="btnBlack" type="button" class="hud-btn" title="Blackout Screen (B)" onclick="toggleBlackout()">■ Pause</button>
+      <button type="button" class="hud-btn" title="Fullscreen (F)" onclick="toggleFullscreen()">⛶ Full</button>
+      <button type="button" class="hud-btn" title="Print PDF Handout" onclick="window.print()">🖨 PDF</button>
+    </div>
+  </footer>
+
+  <!-- ================= SPEAKER NOTES BAR ================= -->
+  <div id="notesBar" class="notes-bar"><strong>Presenter Tip:</strong> <span id="notesText">-</span></div>
+
+  <!-- ================= OVERVIEW GRID ================= -->
+  <div id="overviewBg" class="overview-bg">
+    <div class="ov-head">
+      <h2>All 20 Slides — Click Any Slide to Jump (ESC to close)</h2>
+      <button type="button" class="hud-btn" onclick="toggleOverview()">✕ Close</button>
+    </div>
+    <div id="ovGrid" class="ov-grid"></div>
+  </div>
+
+  <!-- ================= LASER POINTER & BLACKOUT ================= -->
+  <div id="laserDot" class="laser-dot"></div>
+  <div id="blackout" class="blackout" onclick="toggleBlackout()">Screen paused — click or press B to resume</div>
+  
+  <script>
+    // ============================================================
+    // PBL ANNUAL AWARENESS PRESENTATION 2027 — PRESENTER ENGINE
+    // Offline Ready • Remote/Clicker Ready • Dual Resolution
+    // ============================================================
+    const slides = Array.from(document.querySelectorAll("#deck .slide"));
+    const totalSlides = slides.length;
+    let currIdx = 0;
+
+    let timerOn = false;
+    let timerSec = 0;
+    let timerInt = null;
+    let laserOn = false;
+    let notesOpen = false;
+    let ovOpen = false;
+    let blackOpen = false;
+    let touchStartX = 0;
+
+    // ---------- SLIDE NAVIGATION ----------
+    function renderSlideState() {
+      slides.forEach((s, i) => {
+        s.classList.remove("active", "prev");
+        if (i === currIdx) s.classList.add("active");
+        else if (i < currIdx) s.classList.add("prev");
+      });
+
+      const numStr = `${String(currIdx + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+      document.getElementById("slideCount").textContent = numStr;
+      document.getElementById("progressFill").style.width = `${((currIdx + 1) / totalSlides) * 100}%`;
+
+      const note = slides[currIdx].getAttribute("data-note") || "No presenter note for this slide.";
+      document.getElementById("notesText").textContent = note;
+
+      // Update overview highlight if open
+      document.querySelectorAll("#ovGrid .ov-tile").forEach((tile, i) => {
+        tile.classList.toggle("curr", i === currIdx);
+      });
+
+      // Sync private dual-screen Presenter View window if open
+      syncPresenterView();
+    }
+
+    function goToSlide(idx) {
+      currIdx = Math.max(0, Math.min(totalSlides - 1, idx));
+      renderSlideState();
+    }
+
+    function nextSlide() {
+      if (currIdx < totalSlides - 1) {
+        currIdx++;
+        renderSlideState();
+      }
+    }
+
+    function prevSlide() {
+      if (currIdx > 0) {
+        currIdx--;
+        renderSlideState();
+      }
+    }
+
+    // ---------- PRESENTER CONTROLS ----------
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    function toggleLaser() {
+      laserOn = !laserOn;
+      document.body.classList.toggle("laser-on", laserOn);
+      document.getElementById("btnLaser").classList.toggle("on", laserOn);
+    }
+
+    function toggleNotes() {
+      notesOpen = !notesOpen;
+      document.getElementById("notesBar").classList.toggle("open", notesOpen);
+      document.getElementById("btnNotes").classList.toggle("on", notesOpen);
+    }
+
+    function toggleBlackout() {
+      blackOpen = !blackOpen;
+      document.getElementById("blackout").classList.toggle("open", blackOpen);
+      document.getElementById("btnBlack").classList.toggle("on", blackOpen);
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle("proj-dark");
+      const btn = document.getElementById("btnTheme");
+      btn.textContent = isDark ? "☀ Light" : "🌙 Dark";
+      btn.classList.toggle("on", isDark);
+    }
+
+    function toggleTimer() {
+      const badge = document.getElementById("sessionTimer");
+      const btn = document.getElementById("btnTimer");
+      if (!timerOn) {
+        timerOn = true;
+        badge.style.display = "inline-block";
+        btn.classList.add("on");
+        timerInt = setInterval(() => {
+          timerSec++;
+          const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+          const s = String(timerSec % 60).padStart(2, "0");
+          badge.textContent = `${m}:${s}`;
+          syncPresenterTimer(`${m}:${s}`);
+        }, 1000);
+      } else {
+        timerOn = false;
+        clearInterval(timerInt);
+        btn.classList.remove("on");
+      }
+    }
+
+    function buildOverview() {
+      const grid = document.getElementById("ovGrid");
+      grid.innerHTML = "";
+      slides.forEach((s, i) => {
+        const title = s.getAttribute("data-title") || `Slide ${i + 1}`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ov-tile" + (i === currIdx ? " curr" : "");
+        btn.innerHTML = `<span>SLIDE ${String(i + 1).padStart(2, "0")}</span><strong>${title}</strong>`;
+        btn.onclick = () => {
+          goToSlide(i);
+          toggleOverview();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleOverview() {
+      ovOpen = !ovOpen;
+      if (ovOpen) buildOverview();
+      document.getElementById("overviewBg").classList.toggle("open", ovOpen);
+      document.getElementById("btnOv").classList.toggle("on", ovOpen);
+    }
+
+    // Track mouse for Virtual Laser Pointer
+    document.addEventListener("mousemove", e => {
+      if (!laserOn) return;
+      const dot = document.getElementById("laserDot");
+      dot.style.left = e.clientX + "px";
+      dot.style.top = e.clientY + "px";
+    });
+
+    // ---------- SLIDE 6: LIVE PASSWORD STRENGTH LAB ----------
+    function setDemoPw(val) {
+      const inp = document.getElementById("pwDemo");
+      inp.value = val;
+      testPassword(val);
+    }
+
+    function setCheck(id, ok, text) {
+      const el = document.getElementById(id);
+      el.classList.toggle("met", ok);
+      el.textContent = `${ok ? "✅" : "☐"} ${text}`;
+    }
+
+    function testPassword(val) {
+      const v = String(val || "");
+      const hasLen = v.length >= 10;
+      const hasUp = /[A-Z]/.test(v);
+      const hasLow = /[a-z]/.test(v);
+      const hasNum = /[0-9]/.test(v);
+      const hasSym = /[^A-Za-z0-9]/.test(v);
+      const common = /password|123456|qwerty|admin|welcome|pbl123|abc123/i.test(v);
+      const notBad = v.length > 0 && !common;
+
+      setCheck("pwLen", hasLen, "At least 10 characters");
+      setCheck("pwUp", hasUp, "Uppercase (A–Z)");
+      setCheck("pwLow", hasLow, "Lowercase (a–z)");
+      setCheck("pwNum", hasNum, "Number (0–9)");
+      setCheck("pwSym", hasSym, "Symbol (! @ # $ %)");
+      setCheck("pwNoBad", notBad, "Not too common (e.g. 123456)");
+
+      const fill = document.getElementById("pwFill");
+      const status = document.getElementById("pwStatus");
+
+      if (!v) {
+        fill.style.width = "0%";
+        fill.style.background = "#dc2626";
+        status.style.color = "var(--soft)";
+        status.textContent = "Waiting for input...";
+        return;
+      }
+
+      const score = [hasLen, hasUp, hasLow, hasNum, hasSym, notBad].filter(Boolean).length;
+      const pct = Math.round((score / 6) * 100);
+      fill.style.width = pct + "%";
+
+      if (score === 6) {
+        fill.style.background = "#059669";
+        status.style.color = "#059669";
+        status.textContent = "✅ STRONG — Meets PBL Active Directory Policy!";
+      } else if (score >= 4 && hasLen) {
+        fill.style.background = "#d97706";
+        status.style.color = "#d97706";
+        status.textContent = "⚠️ MEDIUM — Add missing character type or avoid common words";
+      } else {
+        fill.style.background = "#dc2626";
+        status.style.color = "#dc2626";
+        status.textContent = hasLen
+          ? "❌ WEAK — Easily guessed! Mix Upper, Lower, Number & Symbol"
+          : "❌ TOO SHORT — PBL requires 10+ characters!";
+      }
+    }
+
+    // ---------- SLIDE 9: INTERACTIVE PHISHING GAME ----------
+    function hitPhish(el) {
+      el.classList.add("found");
+      const clueId = el.getAttribute("data-clue");
+      if (clueId) {
+        document.getElementById(clueId)?.classList.add("found");
+      }
+    }
+
+    function revealAllPhish() {
+      document.querySelectorAll(".phish-spot").forEach(el => hitPhish(el));
+    }
+
+    function resetPhish() {
+      document.querySelectorAll(".phish-spot").forEach(el => el.classList.remove("found"));
+      document.querySelectorAll(".clue-tag").forEach(el => el.classList.remove("found"));
+    }
+
+    // ---------- SLIDE 15: INTERACTIVE CLEAN DESK TOGGLE ----------
+    const DESK_RISK = [
+      { icon: "📝", title: "Sticky Note Password", text: "Password written on monitor frame — anyone walking past can steal it!" },
+      { icon: "📄", title: "Open Client Papers", text: "German handwritten forms left open during lunch or shift change." },
+      { icon: "🔓", title: "Unlocked Screen", text: "PC left open while away — unauthorized viewing or misuse risk." },
+      { icon: "📸", title: "Mobile Photo Breach", text: "Clicking a screen/invoice photo on personal phone — serious GDPR breach even if deleted!" }
+    ];
+
+    const DESK_SAFE = [
+      { icon: "🧠", title: "Zero Sticky Notes", text: "Passwords stay only in your memory — never written on desk or paper." },
+      { icon: "🗄️", title: "Papers Locked Away", text: "All sensitive printed client documents stored safely at breaks & shift end." },
+      { icon: "🔒", title: "Screen Locked (Win + L)", text: "Manually locked every time + 3-minute automatic screensaver active." },
+      { icon: "📵", title: "Personal Phone Away", text: "Zero photos of screens or client documents — 100% EU GDPR compliant!" }
+    ];
+
+    function setDeskMode(mode) {
+      const isSafe = mode === "safe";
+      document.getElementById("deskRiskBtn").classList.toggle("active", !isSafe);
+      document.getElementById("deskSafeBtn").classList.toggle("active", isSafe);
+
+      const data = isSafe ? DESK_SAFE : DESK_RISK;
+      const grid = document.getElementById("deskGrid");
+      grid.innerHTML = data.map(item => `
+        <div class="desk-tile ${isSafe ? "safe" : ""}">
+          <div class="di">${item.icon}</div>
+          <strong>${item.title}</strong>
+          <span>${item.text}</span>
+        </div>
+      `).join("");
+    }
+
+    // ---------- SLIDE 19: RAPID-FIRE AUDIENCE POLL ----------
+    function togglePollItem(item) {
+      const revealed = item.classList.toggle("revealed");
+      const badge = item.querySelector(".poll-ans");
+      if (badge) {
+        badge.textContent = revealed ? badge.getAttribute("data-ans") : "Click to Reveal";
+      }
+    }
+
+    function revealAllPolls() {
+      document.querySelectorAll(".poll-item").forEach(item => {
+        item.classList.add("revealed");
+        const badge = item.querySelector(".poll-ans");
+        if (badge) badge.textContent = badge.getAttribute("data-ans");
+      });
+    }
+
+    // Override inline toggle on poll items so badge text updates smoothly
+    document.querySelectorAll(".poll-item").forEach(item => {
+      item.removeAttribute("onclick");
+      item.addEventListener("click", () => togglePollItem(item));
+    });
+
+    // ---------- KEYBOARD / PRESENTER REMOTE SHORTCUTS ----------
+    document.addEventListener("keydown", e => {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") {
+        if (e.key === "Escape") document.activeElement.blur();
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (e.key === "Escape") {
+        if (ovOpen) toggleOverview();
+        if (blackOpen) toggleBlackout();
+        if (laserOn) toggleLaser();
+        return;
+      }
+      if (ovOpen || blackOpen) {
+        if (key === "o" && ovOpen) toggleOverview();
+        if (key === "b" && blackOpen) toggleBlackout();
+        return;
+      }
+
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === "Home") {
+        goToSlide(0);
+      } else if (e.key === "End") {
+        goToSlide(totalSlides - 1);
+      } else if (key === "f") {
+        toggleFullscreen();
+      } else if (key === "l") {
+        toggleLaser();
+      } else if (key === "o") {
+        toggleOverview();
+      } else if (key === "b") {
+        toggleBlackout();
+      } else if (key === "s") {
+        toggleNotes();
+      } else if (key === "v") {
+        openPresenterView();
+      } else if (key === "t") {
+        toggleTimer();
+      } else if (key === "p") {
+        window.print();
+      }
+    });
+
+    // Tablet touch swipe support
+    document.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 60) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // ============================================================
+    // 🎙 PRIVATE DUAL-SCREEN PRESENTER CONSOLE (Works on file://, IIS & GitHub!)
+    // ============================================================
+    const PRESENTER_SCRIPTS = [
+      {
+        time: "1 min",
+        say: "Good morning / Good afternoon everyone! Thank you time nikalne ke liye. Aaj ka session sirf formality nahi — ye hum sab ki aur humare clients ki safety ke liye hai. Pan Business Lists ek ISO/IEC 27001:2022 certified company hai (Euroglobal Certifications UK se). Aaj hum 25 min mein simple examples se dekhenge ki kaam safely kaise karein — aur uske baad chhota sa online quiz hoga!",
+        tone: "Warm smile, high energy. Left se right poore room se eye contact rakho.",
+        ask: "Ek quick check — pichle saal 2026 ka awareness quiz kis-kis ne diya tha? Hath uthao!"
+      },
+      {
+        time: "1 min",
+        say: "Aaj ke sirf 4 simple topics hain — Passwords & Lock, Phishing & Safe Browsing, EU GDPR & DLP, aur POSH & Incident Reporting. Koi boring theory nahi — jo daily PC pe karte hain bas wahi. End mein 20 questions ka exam, 10 minutes, pass 15/20 — aur har question mein Hinglish Hint button bhi hai!",
+        tone: "Reassuring tone — exam ka darr khatam karo. 'L' Laser se 4 tiles point karo.",
+        ask: "Batao, Hinglish hint sunkar thoda tension kam hua ya nahi?"
+      },
+      {
+        time: "1.5 min",
+        say: "Ek minute socho — hum kya handle karte hain? Germany, Austria, Italy, Slovenia ke real logon ke invoices, bank details aur financial forms. 20+ saal se unke trust par kaam kar rahe hain. Ek chhoti si galti — jaise galti se photo ya leaked file — fine ke saath client ka bharosa aur project dono khatre mein daal sakti hai.",
+        tone: "Proud & serious — unke kaam ki value feel karao.",
+        ask: "Kisi ne notice kiya hai German invoice pe kitni personal details hoti hain? Koi 2 cheezein batao!"
+      },
+      {
+        time: "2 min",
+        say: "ISO/IEC 27001:2022 ke sirf 3 simple words hain — C, I, A. Click C: Confidentiality (data sirf sahi logon ko dikhe — no WhatsApp, USB, phone photo). Click I: Integrity (data accurate rahe — no shared passwords, no .exe files). Click A: Availability (systems aur P: Drive kaam ke liye ready rahein).",
+        tone: "Har card click karne se pehle 1 sec pause — curiosity build hogi.",
+        ask: "Agar PC hang ho jaye aur kaam ruk jaye, toh C, I ya A mein se kaun sa toot raha hai? (Answer: Availability!)"
+      },
+      {
+        time: "15 sec",
+        say: "Chalo start karte hain Module 1 — hamari sabse pehli security wall: Password aur Screen Lock. Isse 5 questions aayenge.",
+        tone: "Crisp, quick energy shift. Zyada rukna nahi.",
+        ask: "Ready for Module 1?"
+      },
+      {
+        time: "2.5 min",
+        say: "PBL rule: 10+ characters (A-Z, a-z, 0-9, symbol), 90 din mein change, pichle 10 repeat nahi — aur 5 galat try = 15 min lockout! Live demo: Pehle 'Try Weak' (red), phir 'Try 9-Char' (sirf 9 hai — short!), phir 'Try Strong' (solid GREEN — easy phrase + symbol + number).",
+        tone: "Playful demo-host energy! Meter color back row tak clear dikhega.",
+        ask: "Koi room se ek fake strong password do — main abhi live type karke test karta hoon! (Apna real password mat bolna!)"
+      },
+      {
+        time: "1.5 min",
+        say: "Seat se uthoge — chahe 1 minute paani lene — haath automatically Win + L pe jana chahiye. Sirf monitor off karne se PC lock nahi hota! Safety net hai: 3 minute (180s) idle pe screensaver khud lock laga deta hai. Aur dusri rule: Password kisi ko mat do — chahe dost ho ya urgent German batch. Jo aapki ID pe hoga woh aapke naam pe log hoga.",
+        tone: "Firm & clear. Win + L bolte waqt haath se keyboard press gesture karo.",
+        ask: "Sab ek saath bolo — seat chhodte hi kaun si 2 keys dabani hain? (Win + L!)"
+      },
+      {
+        time: "15 sec",
+        say: "Ab Module 2 — Phishing, fake popups aur browsing safety. Agli slide pe ek live game hai — dekhte hain kaun sabse pehle hacker ko pakadta hai!",
+        tone: "Game-show excitement!",
+        ask: "Ready to catch a hacker?"
+      },
+      {
+        time: "3 min",
+        say: "Yeh ek real-style fake email hai. Isme 4 red flags chhupe hain! Wait for guesses, then click: (1) panbusines-secure.com (ek 's' gayab!), (2) URGENT!! 1 HOUR! (fear pressure), (3) Valued User + password ask, (4) verify-login-now.xyz (suspicious link).",
+        tone: "Let the room shout clues and win each reveal!",
+        ask: "Aisi mail aaye toh kya karoge — click? forward? ya Report to Team IT?"
+      },
+      {
+        time: "1.5 min",
+        say: "Kabhi popup aata hai: 'Your PC is Infected! Call this number ya FixNow.exe download karo!' Ye 100% fake scareware hai — bas tab band karo! Aur agar Desktop/Downloads se .exe, .msi, .bat, .cmd, .vbs nahi chalte, toh PC kharab nahi — PBL GPO ne malware rokne ke liye block kiya hai.",
+        tone: "Reassuring + firm warning. 'L' Laser se red file pills dikhao.",
+        ask: "Agar wahi popup baar-baar aaye toh kya karoge? (Team IT ko batayenge!)"
+      },
+      {
+        time: "1 min",
+        say: "Edge mein personal sign-in, sync aur password save isliye band hain kyunki Office Data ≠ Personal Cloud! Fake extensions bhi screen data chura sakte hain. Sirf approved favorites use karo: PBL Connect, GDP-207, Citrix, Webmail, Rediff Mail.",
+        tone: "Calm & logical — 'restrictions kyun hain' clear karo.",
+        ask: "Quick nod check — ab clear hua Edge pe ye settings kyun off hain?"
+      },
+      {
+        time: "15 sec",
+        say: "Ab aata hai Module 3 — EU GDPR & DLP. Hamare Noida aur Dehradun production floor ke liye sabse important module!",
+        tone: "Slow down slightly to signal importance.",
+        ask: "Dhyan se dekhna agle 3 slides!"
+      },
+      {
+        time: "1.5 min",
+        say: "Ye sample German invoice dekho. Laser (L) se highlight: naam, address, email, phone, Customer ID, IBAN bank number — ye SAB Personal Data hai EU GDPR ke under. Jo bhi kisi insaan ki pehchan bata sake, protect karna hai. Holiday calendar ya weather report personal data nahi hai.",
+        tone: "Clear visual pointing with 'L' Laser.",
+        ask: "Kisi person ka phone number aur email Personal Data hai ya nahi? YES ya NO?"
+      },
+      {
+        time: "2 min",
+        say: "BAHUT ZAROORI UPDATE: 2026 mein kahin OneDrive ka zikr tha — aaj se clear rakhna, OneDrive BLOCKED hai! Official files sirf Company Server (P: Drive / Production Share) pe hi save hongi. Google Drive, Dropbox, WeTransfer, USB, WhatsApp Web, Telegram, personal email, Desktop — sab strict DLP violation hain!",
+        tone: "Bold, crystal clear — pause after 'OneDrive BLOCKED hai!'",
+        ask: "Ghar pe kaam check karne ke liye file personal Gmail pe bhej sakte hain? (NO!)"
+      },
+      {
+        time: "2 min",
+        say: "Start on Risky Desk: Sticky note password, open German papers, unlocked PC, aur phone se screen photo! Phone photo — chahe kal delete kar do — serious GDPR breach hai! Phir click 'Safe PBL Desk' to flip all 4 GREEN (Annex A.7.7).",
+        tone: "Dramatic contrast! Pause 2 sec after switching to Safe Desk.",
+        ask: "Koi German word ya format samajh na aaye, toh phone photo khinchoge ya Team Leader se puchoge?"
+      },
+      {
+        time: "15 sec",
+        say: "Last module — Module 4: POSH & Incident Reporting. Security ke saath safe, respectful office atmosphere hamari top priority hai.",
+        tone: "Calm, dignified, respectful.",
+        ask: "Bas 3 slides aur, phir rapid-fire warm-up!"
+      },
+      {
+        time: "1.5 min",
+        say: "POSH = Prevention of Sexual Harassment. PBL mein zero tolerance policy hai. Polite baat, work feedback, teamwork = respect. Unwelcome jokes, comments, messages, stares ya touch = strictly unacceptable. Kabhi aisa face ya witness karo: chup mat raho, social media pe mat daalo — confidentially Internal Committee (IC) ya HR ko report karo.",
+        tone: "Serious, supportive, clear — NO jokes on this slide!",
+        ask: "POSH incident kahan report karni hai — social media, gossip, ya IC / HR?"
+      },
+      {
+        time: "1.5 min",
+        say: "Honest baat: hum sab insaan hain. Galti se bad link click ho jaye toh darr ke chhupao mat! Chhupane se risk 10× badhta hai. Sirf 3 steps: 1. STOP, 2. DO NOT HIDE, 3. REPORT IMMEDIATELY TO TEAM IT! Hum daantne ke liye nahi, data bachane ke liye hain. Aur security sirf IT ki nahi — HAR EMPLOYEE ki zimmedari hai!",
+        tone: "Warm, trust-building, non-blaming tone.",
+        ask: "Promise — weird click ho jaye toh PC 5 baar restart karoge ya seedha Team IT ko bataoge?"
+      },
+      {
+        time: "2 min",
+        say: "Exam se pehle 5 quick warm-up rounds! Sab zor se YES ya NO bolenge! Click each row 1-by-1 after room shouts.",
+        tone: "Fast, upbeat, celebratory — clap when they nail all 5!",
+        ask: "Full room answering YES or NO out loud!"
+      },
+      {
+        time: "1–2 min + Q&A",
+        say: "Awesome job everyone — aap log 100% ready ho! Pehle 2 min Q&A — koi doubt ho abhi puch lo. Phir portal open karo: 20 questions, 10 minutes, passing 15/20, max 3 attempts, Hinglish Hint included! Pass hote hi apna ISO/IEC 27001:2022 certificate print/save kar lena. Thank you & All the best!",
+        tone: "Confident, motivating, appreciative closing.",
+        ask: "Any questions before we open the JAN-2027 Assessment?"
+      }
+    ];
+
+    let presenterWin = null;
+
+    window.pblDeckControl = {
+      next: nextSlide,
+      prev: prevSlide,
+      jump: goToSlide,
+      blackout: toggleBlackout,
+      timer: toggleTimer
+    };
+
+    function openPresenterView() {
+      if (presenterWin && !presenterWin.closed) {
+        presenterWin.focus();
+        syncPresenterView();
+        return;
+      }
+      presenterWin = window.open("", "PBL_Presenter_2027", "width=980,height=720,menubar=no,toolbar=no,location=no,status=no");
+      if (!presenterWin) {
+        alert("Popup blocked! Please allow popups for this page and click Presenter again.");
+        return;
+      }
+
+      const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>PRIVATE Presenter Console — PBL 2027</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Arial,sans-serif; }
+    body { background:#0b1220; color:#f1f5f9; height:100vh; display:flex; flex-direction:column; padding:18px 22px; gap:14px; }
+    .top { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #1e293b; padding-bottom:12px; gap:12px; }
+    .badge { background:#f59e0b; color:#0f172a; font-weight:900; font-size:12px; padding:5px 12px; border-radius:99px; letter-spacing:0.6px; }
+    .timer { font-family:Consolas,monospace; font-size:21px; font-weight:900; color:#fde68a; background:#1e293b; padding:4px 12px; border-radius:10px; }
+    .stimer { font-family:Consolas,monospace; font-size:19px; font-weight:900; color:#6ee7b7; background:#052e1e; border:1.5px solid #059669; padding:4px 12px; border-radius:10px; transition:all 0.25s ease; }
+    .stimer.warn { color:#fde68a; background:#3b2706; border-color:#f59e0b; }
+    .stimer.over { color:#fecaca; background:#450a0a; border-color:#ef4444; animation:blink 1s infinite; }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.65; } }
+    .pace-wrap { display:flex; align-items:center; gap:12px; background:#111c32; border:1px solid #24334d; border-radius:10px; padding:8px 14px; }
+    .pace-track { flex:1; height:10px; background:#1e293b; border-radius:99px; overflow:hidden; }
+    .pace-fill { height:100%; width:0%; background:#10b981; border-radius:99px; transition:width 0.9s linear, background-color 0.3s ease; }
+    .pace-fill.warn { background:#f59e0b; }
+    .pace-fill.over { background:#ef4444; }
+    .pace-msg { font-size:12.5px; font-weight:900; color:#6ee7b7; white-space:nowrap; min-width:170px; text-align:right; }
+    .pace-msg.warn { color:#fde68a; }
+    .pace-msg.over { color:#fca5a5; }
+    .meta { display:grid; grid-template-columns:1.3fr 0.7fr; gap:12px; }
+    .box { background:#111c32; border:1px solid #24334d; border-radius:12px; padding:14px 16px; }
+    .lbl { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.9px; color:#94a3b8; margin-bottom:6px; display:flex; justify-content:space-between; }
+    .curr-title { font-size:22px; font-weight:900; color:#60a5fa; }
+    .next-title { font-size:16px; font-weight:700; color:#cbd5e1; }
+    .script-grid { flex:1; min-height:0; display:flex; flex-direction:column; gap:12px; overflow-y:auto; }
+    .say-box { background:#0f2557; border:2px solid #2563eb; border-radius:12px; padding:16px 18px; }
+    .say-box p { font-size:19px; line-height:1.55; color:#fff; font-weight:500; }
+    .sub-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .tone-box { background:#1e1b2e; border:1px solid #6d28d9; border-left:5px solid #a78bfa; border-radius:12px; padding:14px 16px; font-size:16px; line-height:1.45; color:#ede9fe; font-weight:600; }
+    .ask-box { background:#052e1e; border:1px solid #059669; border-left:5px solid #34d399; border-radius:12px; padding:14px 16px; font-size:16px; line-height:1.45; color:#d1fae5; font-weight:700; }
+    .controls { display:flex; justify-content:space-between; align-items:center; gap:10px; border-top:2px solid #1e293b; padding-top:12px; }
+    button { border:none; border-radius:10px; padding:13px 24px; font-size:16px; font-weight:900; cursor:pointer; }
+    .b-nav { background:#2563eb; color:#fff; min-width:140px; }
+    .b-nav:hover { background:#3b82f6; }
+    .b-sec { background:#1e293b; color:#f1f5f9; border:1px solid #334155; }
+    .b-blk { background:#b91c1c; color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="badge">🔒 PRIVATE PRESENTER SCREEN</span>
+      <span id="pNum" style="font-weight:900;font-size:16px;">Slide 01 / 20</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span id="pSlideTimer" class="stimer" title="Time left for THIS slide">01:00</span>
+      <span style="font-size:11px;color:#94a3b8;font-weight:800;">TOTAL</span>
+      <span id="pTimer" class="timer" title="Total session time">00:00</span>
+    </div>
+  </div>
+
+  <div class="pace-wrap">
+    <span id="pPace" style="font-size:12.5px;font-weight:800;color:#93c5fd;white-space:nowrap;">Slide Budget: 1 min</span>
+    <div class="pace-track"><div id="pPaceFill" class="pace-fill"></div></div>
+    <span id="pPaceMsg" class="pace-msg">On Track</span>
+  </div>
+
+  <div class="meta">
+    <div class="box"><div class="lbl">Current Slide (On Projector)</div><div id="pCurr" class="curr-title">-</div></div>
+    <div class="box"><div class="lbl">Up Next</div><div id="pNext" class="next-title">-</div></div>
+  </div>
+
+  <div class="script-grid">
+    <div class="say-box">
+      <div class="lbl" style="color:#fde68a;"><span>🗣️ Kya Bolna Hai (Ready Script)</span></div>
+      <p id="pSay">-</p>
+    </div>
+    <div class="sub-grid">
+      <div class="tone-box">
+        <div class="lbl" style="color:#c4b5fd;">🎭 Kaise Bolna Hai (Tone / Action)</div>
+        <div id="pTone">-</div>
+      </div>
+      <div class="ask-box">
+        <div class="lbl" style="color:#6ee7b7;">🙋 Audience Interaction</div>
+        <div id="pAsk">-</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="b-nav" onclick="window.opener&&window.opener.pblDeckControl.prev()">&larr; Prev</button>
+    <div style="display:flex;gap:8px;">
+      <button class="b-sec" onclick="window.opener&&window.opener.pblDeckControl.timer()">⏱ Timer</button>
+      <button class="b-blk" onclick="window.opener&&window.opener.pblDeckControl.blackout()">■ Pause Screen</button>
+    </div>
+    <button class="b-nav" onclick="window.opener&&window.opener.pblDeckControl.next()">Next &rarr;</button>
+  </div>
+
+  <script>
+    document.addEventListener("keydown", function(e) {
+      if (!window.opener || !window.opener.pblDeckControl) return;
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); window.opener.pblDeckControl.next(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); window.opener.pblDeckControl.prev(); }
+      else if (e.key.toLowerCase() === "b") { window.opener.pblDeckControl.blackout(); }
+      else if (e.key.toLowerCase() === "t") { window.opener.pblDeckControl.timer(); }
+    });
+  <\/script>
+</body>
+</html>`;
+
+      presenterWin.document.open();
+      presenterWin.document.write(html);
+      presenterWin.document.close();
+      setTimeout(syncPresenterView, 80);
+    }
+
+    let slidePaceInt = null;
+    let slidePaceTotal = 60;
+    let slidePaceElapsed = 0;
+
+    function parseSlideSeconds(timeStr) {
+      const s = String(timeStr || "1 min").toLowerCase();
+      if (s.includes("sec")) {
+        const n = parseFloat(s);
+        return Math.max(10, Math.round(isNaN(n) ? 15 : n));
+      }
+      if (s.includes("q&a")) return 120;
+      const n = parseFloat(s);
+      return Math.max(15, Math.round((isNaN(n) ? 1 : n) * 60));
+    }
+
+    function fmtPace(sec) {
+      const a = Math.abs(Math.round(sec));
+      return `${String(Math.floor(a / 60)).padStart(2, "0")}:${String(a % 60).padStart(2, "0")}`;
+    }
+
+    function paintSlidePace() {
+      try {
+        if (!presenterWin || presenterWin.closed) {
+          clearInterval(slidePaceInt);
+          return;
+        }
+        const d = presenterWin.document;
+        const st = d.getElementById("pSlideTimer");
+        const fill = d.getElementById("pPaceFill");
+        const msg = d.getElementById("pPaceMsg");
+        if (!st || !fill || !msg) return;
+
+        const left = slidePaceTotal - slidePaceElapsed;
+        const pct = Math.min(100, (slidePaceElapsed / slidePaceTotal) * 100);
+        fill.style.width = pct + "%";
+
+        st.classList.remove("warn", "over");
+        fill.classList.remove("warn", "over");
+        msg.classList.remove("warn", "over");
+
+        if (left < 0) {
+          st.textContent = `-${fmtPace(left)}`;
+          st.classList.add("over");
+          fill.classList.add("over");
+          msg.classList.add("over");
+          msg.textContent = `OVER +${fmtPace(left)} → NEXT!`;
+        } else if (left <= Math.max(10, Math.round(slidePaceTotal * 0.25))) {
+          st.textContent = fmtPace(left);
+          st.classList.add("warn");
+          fill.classList.add("warn");
+          msg.classList.add("warn");
+          msg.textContent = `Wrap up (${fmtPace(left)} left)`;
+        } else {
+          st.textContent = fmtPace(left);
+          msg.textContent = `${fmtPace(left)} left on slide`;
+        }
+      } catch (e) {
+        clearInterval(slidePaceInt);
+      }
+    }
+
+    function startSlidePace(timeStr) {
+      clearInterval(slidePaceInt);
+      slidePaceTotal = parseSlideSeconds(timeStr);
+      slidePaceElapsed = 0;
+      paintSlidePace();
+      slidePaceInt = setInterval(() => {
+        slidePaceElapsed++;
+        paintSlidePace();
+      }, 1000);
+    }
+
+    function syncPresenterView() {
+      try {
+        if (!presenterWin || presenterWin.closed) return;
+        const d = presenterWin.document;
+        const sc = PRESENTER_SCRIPTS[currIdx] || { time: "1 min", say: "-", tone: "-", ask: "-" };
+        const currTitle = slides[currIdx].getAttribute("data-title") || `Slide ${currIdx + 1}`;
+        const nextTitle = currIdx < totalSlides - 1
+          ? (slides[currIdx + 1].getAttribute("data-title") || `Slide ${currIdx + 2}`)
+          : "End of Presentation 🎉";
+
+        d.getElementById("pNum").textContent = `Slide ${String(currIdx + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+        d.getElementById("pPace").textContent = `Slide Budget: ${sc.time}`;
+        d.getElementById("pCurr").textContent = currTitle;
+        d.getElementById("pNext").textContent = nextTitle;
+        d.getElementById("pSay").textContent = sc.say;
+        d.getElementById("pTone").textContent = sc.tone;
+        d.getElementById("pAsk").textContent = sc.ask;
+        d.getElementById("pTimer").textContent = document.getElementById("sessionTimer").textContent || "00:00";
+
+        startSlidePace(sc.time);
+      } catch (e) {}
+    }
+
+    function syncPresenterTimer(str) {
+      try {
+        if (!presenterWin || presenterWin.closed) return;
+        presenterWin.document.getElementById("pTimer").textContent = str;
+      } catch (e) {}
+    }
+
+    // Initialize
+    renderSlideState();
+  </script>
+</body>
+</html>
