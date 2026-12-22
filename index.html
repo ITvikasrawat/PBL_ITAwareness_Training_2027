@@ -285,9 +285,9 @@
     .cert-pf { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; }
     .cert-desc { font-size: 13.5px; color: #334155; line-height: 1.55; max-width: 560px; margin: 0 auto 12px; }
     .cert-id { font-family: Consolas, monospace; font-size: 11px; font-weight: 800; color: var(--text-muted); background: #f8fafc; border: 1px dashed #cbd5e1; display: inline-block; padding: 4px 12px; border-radius: 6px; margin-bottom: 20px; }
-    .cert-sigs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: end; margin-top: 10px; }
-    .sig-col img { height: 46px; display: block; margin: 0 auto -3px; object-fit: contain; }
-    .sig-line { border-top: 1.5px solid #334155; margin: 4px auto; width: 85%; }
+    .cert-sigs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: end; margin-top: 16px; }
+    .sig-col img { height: 78px; width: auto; max-width: 210px; display: block; margin: 0 auto -10px; object-fit: contain; mix-blend-mode: multiply; }
+    .sig-line { border-top: 1.5px solid #334155; margin: 4px auto; width: 72%; }
     .sig-col strong { display: block; font-size: 11px; color: var(--navy); }
     .sig-col span { display: block; font-size: 10px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; }
     .review-card { padding: 20px 22px; }
@@ -354,6 +354,7 @@
       .app-shell { padding: 0; max-width: 100%; }
       .result-grid { display: block; }
       .cert-frame { box-shadow: none; border-width: 8px; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sig-col img { height: 84px; max-width: 220px; margin-bottom: -10px; }
     }
   </style>
 </head>
