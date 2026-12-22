@@ -276,7 +276,23 @@
     .email-note { font-size: 12px; font-weight: 600; color: var(--text-muted); background: var(--surface-alt); border: 1px solid var(--border); padding: 9px 11px; border-radius: 8px; margin: 12px 0; text-align: left; line-height: 1.45; }
     .result-right { display: flex; flex-direction: column; gap: 16px; }
     .cert-frame { background: #fff; border: 9px solid var(--branch-primary); padding: 6px; border-radius: 8px; box-shadow: var(--shadow); }
-    .cert-inner { border: 2px solid #d97706; padding: 28px 34px; text-align: center; background: radial-gradient(circle at top right, #f8fafc, #fff 60%); }
+    .cert-inner { border: 2px solid #d97706; padding: 28px 34px; text-align: center; background: radial-gradient(circle at top right, #f8fafc, #fff 60%); position: relative; }
+    .iso-seal {
+      position: absolute; top: 18px; right: 20px; width: 92px; height: 92px; border-radius: 50%;
+      background: linear-gradient(145deg, #0f2557, #1e3a8a); color: #fff;
+      border: 3px solid #d97706; outline: 2px solid #0f2557; outline-offset: -7px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; box-shadow: 0 6px 14px rgba(15, 37, 87, 0.22); line-height: 1.15;
+    }
+    .iso-seal span { font-size: 7.5px; font-weight: 800; letter-spacing: 0.7px; color: #fde68a; text-transform: uppercase; }
+    .iso-seal strong { font-size: 11px; font-weight: 900; margin: 2px 0; letter-spacing: 0.3px; }
+    .iso-seal em { font-style: normal; font-size: 7px; font-weight: 700; color: #dbeafe; text-transform: uppercase; }
+    .cert-body-note { font-size: 10.5px; color: #475569; font-weight: 700; margin-top: 16px; padding-top: 10px; border-top: 1px dashed #cbd5e1; letter-spacing: 0.3px; }
+    .cia-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 13px;
+    }
+    .cia-item { background: #fff; border: 1px solid var(--border); border-left: 4px solid #d97706; border-radius: 9px; padding: 9px 12px; font-size: 11.8px; color: var(--text-muted); font-weight: 600; }
+    .cia-item strong { color: var(--navy); }
     .cert-logo { height: 44px; margin-bottom: 6px; }
     .cert-co { font-size: 11px; font-weight: 800; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; }
     .cert-title { font-family: Georgia, "Times New Roman", serif; font-size: 30px; color: var(--navy); letter-spacing: 1px; margin: 8px 0 6px; text-transform: uppercase; }
@@ -389,7 +405,7 @@
       <div class="lobby-grid">
         <div class="lobby-hero">
           <div>
-            <div class="hero-chip">ISO/IEC 27001 &bull; EU GDPR &bull; POSH &bull; JAN-2027</div>
+            <div class="hero-chip">ISO/IEC 27001:2022 Certified &bull; EU GDPR &bull; POSH &bull; JAN-2027</div>
             <h1>Annual Policy Awareness &amp; Assessment Program 2027</h1>
             <p class="lead">
               Mandatory compliance briefing and exam for all Noida HQ &amp; Dehradun Branch team members at
@@ -455,7 +471,13 @@
           <h2>Step 2: Quick Policy Briefing (JAN-2027)</h2>
           <p>Read all 4 modules carefully — the 20-question exam is based directly on PBL's active security &amp; HR policies.</p>
         </div>
-        <div class="db-badge ok">4 Modules &bull; Official Policy</div>
+        <div class="db-badge ok">ISO/IEC 27001:2022 &bull; 4 Modules</div>
+      </div>
+
+      <div class="cia-strip">
+        <div class="cia-item"><strong>Confidentiality:</strong> Data sirf authorized logon ko dikhe (no USB / WhatsApp / photos).</div>
+        <div class="cia-item"><strong>Integrity:</strong> Data tamper na ho (no shared passwords, no malware / .exe files).</div>
+        <div class="cia-item"><strong>Availability:</strong> Systems aur Server P: Drive hamesha safe &amp; ready rahein.</div>
       </div>
 
       <div class="brief-grid">
@@ -638,16 +660,21 @@
         <div class="result-right">
           <div id="certFrame" class="cert-frame" style="display:none;">
             <div class="cert-inner">
+              <div class="iso-seal">
+                <span>ISO/IEC</span>
+                <strong>27001:2022</strong>
+                <em>Certified ISMS</em>
+              </div>
               <img class="cert-logo" src="pbl-logo.png" alt="PBL Logo" onerror="this.style.display='none';">
               <div class="cert-co">Pan Business Lists Pvt. Ltd. &bull; <span id="certLoc">Noida</span> Office</div>
               <h2 class="cert-title">Certificate of Completion</h2>
-              <div id="certCycle" class="cert-cycle">JAN-2027 &bull; ISO 27001 / GDPR / POSH</div>
+              <div id="certCycle" class="cert-cycle">JAN-2027 &bull; ISO/IEC 27001:2022 (Annex A.6.3) &bull; EU GDPR &bull; POSH</div>
               <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;">This is proudly presented to</div>
               <div><span id="certName" class="cert-name">-</span></div>
               <div id="certPf" class="cert-pf">PF Code: -</div>
               <p class="cert-desc">
                 For successfully completing the annual mandatory training &amp; assessment on<br>
-                <strong>IT Security, Phishing Defense, EU GDPR Data Privacy, DLP &amp; POSH</strong><br>
+                <strong>ISO/IEC 27001:2022 Information Security, Phishing Defense, EU GDPR, DLP &amp; POSH</strong><br>
                 with a verified score of <strong id="certScoreLine" style="color:#059669;">-</strong>.
               </p>
               <div class="cert-id">CERTIFICATE ID: <strong id="certId">-</strong></div>
@@ -670,6 +697,9 @@
                   <strong>Mr. Parmanand Thapliyal</strong>
                   <span>HR Manager</span>
                 </div>
+              </div>
+              <div class="cert-body-note">
+                Pan Business Lists Pvt. Ltd. is ISO/IEC 27001:2022 Certified by <strong>Euroglobal Certifications (UK) Limited</strong> &bull; Evidence Ref: Clause 7.2/7.3 &amp; Annex A.6.3
               </div>
             </div>
           </div>
@@ -714,7 +744,7 @@
 
   <div id="toast" class="toast"></div>
   <footer class="site-foot">
-    &copy; 2027 Pan Business Lists Pvt. Ltd. &bull; Internal Compliance Portal &bull; All assessments are logged for ISO 27001 / GDPR / POSH audit records.
+    &copy; 2027 Pan Business Lists Pvt. Ltd. (ISO/IEC 27001:2022 Certified by Euroglobal Certifications (UK) Limited) &bull; All assessments are logged for Annex A.6.3, EU GDPR &amp; POSH audit records.
   </footer>
 
   <script>
@@ -734,7 +764,7 @@
       { id: "Q2", module: "IT Security", q: "How often must standard employee passwords be changed, and how many previous passwords cannot be reused?", opt: { A: "Every 90 days; last 10 passwords cannot be reused", B: "Every 30 days; last 2 passwords cannot be reused", C: "Once a year; any old password can be reused", D: "Never expires; only change if forgotten" }, ans: "A", hint: "Teen mahine (90 din) mein change karna padta hai aur pichle das password repeat nahi kar sakte.", explain: "Standard domain policy enforces 90-day max password age and remembers the last 10 passwords." },
       { id: "Q3", module: "IT Security", q: "What happens if someone enters the wrong password 5 times in a row on a PBL workstation?", opt: { A: "The computer permanently deletes user files", B: "Nothing happens; unlimited tries are allowed", C: "The account is locked for 24 hours", D: "The account locks out automatically for 15 minutes" }, ans: "D", hint: "5 galat tries ke baad pandrah minute (15 min) ka auto lockout lagta hai.", explain: "Domain lockout threshold is 5 failed attempts with a 15-minute lockout duration." },
       { id: "Q4", module: "IT Security", q: "What should you do every time you step away from your desk, and after how much idle time does the PBL corporate screensaver auto-lock?", opt: { A: "Only turn off the monitor; auto-lock is 30 minutes", B: "Press Win + L immediately; auto-lock triggers after 3 minutes", C: "Close Edge browser; no auto-lock is configured", D: "Ask the person next to you to keep watching; auto-lock is 1 hour" }, ans: "B", hint: "Seat chhodte hi manual lock key dabao — system khud bhi sirf teen minute idle rehne par lock ho jata hai.", explain: "Manual Win + L is mandatory; GPO also enforces a password-protected screensaver after 180 seconds (3 min)." },
-      { id: "Q5", module: "IT Security", q: "A teammate says their PC is slow and asks for your login password to finish an urgent German client batch. What should you do?", opt: { A: "Share it on WhatsApp and delete the message later", B: "Write it on a sticky note and give it only for one hour", C: "Politely refuse — never share passwords; ask them to contact IT/TL", D: "Let them use your ID after office hours" }, ans: "C", hint: "Password kisi ko bhi dena mana hai, chahe kitna bhi urgent kaam ya dost hi kyun na ho.", explain: "Shared credentials break accountability and violate ISO 27001 access control policies." },
+      { id: "Q5", module: "IT Security", q: "Under ISO/IEC 27001:2022, a teammate says their PC is slow and asks for your login password to finish an urgent German client batch. What should you do?", opt: { A: "Share it on WhatsApp and delete the message later", B: "Write it on a sticky note and give it only for one hour", C: "Politely refuse — never share passwords; ask them to contact IT/TL", D: "Let them use your ID after office hours" }, ans: "C", hint: "Password kisi ko bhi dena mana hai, chahe kitna bhi urgent kaam ya dost hi kyun na ho.", explain: "Shared credentials break accountability and violate ISO/IEC 27001:2022 (Annex A.5.17 — Authentication Information)." },
       { id: "Q6", module: "Phishing & Browsing", q: "You receive an email claiming to be from 'IT Support' saying 'Your mailbox will close in 1 hour — click here and enter your password.' What is the right action?", opt: { A: "Enter your password quickly so work does not stop", B: "Do not click or reply — report it immediately to Team IT", C: "Forward it to all production colleagues to warn them", D: "Reply asking for their employee ID and password first" }, ans: "B", hint: "Jaldi aur darr dikhane wale password-maangne wale emails phishing hote hain — click mat karo, IT ko batao.", explain: "Urgent credential requests are classic phishing; always report to Team IT without clicking links." },
       { id: "Q7", module: "Phishing & Browsing", q: "Which clue best helps you spot a phishing email pretending to be from a genuine company or client?", opt: { A: "Professional company logo in the footer", B: "Correct greeting with your first name", C: "Email sent during normal office hours", D: "Misspelled sender domain (e.g., panbusines-secure.com) and urgent pressure link" }, ans: "D", hint: "Asli logo fake ho sakta hai — hamesha sender ke '@' ke baad wale domain ki spelling check karo!", explain: "Attackers spoof logos, but misspelled sender domains and urgent links expose phishing attempts." },
       { id: "Q8", module: "Phishing & Browsing", q: "You download a helper .exe or .bat file to Desktop or Downloads and try to run it, but Windows blocks it. Why?", opt: { A: "PBL security policy blocks portable executables/scripts from user folders to stop malware", B: "Your mouse or keyboard needs replacement", C: "Only files larger than 1 GB can run from Downloads", D: "Windows only allows .bat files on Sundays" }, ans: "A", hint: "Desktop/Downloads se .exe/.msi/.bat chalana malware rokne ke liye GPO se band kiya gaya hai.", explain: "Software Restriction Policy blocks .exe, .msi, .bat, .cmd, and .vbs in Desktop, Downloads, and Documents." },
@@ -743,13 +773,13 @@
       { id: "Q11", module: "GDPR & DLP", q: "While processing invoices or handwritten forms for European clients (Germany, Austria, Italy, Slovenia), which of the following counts as Personal Data under EU GDPR?", opt: { A: "Only a person's full name (not email or phone)", B: "Only government passport numbers", C: "Public holiday calendars and weather reports", D: "Any information that can identify a living person (name, address, email, phone, bank/ID details)" }, ans: "D", hint: "Aisi koi bhi jankari jisse kisi insaan ki pehchan ho sake (naam, pata, phone, email, bank) GDPR mein Personal Data hai.", explain: "EU GDPR protects any direct or indirect identifier tied to a natural person." },
       { id: "Q12", module: "GDPR & DLP", q: "Where MUST you store official work files on PBL workstations?", opt: { A: "Only on the authorized Company Server (P: Drive / Production Share)", B: "Personal OneDrive or Google Drive for easy backup", C: "Local Desktop folder so you can find it fast", D: "Your personal USB pen drive" }, ans: "A", hint: "OneDrive, Google Drive aur USB sab blocked hain — office ka data sirf Company Server (P: Drive) par hi rakho!", explain: "Only the Company Server (P: Drive / Production Share) is approved; OneDrive, cloud drives, and USB storage are blocked." },
       { id: "Q13", module: "GDPR & DLP", q: "Which of these actions is a strict DLP (Data Loss Prevention) violation at PBL?", opt: { A: "Opening PBL Connect (pblconnect.local) in Edge", B: "Accessing authorized Citrix / GDP-207 work portals", C: "Sending client invoice data via WhatsApp Web, WeTransfer, personal email, or USB drive", D: "Reporting a hardware issue to Team IT" }, ans: "C", hint: "Client ka data WhatsApp, personal email, cloud upload ya USB se bahar bhejna sabse bada violation hai.", explain: "Removable storage, WhatsApp Web, Telegram Web, WeTransfer, and personal cloud drives are blocked under DLP controls." },
-      { id: "Q14", module: "GDPR & DLP", q: "What does PBL's Clean Desk & Clean Screen policy require during breaks and at shift end?", opt: { A: "Wipe dust off the desk daily and keep a plant", B: "Lock the screen and secure/remove any printed or sensitive client documents from open view", C: "Leave handwritten forms open so the next shift can read them immediately", D: "Never drink water inside the office" }, ans: "B", hint: "Desk par koi sensitive paper khula na chhodo aur screen lock karke utho.", explain: "Clean Desk & Clean Screen prevents unauthorized viewing or loss of physical and digital client data." },
+      { id: "Q14", module: "GDPR & DLP", q: "What does PBL's ISO/IEC 27001:2022 Clean Desk & Clean Screen policy require during breaks and at shift end?", opt: { A: "Wipe dust off the desk daily and keep a plant", B: "Lock the screen and secure/remove any printed or sensitive client documents from open view", C: "Leave handwritten forms open so the next shift can read them immediately", D: "Never drink water inside the office" }, ans: "B", hint: "Desk par koi sensitive paper khula na chhodo aur screen lock karke utho.", explain: "ISO/IEC 27001:2022 (Annex A.7.7 — Clear Desk and Clear Screen) prevents unauthorized viewing or loss of client data." },
       { id: "Q15", module: "GDPR & DLP", q: "If an operator takes a photo of a client invoice or computer screen on their personal mobile phone to remember a German word or format, that is:", opt: { A: "Completely fine if deleted the next day", B: "Allowed during night shift only", C: "Allowed as long as the phone is on silent mode", D: "Strictly prohibited — it is a serious GDPR/security breach" }, ans: "D", hint: "Client ka screen ya paper personal phone se click karna (chahe baad mein delete kar do) data leak maana jata hai!", explain: "Capturing client data on personal devices bypasses all DLP controls and is a serious compliance violation." },
       { id: "Q16", module: "POSH & Reporting", q: "What does POSH stand for under workplace compliance law in India?", opt: { A: "Prevention of Sexual Harassment", B: "Policy of Office Safety & Hygiene", C: "Protection of Server Hardware", D: "Polite Office Social Habits" }, ans: "A", hint: "Workplace par harassment rokne ke liye bane law ka poora naam.", explain: "POSH stands for Prevention of Sexual Harassment (of Women at Workplace Act)." },
       { id: "Q17", module: "POSH & Reporting", q: "Which of the following is considered inappropriate workplace behavior under the POSH policy?", opt: { A: "Giving polite feedback about task accuracy", B: "Wishing colleagues good morning professionally", C: "Unwelcome jokes, suggestive comments, messages, or unwanted physical contact", D: "Inviting the full team to an official project meeting" }, ans: "C", hint: "Koi bhi mazaak, comment, message ya touch jo saamne wale ko uncomfortable kare, galat hai.", explain: "Zero tolerance applies to any unwelcome verbal, non-verbal, digital, or physical conduct." },
       { id: "Q18", module: "POSH & Reporting", q: "If you experience or witness a POSH incident at the workplace, who should you report it to?", opt: { A: "Internal Committee (IC) / HR Department confidentially", B: "Post about it on Facebook or Instagram", C: "Ignore it and stay silent forever", D: "Discuss it only as gossip with outside friends" }, ans: "A", hint: "POSH mamla confidential tarike se seedha Internal Committee (IC) ya HR ko hi report karna chahiye.", explain: "Formal, confidential reporting to the IC or HR ensures fair investigation and protection." },
-      { id: "Q19", module: "POSH & Reporting", q: "You accidentally click a suspicious link, see an unusual popup, or suspect a data leak / malware on your PC. What must you do FIRST?", opt: { A: "Stay quiet and hope nobody notices", B: "Stop using it, do not try to hide it, and report immediately to Team IT", C: "Restart the PC five times and go home", D: "Post a screenshot in a personal WhatsApp group asking friends" }, ans: "B", hint: "Galti chhupane se risk badhta hai — turant kaam rok ke Team IT ko alert karo!", explain: "Fast incident reporting to Team IT helps contain damage immediately before it spreads." },
-      { id: "Q20", module: "POSH & Reporting", q: "At Pan Business Lists Pvt. Ltd. (Noida & Dehradun), who is responsible for IT security, GDPR compliance, and protecting client data?", opt: { A: "Only the IT Team", B: "Only the Security Guard at the main gate", C: "Only Senior Management & Team Leaders", D: "Every employee, team member, and manager equally" }, ans: "D", hint: "Security sirf IT ka kaam nahi hai — har ek employee ki zimmedari hai!", explain: "Information security and privacy compliance rely on every individual following daily policies." }
+      { id: "Q19", module: "POSH & Reporting", q: "You accidentally click a suspicious link, see an unusual popup, or suspect a data leak / malware on your PC. What must you do FIRST?", opt: { A: "Stay quiet and hope nobody notices", B: "Stop using it, do not try to hide it, and report immediately to Team IT", C: "Restart the PC five times and go home", D: "Post a screenshot in a personal WhatsApp group asking friends" }, ans: "B", hint: "Galti chhupane se risk badhta hai — turant kaam rok ke Team IT ko alert karo!", explain: "ISO/IEC 27001:2022 (Annex A.6.8 — Event Reporting) requires fast reporting to Team IT to contain damage early." },
+      { id: "Q20", module: "POSH & Reporting", q: "At Pan Business Lists Pvt. Ltd. (an ISO/IEC 27001:2022 certified company), who is responsible for IT security, GDPR compliance, and protecting client data?", opt: { A: "Only the IT Team", B: "Only the Security Guard at the main gate", C: "Only Senior Management & Team Leaders", D: "Every employee, team member, and manager equally" }, ans: "D", hint: "Security sirf IT ka kaam nahi hai — har ek employee ki zimmedari hai!", explain: "Under ISO/IEC 27001:2022 ISMS, information security and privacy compliance are every employee's responsibility." }
     ];
 
     const MODULES_ORDER = ["IT Security", "Phishing & Browsing", "GDPR & DLP", "POSH & Reporting"];
@@ -1265,7 +1295,7 @@
 
     function populateCertificate(info) {
       document.getElementById("certLoc").textContent = info.location || "Noida";
-      document.getElementById("certCycle").textContent = `${CYCLE_CODE} • ISO 27001 / GDPR / POSH`;
+      document.getElementById("certCycle").textContent = `${CYCLE_CODE} • ISO/IEC 27001:2022 (Annex A.6.3) • EU GDPR • POSH`;
       document.getElementById("certName").textContent = info.employeeName || "-";
       document.getElementById("certPf").textContent = `PF Code: ${info.pfCode || "-"}`;
       document.getElementById("certScoreLine").textContent = `${info.score || "-"}${info.percentage ? " (" + info.percentage + ")" : ""}`;
