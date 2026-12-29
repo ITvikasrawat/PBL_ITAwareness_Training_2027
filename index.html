@@ -265,7 +265,6 @@
       border: 1px solid #d7e0ec;
       box-shadow: inset 0 4px 0 var(--mod-c), 0 8px 22px -14px rgba(15, 37, 87, 0.16);
       border-radius: 14px; padding: 11px 15px;
-      box-shadow: 0 8px 22px -14px rgba(15, 37, 87, 0.16);
       display: flex; flex-direction: column; justify-content: flex-start; gap: 8px;
       min-height: 0; overflow: hidden;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
@@ -1355,9 +1354,209 @@
       .kpi-mini { padding: 3px 4px; }
       .phish-body { padding: 4px 8px; line-height: 1.3; }
     }
+
+    /* ================= MODERN 4-DIGIT SESSION PIN GATE ================= */
+    .pin-overlay {
+      position: fixed; inset: 0; z-index: 5000;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      background-color: #061028;
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.55) 0%, transparent 44%),
+        radial-gradient(circle at 14% 86%, rgba(5, 150, 105, 0.36) 0%, transparent 42%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      opacity: 1; transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+    .pin-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .pin-card {
+      position: relative; overflow: hidden;
+      width: 100%; max-width: 446px; background: #ffffff;
+      border-radius: 22px; padding: 34px 34px 26px; text-align: center;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255,255,255,0.18);
+      animation: pinCardIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pinCardIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pin-top-stripe {
+      position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #0b1f4b 0%, #2563eb 52%, #059669 100%);
+    }
+    .pin-brand-row {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 99px;
+      padding: 5px 13px 5px 9px; margin-bottom: 18px;
+    }
+    .pin-brand-row img { height: 22px; width: auto; display: block; }
+    .pin-iso-pill {
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.7px; text-transform: uppercase;
+      color: #1e3a8a; border-left: 1px solid #cbd5e1; padding-left: 9px;
+    }
+
+    .pin-shield-wrap {
+      position: relative; width: 72px; height: 72px; margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pin-shield-wrap::before {
+      content: ""; position: absolute; inset: -6px; border-radius: 22px;
+      background: radial-gradient(circle, rgba(37,99,235,0.22), transparent 72%);
+      animation: pinPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pinPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50%      { transform: scale(1.1); opacity: 0.5; }
+    }
+    .pin-shield {
+      position: relative; width: 68px; height: 68px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      background: linear-gradient(135deg, #2563eb 0%, #0b1f4b 100%);
+      box-shadow: 0 14px 26px -8px rgba(37, 99, 235, 0.55);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .pin-shield.ok {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      box-shadow: 0 14px 26px -8px rgba(5, 150, 105, 0.55);
+      transform: scale(1.06);
+    }
+    .pin-shield svg { width: 32px; height: 32px; display: block; }
+
+    .pin-card h2 { font-size: 21px; font-weight: 900; color: var(--navy); letter-spacing: -0.3px; line-height: 1.2; margin-bottom: 6px; }
+    .pin-sub { font-size: 13px; color: var(--text-muted); line-height: 1.48; margin-bottom: 20px; font-weight: 500; }
+
+    .pin-boxes { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; }
+    .pin-digit {
+      width: 60px; height: 68px; border-radius: 14px;
+      border: 2px solid #cbd5e1; border-bottom-width: 4px;
+      background: #f8fafc; color: var(--navy);
+      font-size: 28px; font-weight: 900; text-align: center;
+      font-family: Consolas, "Segoe UI", monospace; outline: none;
+      transition: all 0.16s ease;
+    }
+    .pin-digit:focus {
+      border-color: #2563eb; background: #eff6ff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+      transform: translateY(-2px);
+    }
+    .pin-digit.filled { border-color: #1e3a8a; background: #fff; }
+    .pin-boxes.shake { animation: pinShake 0.42s ease; }
+    .pin-boxes.shake .pin-digit { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .pin-toggle-row { margin-bottom: 14px; }
+    .pin-eye-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: none; background: transparent; color: var(--text-light);
+      font-size: 12px; font-weight: 700; cursor: pointer; padding: 3px 8px; border-radius: 6px;
+    }
+    .pin-eye-btn:hover { background: #f1f5f9; color: var(--navy); }
+
+    .pin-err {
+      display: none; background: var(--bad-soft); border: 1px solid var(--bad-border);
+      color: var(--bad); font-size: 12px; font-weight: 700;
+      padding: 9px 12px; border-radius: 10px; margin-bottom: 14px; line-height: 1.4;
+    }
+    .pin-err.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .pin-submit-btn {
+      width: 100%; padding: 14px 18px; border-radius: 12px;
+      font-size: 14.5px; font-weight: 900; border: none; cursor: pointer;
+      color: #fff; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.5);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pin-submit-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+    .pin-submit-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
+
+    .pin-foot {
+      margin-top: 16px; padding-top: 12px; border-top: 1px dashed #e2e8f0;
+      font-size: 11px; color: var(--text-light); font-weight: 700;
+    }
+
+    @media (max-width: 480px) {
+      .pin-card { padding: 28px 20px 22px; }
+      .pin-digit { width: 52px; height: 60px; font-size: 24px; }
+      .pin-boxes { gap: 9px; }
+    }
+
+    /* TABLET / MOBILE RULES (restored) */
+    @media (max-width: 1080px) {
+      .stepper { display: none; }
+    }
+    @media (max-width: 960px) {
+      .lobby-grid, .brief-grid, .exam-grid, .result-grid, .cia-pills, .kpi-mini-row, .do-dont, .flow-strip, .steps3-strip { grid-template-columns: 1fr; height: auto; }
+      .flow-arr, .s3-arr { display: none; }
+      #stage2.active { height: auto; overflow: visible; }
+      .brief-footer { flex-direction: column; align-items: stretch; }
+      .gate-center { width: 100%; max-width: none; }
+      .exam-rail, .exam-main { height: auto; overflow: visible; }
+      .q-wmark, .opt-num-hint, .kb-tip { display: none; }
+      .q-prompt { padding-right: 0; font-size: 17px; }
+      .site-foot { height: auto; line-height: 1.4; padding: 8px 12px; white-space: normal; }
+    }
+
+    /* PRINT CERTIFICATE (restored + Landscape A4 + hides PIN overlay!) */
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body { padding: 0; background: #fff; }
+      .topbar, .score-panel, .review-card, .site-foot, .modal-bg, .toast, .no-print, .pin-overlay { display: none !important; }
+      .app-shell { padding: 0; max-width: 100%; }
+      .result-grid { display: block; }
+      .cert-frame { box-shadow: none; border-width: 8px; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sig-col img { height: 84px; max-width: 220px; margin-bottom: -10px; }
+    }
   </style>
 </head>
 <body>
+  <!-- MODERN 4-DIGIT SESSION PIN GATE -->
+  <div id="pinOverlay" class="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <form class="pin-card" onsubmit="handlePinSubmit(event)">
+      <div class="pin-top-stripe"></div>
+
+      <div class="pin-brand-row">
+        <img src="pbl-logo.png" alt="PBL Logo" onerror="this.style.display='none';">
+        <span class="pin-iso-pill">ISO/IEC 27001:2022 &bull; JAN-2027</span>
+      </div>
+
+      <div class="pin-shield-wrap">
+        <div id="pinShield" class="pin-shield">
+          <svg id="pinShieldSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6L12 2z"></path>
+            <rect x="9" y="11" width="6" height="4.5" rx="1"></rect>
+            <path d="M10.2 11V9.5a1.8 1.8 0 0 1 3.6 0V11"></path>
+          </svg>
+        </div>
+      </div>
+
+      <h2 id="pinTitle">Annual Compliance Assessment 2027</h2>
+      <p class="pin-sub">Enter the <strong>4-digit Session PIN</strong> shared by your Trainer to unlock the portal.</p>
+
+      <div id="pinBoxes" class="pin-boxes">
+        <input class="pin-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN digit 1">
+        <input class="pin-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN digit 2">
+        <input class="pin-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN digit 3">
+        <input class="pin-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN digit 4">
+      </div>
+
+      <div class="pin-toggle-row">
+        <button id="pinEyeBtn" type="button" class="pin-eye-btn" onclick="togglePinMask()">👁 Show PIN</button>
+      </div>
+
+      <div id="pinErr" class="pin-err">Incorrect Session PIN.</div>
+
+      <button id="btnPinUnlock" type="submit" class="pin-submit-btn">Unlock Assessment Portal &rarr;</button>
+
+      <div class="pin-foot">🔒 Pan Business Lists Pvt. Ltd. &bull; Noida HQ &amp; Dehradun Branch</div>
+    </form>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <img src="pbl-logo.png" alt="PBL Logo" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='inline-flex';">
@@ -1378,6 +1577,7 @@
     </nav>
     <div class="topbar-right">
       <div id="dbBadge" class="db-badge"><span class="db-dot"></span><span id="dbBadgeText">Connecting...</span></div>
+      <button id="btnLockPortal" type="button" class="btn btn-secondary btn-sm" title="Lock Portal (Re-enter PIN)" onclick="lockPortal()" style="padding:5px 10px;font-size:11px;border-radius:99px;">🔒 Lock</button>
       <div id="timerPill" class="timer-pill">⏱ <span id="timerText">10:00</span></div>
     </div>
   </header>
@@ -1993,6 +2193,9 @@
     let answers = {};
     let flagged = {};
     let hintOpen = {};
+    const PIN_STORAGE_KEY = "pbl_exam_2027_pin";
+    let examPin = "";
+    let pinVisible = false;
     let tabSwitches = 0;
     let userRating = 5;
 
@@ -2052,6 +2255,161 @@
       });
     }
 
+    // ---------- MODERN 4-DIGIT PIN GATE ----------
+    function getPinInputs() {
+      return Array.from(document.querySelectorAll("#pinBoxes .pin-digit"));
+    }
+
+    function getEnteredPin() {
+      return getPinInputs().map(inp => inp.value.trim()).join("");
+    }
+
+    function clearPinInputs(refocus = true) {
+      const inputs = getPinInputs();
+      inputs.forEach(inp => { inp.value = ""; inp.classList.remove("filled"); });
+      if (refocus && inputs[0]) inputs[0].focus();
+    }
+
+    function togglePinMask() {
+      pinVisible = !pinVisible;
+      getPinInputs().forEach(inp => { inp.type = pinVisible ? "text" : "password"; });
+      document.getElementById("pinEyeBtn").textContent = pinVisible ? "🙈 Hide PIN" : "👁 Show PIN";
+    }
+
+    function showPinOverlay(msg, shouldShake = false) {
+      const ov = document.getElementById("pinOverlay");
+      const err = document.getElementById("pinErr");
+      const boxes = document.getElementById("pinBoxes");
+      const shield = document.getElementById("pinShield");
+      ov.classList.remove("hidden");
+      shield.classList.remove("ok");
+      if (msg) {
+        err.textContent = msg;
+        err.classList.add("show");
+      } else {
+        err.classList.remove("show");
+      }
+      if (shouldShake) {
+        boxes.classList.remove("shake");
+        void boxes.offsetWidth;
+        boxes.classList.add("shake");
+        setTimeout(() => boxes.classList.remove("shake"), 460);
+      }
+      setTimeout(() => {
+        const first = getPinInputs()[0];
+        if (first && !ov.classList.contains("hidden")) first.focus();
+      }, 80);
+    }
+
+    function unlockPinOverlayAnimated() {
+      const shield = document.getElementById("pinShield");
+      const svg = document.getElementById("pinShieldSvg");
+      shield.classList.add("ok");
+      svg.innerHTML = `<path d="M20 6L9 17l-5-5" stroke-width="2.8"></path>`;
+      setTimeout(() => {
+        document.getElementById("pinOverlay").classList.add("hidden");
+      }, 360);
+    }
+
+    function lockPortal() {
+      if (examActive && !confirm("Exam is in progress! Lock portal and return to PIN screen?")) return;
+      clearInterval(briefTimer);
+      clearInterval(examTimer);
+      examActive = false;
+      briefUnlocked = false;
+      examPin = "";
+      selectedEmp = null;
+      allEmployees = [];
+      sessionStorage.removeItem(PIN_STORAGE_KEY);
+
+      // Reset shield back to lock icon
+      const svg = document.getElementById("pinShieldSvg");
+      if (svg) {
+        svg.innerHTML = `<path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6L12 2z"></path><rect x="9" y="11" width="6" height="4.5" rx="1"></rect><path d="M10.2 11V9.5a1.8 1.8 0 0 1 3.6 0V11"></path>`;
+      }
+      document.getElementById("timerPill").classList.remove("show");
+      document.getElementById("empSearch").value = "";
+      document.getElementById("empSearch").disabled = true;
+      document.getElementById("empSearch").placeholder = "Enter Session PIN to unlock...";
+      document.getElementById("candidateCard").classList.remove("show", "is-passed", "is-maxed");
+      document.getElementById("btnStartBrief").disabled = true;
+      setActiveStage(1);
+      updateDbBadge("", "PIN Locked");
+      clearPinInputs(true);
+      showPinOverlay("", false);
+    }
+
+    async function handlePinSubmit(e) {
+      if (e) e.preventDefault();
+      const entered = getEnteredPin();
+      if (entered.length !== 4 || !/^\d{4}$/.test(entered)) {
+        showPinOverlay("Please enter all 4 digits of the Session PIN.", true);
+        return;
+      }
+      const btn = document.getElementById("btnPinUnlock");
+      btn.disabled = true;
+      btn.textContent = "Verifying PIN...";
+      document.getElementById("pinErr").classList.remove("show");
+
+      examPin = entered;
+      const result = await loadDatabase();
+      btn.disabled = false;
+      btn.textContent = "Unlock Assessment Portal →";
+
+      if (result === "ok") {
+        sessionStorage.setItem(PIN_STORAGE_KEY, entered);
+        unlockPinOverlayAnimated();
+      } else if (result === "bad_pin") {
+        examPin = "";
+        sessionStorage.removeItem(PIN_STORAGE_KEY);
+        clearPinInputs(true);
+      }
+    }
+
+    function initPinInputs() {
+      const inputs = getPinInputs();
+      inputs.forEach((inp, i) => {
+        inp.addEventListener("input", () => {
+          const clean = inp.value.replace(/\D/g, "");
+          inp.value = clean ? clean[clean.length - 1] : "";
+          inp.classList.toggle("filled", Boolean(inp.value));
+          document.getElementById("pinErr").classList.remove("show");
+          if (inp.value && i < inputs.length - 1) {
+            inputs[i + 1].focus();
+          }
+          if (getEnteredPin().length === 4) {
+            handlePinSubmit();
+          }
+        });
+
+        inp.addEventListener("keydown", e => {
+          if (e.key === "Backspace" && !inp.value && i > 0) {
+            inputs[i - 1].focus();
+            inputs[i - 1].value = "";
+            inputs[i - 1].classList.remove("filled");
+          } else if (e.key === "ArrowLeft" && i > 0) {
+            inputs[i - 1].focus();
+          } else if (e.key === "ArrowRight" && i < inputs.length - 1) {
+            inputs[i + 1].focus();
+          }
+        });
+
+        inp.addEventListener("paste", e => {
+          e.preventDefault();
+          const digits = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 4);
+          if (!digits) return;
+          digits.split("").forEach((ch, idx) => {
+            if (inputs[idx]) {
+              inputs[idx].value = ch;
+              inputs[idx].classList.add("filled");
+            }
+          });
+          if (digits.length === 4) handlePinSubmit();
+          else if (inputs[digits.length]) inputs[digits.length].focus();
+        });
+      });
+    }
+
     // ---------- LIVE DB LOAD ----------
     async function loadDatabase() {
       const search = document.getElementById("empSearch");
@@ -2064,11 +2422,20 @@
       const ctrl = new AbortController();
       const tid = setTimeout(() => ctrl.abort(), 16000);
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=getEmployeeList&cycle=2027&t=${Date.now()}`, { signal: ctrl.signal });
+        const res = await fetch(`${SCRIPT_URL}?action=getEmployeeList&cycle=2027&pin=${encodeURIComponent(examPin)}&t=${Date.now()}`, { signal: ctrl.signal });
         clearTimeout(tid);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (data.error) throw new Error(data.error);
+
+        if (data.code === "PIN_REQUIRED" || data.code === "INVALID_PIN") {
+          sessionStorage.removeItem(PIN_STORAGE_KEY);
+          showPinOverlay(data.message || "Incorrect Session PIN.", data.code === "INVALID_PIN");
+          search.placeholder = "Enter Session PIN to unlock...";
+          updateDbBadge("", "PIN Locked");
+          return "bad_pin";
+        }
+
+        if (data.status === "error" || data.error) throw new Error(data.message || data.error);
         if (!Array.isArray(data.employees)) throw new Error("Invalid DB payload");
 
         allEmployees = data.employees;
@@ -2079,13 +2446,19 @@
         search.disabled = false;
         search.placeholder = `Type your Name or PF Code (${currentLocation})...`;
         updateDbBadge("ok", `DB Live (${allEmployees.length})`);
+        return "ok";
       } catch (err) {
         clearTimeout(tid);
         console.error("DB Fetch Error:", err);
-        document.getElementById("dbErrorMsg").textContent = err.name === "AbortError" ? "Connection timed out (16s)." : `Load failed: ${err.message}`;
+        const msg = err.name === "AbortError" ? "Connection timed out (16s)." : `Load failed: ${err.message}`;
+        document.getElementById("dbErrorMsg").textContent = msg;
         errBox.classList.add("show");
+        if (!document.getElementById("pinOverlay").classList.contains("hidden")) {
+          showPinOverlay(msg, false);
+        }
         search.placeholder = "Database offline — click Retry";
         updateDbBadge("err", "DB Offline");
+        return "error";
       }
     }
 
@@ -2568,6 +2941,7 @@
 
       const payload = {
         formType: "training_result",
+        examPin: examPin,
         FullName: selectedEmp.name,
         employeeName: selectedEmp.fullName,
         pfCode: selectedEmp.pfCode,
@@ -2808,8 +3182,24 @@
       }
     });
 
-    // Boot
-    document.addEventListener("DOMContentLoaded", loadDatabase);
+    // Boot (init 4-digit PIN gate; auto-unlock only if saved in this tab)
+    document.addEventListener("DOMContentLoaded", async () => {
+      initPinInputs();
+      const savedPin = sessionStorage.getItem(PIN_STORAGE_KEY);
+      if (savedPin && /^\d{4}$/.test(savedPin)) {
+        examPin = savedPin;
+        const result = await loadDatabase();
+        if (result === "ok") {
+          document.getElementById("pinOverlay").classList.add("hidden");
+          return;
+        }
+        examPin = "";
+        sessionStorage.removeItem(PIN_STORAGE_KEY);
+      } else {
+        updateDbBadge("", "PIN Locked");
+        showPinOverlay("", false);
+      }
+    });
   </script>
 </body>
 </html>
