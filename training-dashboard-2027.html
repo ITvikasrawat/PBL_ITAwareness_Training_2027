@@ -208,8 +208,47 @@
       .wq-row { grid-template-columns: 1fr; gap: 6px; }
       .wq-stat { text-align: left; }
     }
+    /* ADMIN AUTH LOCK OVERLAY */
+    .auth-overlay {
+      position: fixed; inset: 0; z-index: 900;
+      background: linear-gradient(145deg, rgba(15, 37, 87, 0.96), rgba(15, 23, 42, 0.98));
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .auth-overlay.hidden { display: none; }
+    .auth-card {
+      width: 100%; max-width: 430px; background: #fff; border-radius: 18px;
+      padding: 32px 30px; box-shadow: 0 28px 60px rgba(0,0,0,0.42);
+      border-top: 6px solid var(--royal); text-align: center;
+    }
+    .auth-icon {
+      width: 56px; height: 56px; border-radius: 14px; margin: 0 auto 14px;
+      background: var(--royal-soft); border: 1.5px solid var(--royal-bdr);
+      color: var(--navy-2); font-size: 26px; display: flex; align-items: center; justify-content: center;
+    }
+    .auth-card h2 { font-size: 20px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+    .auth-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+    .auth-input-wrap { position: relative; margin-bottom: 12px; }
+    .auth-input {
+      width: 100%; padding: 12px 44px 12px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 14px; font-weight: 700; color: var(--text); outline: none;
+    }
+    .auth-input:focus { border-color: var(--royal); box-shadow: 0 0 0 3px rgba(37,99,235,0.16); }
+    .auth-eye {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; cursor: pointer; font-size: 16px; color: var(--soft);
+    }
+    .auth-err {
+      display: none; background: var(--bad-soft); border: 1px solid var(--bad-bdr);
+      color: var(--bad); font-size: 12px; font-weight: 700; padding: 9px 11px;
+      border-radius: 8px; margin-bottom: 12px; text-align: left;
+    }
+    .auth-err.show { display: block; }
+    .auth-submit { width: 100%; justify-content: center; padding: 12px 16px; font-size: 13.5px; }
+    .auth-foot { margin-top: 14px; font-size: 11px; color: var(--soft); font-weight: 600; }
+
     @media print {
-      .topbar .top-actions, .toolbar .filters, .no-print, .toast { display: none !important; }
+      .topbar .top-actions, .toolbar .filters, .no-print, .toast, .auth-overlay { display: none !important; }
       .topbar { position: static; box-shadow: none; }
       body { background: #fff; }
       .card, .kpi { box-shadow: none; }
@@ -217,6 +256,22 @@
   </style>
 </head>
 <body>
+  <!-- ADMIN / HR AUTH LOCK SCREEN -->
+  <div id="authOverlay" class="auth-overlay">
+    <form class="auth-card" onsubmit="handleUnlock(event)">
+      <div class="auth-icon">🔒</div>
+      <h2>Protected Compliance Dashboard</h2>
+      <p>Enter the PBL Admin Key to view employee compliance status, scores, and audit sheets (<strong>JAN-2027</strong>).</p>
+      <div id="authErr" class="auth-err">Invalid Admin Key.</div>
+      <div class="auth-input-wrap">
+        <input id="authKeyInput" type="password" class="auth-input" placeholder="Enter Admin Key..." autocomplete="current-password" required>
+        <button type="button" class="auth-eye" title="Show/Hide Key" onclick="toggleKeyVisibility()">👁</button>
+      </div>
+      <button id="btnUnlock" type="submit" class="btn btn-primary auth-submit">Unlock Dashboard &rarr;</button>
+      <div class="auth-foot">Session stays unlocked only in this browser tab.</div>
+    </form>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <img src="pbl-logo.png" alt="PBL Logo" onerror="this.style.display='none';document.getElementById('brandFb').style.display='inline-flex';">
@@ -227,11 +282,12 @@
       </div>
     </div>
     <div class="top-actions">
-      <span id="livePill" class="status-pill"><span class="status-dot"></span><span id="liveText">Loading...</span></span>
+      <span id="livePill" class="status-pill"><span class="status-dot"></span><span id="liveText">Locked</span></span>
       <button id="btnAuto" type="button" class="btn" onclick="toggleAuto()">⟳ Auto 60s: OFF</button>
       <button type="button" class="btn btn-primary" onclick="loadDashboard()">↻ Refresh</button>
       <a class="btn" href="PBL_ITAwareness_Training_2027.html" target="_blank">🎓 Exam Portal</a>
       <button type="button" class="btn" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="btn" onclick="lockDashboard()">🔒 Lock</button>
     </div>
   </header>
 
@@ -429,8 +485,84 @@
     let records = [];
     let maxAttempts = 3;
     let empStatusRows = []; // Computed roster combining EmployeeMaster + Training_Data_2027
+    const AUTH_STORAGE_KEY = "pbl_dash_2027_secret";
+    let adminSecret = "";
     let autoTimer = null;
     let autoOn = false;
+
+    function toggleKeyVisibility() {
+      const inp = document.getElementById("authKeyInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function showAuthOverlay(errorMsg) {
+      const ov = document.getElementById("authOverlay");
+      const err = document.getElementById("authErr");
+      ov.classList.remove("hidden");
+      if (errorMsg) {
+        err.textContent = errorMsg;
+        err.classList.add("show");
+      } else {
+        err.classList.remove("show");
+      }
+      setLivePill("", "Locked");
+      setTimeout(() => document.getElementById("authKeyInput").focus(), 60);
+    }
+
+    function hideAuthOverlay() {
+      document.getElementById("authOverlay").classList.add("hidden");
+      document.getElementById("authErr").classList.remove("show");
+    }
+
+    function clearSensitiveState() {
+      employees = [];
+      records = [];
+      empStatusRows = [];
+      document.getElementById("tbPending").innerHTML = "";
+      document.getElementById("tbLogs").innerHTML = "";
+      document.getElementById("tbCert").innerHTML = "";
+      document.getElementById("modCards").innerHTML = "";
+      document.getElementById("wqList").innerHTML = "";
+      document.getElementById("kTotal").textContent = "0";
+      document.getElementById("kPass").textContent = "0";
+      document.getElementById("kPend").textContent = "0";
+      document.getElementById("kRetry").textContent = "0";
+      document.getElementById("kMax").textContent = "0";
+      document.getElementById("kAvg").textContent = "0%";
+    }
+
+    function lockDashboard() {
+      adminSecret = "";
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      if (autoOn) toggleAuto();
+      clearSensitiveState();
+      document.getElementById("authKeyInput").value = "";
+      showAuthOverlay("");
+    }
+
+    async function handleUnlock(e) {
+      e.preventDefault();
+      const inp = document.getElementById("authKeyInput");
+      const btn = document.getElementById("btnUnlock");
+      const key = inp.value.trim();
+      if (!key) {
+        showAuthOverlay("Please enter the Admin Key.");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      adminSecret = key;
+      const ok = await loadDashboard();
+      btn.disabled = false;
+      btn.textContent = "Unlock Dashboard →";
+      if (ok) {
+        sessionStorage.setItem(AUTH_STORAGE_KEY, key);
+        hideAuthOverlay();
+      } else {
+        adminSecret = "";
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      }
+    }
 
     function esc(s) {
       return String(s == null ? "" : s)
@@ -464,6 +596,10 @@
     }
 
     function toggleAuto() {
+      if (!autoOn && !adminSecret) {
+        showAuthOverlay("Unlock the dashboard first.");
+        return;
+      }
       autoOn = !autoOn;
       const btn = document.getElementById("btnAuto");
       clearInterval(autoTimer);
@@ -478,8 +614,13 @@
       }
     }
 
-    // ---------- FETCH LIVE DASHBOARD DATA ----------
+    // ---------- FETCH LIVE DASHBOARD DATA (AUTHENTICATED) ----------
     async function loadDashboard() {
+      if (!adminSecret) {
+        showAuthOverlay("");
+        return false;
+      }
+
       const errBox = document.getElementById("errBox");
       errBox.classList.remove("show");
       setLivePill("", "Syncing...");
@@ -488,11 +629,22 @@
       const tid = setTimeout(() => ctrl.abort(), 16000);
 
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=getTrainingDashboard2027&t=${Date.now()}`, { signal: ctrl.signal });
+        const url = `${SCRIPT_URL}?action=getTrainingDashboard2027&secret=${encodeURIComponent(adminSecret)}&t=${Date.now()}`;
+        const res = await fetch(url, { signal: ctrl.signal });
         clearTimeout(tid);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (data.error) throw new Error(data.error);
+
+        if (data.code === "AUTH_REQUIRED" || data.code === "INVALID_KEY" || data.code === "ADMIN_KEY_MISSING") {
+          sessionStorage.removeItem(AUTH_STORAGE_KEY);
+          if (autoOn) toggleAuto();
+          clearSensitiveState();
+          showAuthOverlay(data.message || "Invalid Admin Key.");
+          return false;
+        }
+        if (data.status === "error" || data.error) {
+          throw new Error(data.message || data.error);
+        }
 
         employees = Array.isArray(data.employees) ? data.employees : [];
         records = Array.isArray(data.records) ? data.records : [];
@@ -503,14 +655,20 @@
         renderAll();
 
         setLivePill("ok", `Live • ${data.serverTime || new Date().toLocaleTimeString("en-IN")}`);
+        return true;
       } catch (err) {
         clearTimeout(tid);
         console.error("Dashboard load failed:", err);
-        document.getElementById("errMsg").textContent = err.name === "AbortError"
+        const msg = err.name === "AbortError"
           ? "Request timed out (16s). Click Retry."
           : `Failed to load live data: ${err.message}`;
+        document.getElementById("errMsg").textContent = msg;
         errBox.classList.add("show");
         setLivePill("err", "Offline");
+        if (!document.getElementById("authOverlay").classList.contains("hidden")) {
+          showAuthOverlay(msg);
+        }
+        return false;
       }
     }
 
@@ -874,8 +1032,21 @@
       );
     }
 
-    // Boot
-    document.addEventListener("DOMContentLoaded", loadDashboard);
+    // Boot (check active tab session first; never load unauthenticated)
+    document.addEventListener("DOMContentLoaded", async () => {
+      const savedKey = sessionStorage.getItem(AUTH_STORAGE_KEY);
+      if (savedKey) {
+        adminSecret = savedKey;
+        const ok = await loadDashboard();
+        if (ok) {
+          hideAuthOverlay();
+          return;
+        }
+        adminSecret = "";
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      }
+      showAuthOverlay("");
+    });
   </script>
 </body>
 </html>
