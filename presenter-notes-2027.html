@@ -6,116 +6,247 @@
   <title>Presenter Cue-Sheet | PBL 2027</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-    html, body { height: 100%; background: #050a14; color: #f1f5f9; }
-    body { display: flex; flex-direction: column; min-height: 100vh; padding-top: 58px; padding-bottom: 76px; }
+    html, body { height: 100%; overflow: hidden; background: #050a14; color: #f1f5f9; }
+    body {
+      display: flex; flex-direction: column;
+      height: 100vh; height: 100dvh; overflow: hidden;
+      padding-top: 48px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      background-color: #050a14;
+      background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
 
-    /* TOP BAR */
+    /* TOP BAR (compact 48px) */
     .topbar {
-      position: fixed; top: 0; left: 0; right: 0; height: 58px;
-      background: #0b1426; border-bottom: 1px solid #1e293b;
+      position: fixed; top: 0; left: 0; right: 0; height: 48px;
+      background: rgba(11, 20, 38, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1e293b;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 14px; gap: 10px; z-index: 100;
+      padding: 0 10px; gap: 6px; z-index: 100;
     }
-    .t-left { display: flex; align-items: center; gap: 8px; }
+    .t-left { display: flex; align-items: center; gap: 6px; }
     .slide-pill {
-      background: #f59e0b; color: #050a14; font-weight: 900; font-size: 13px;
-      padding: 5px 11px; border-radius: 99px; font-family: Consolas, monospace;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #050a14;
+      font-weight: 900; font-size: 12px; padding: 4px 9px;
+      border-radius: 99px; font-family: Consolas, monospace; white-space: nowrap;
     }
-    .pace-pill { font-size: 12px; font-weight: 700; color: #93c5fd; }
-    .t-right { display: flex; align-items: center; gap: 7px; }
+    .wake-dot {
+      display: none; width: 6px; height: 6px; border-radius: 50%;
+      background: #059669; box-shadow: 0 0 0 2px rgba(5,150,105,0.3);
+    }
+    .wake-dot.on { display: inline-block; }
+    .stimer-pill {
+      font-family: Consolas, monospace; font-size: 12px; font-weight: 900;
+      padding: 4px 8px; border-radius: 7px; white-space: nowrap;
+      background: #052e1e; border: 1px solid #059669; color: #6ee7b7;
+      transition: all 0.25s ease;
+    }
+    .stimer-pill.warn { background: #3b2706; border-color: #f59e0b; color: #fde68a; }
+    .stimer-pill.over { background: #450a0a; border-color: #ef4444; color: #fecaca; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.62; } }
+
+    .t-right { display: flex; align-items: center; gap: 4px; }
     .timer-btn {
       border: 1px solid #334155; background: #111c32; color: #fde68a;
-      font-family: Consolas, monospace; font-size: 13px; font-weight: 900;
-      padding: 6px 10px; border-radius: 8px; cursor: pointer;
+      font-family: Consolas, monospace; font-size: 11.5px; font-weight: 900;
+      padding: 5px 7px; border-radius: 7px; cursor: pointer; white-space: nowrap;
     }
     .timer-btn.on { border-color: #f59e0b; background: #2d2007; }
     .icon-btn {
       border: 1px solid #334155; background: #111c32; color: #e2e8f0;
-      font-size: 14px; font-weight: 800; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+      font-size: 13px; font-weight: 800; padding: 5px 8px; border-radius: 7px; cursor: pointer;
     }
+    .icon-btn.active { border-color: #f59e0b; color: #fde68a; }
 
-    /* MAIN CARD VIEW */
-    .wrap { flex: 1; padding: 14px; max-width: 720px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .progress { height: 5px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+    /* MAIN SINGLE-SCREEN FIT (NO SCROLL, NO CLIP + SWIPE ANIMATION!) */
+    .wrap {
+      flex: 1; min-height: 0; overflow: hidden;
+      padding: 8px 12px 6px; max-width: 740px; width: 100%;
+      margin: 0 auto; display: flex; flex-direction: column; gap: 8px;
+      touch-action: pan-y;
+      will-change: transform, opacity;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .wrap.dragging { transition: none; }
+    .progress { height: 4px; flex-shrink: 0; background: #1e293b; border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; width: 5%; background: linear-gradient(90deg, #2563eb, #f59e0b); transition: width 0.25s ease; }
 
-    .head-card { background: #0f1d38; border: 1px solid #243656; border-radius: 14px; padding: 14px 16px; }
-    .eyebrow { font-size: 10.5px; font-weight: 800; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
-    .title { font-size: 21px; font-weight: 900; color: #fff; line-height: 1.22; }
-    .next-line { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #243656; font-size: 12.5px; color: #94a3b8; font-weight: 600; }
-    .next-line strong { color: #cbd5e1; }
-
-    .card { border-radius: 14px; padding: 15px 16px; }
-    .lbl { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 7px; display: block; }
-    .say { background: #0c224f; border: 1.5px solid #2563eb; }
-    .say .lbl { color: #fde68a; }
-    .say p { font-size: 18px; line-height: 1.55; color: #ffffff; font-weight: 500; }
-
-    .tone { background: #191330; border: 1px solid #6d28d9; border-left: 5px solid #a78bfa; }
-    .tone .lbl { color: #c4b5fd; }
-    .tone p { font-size: 15.5px; line-height: 1.45; color: #ede9fe; font-weight: 600; }
-
-    .ask { background: #05281c; border: 1px solid #059669; border-left: 5px solid #34d399; }
-    .ask .lbl { color: #6ee7b7; }
-    .ask p { font-size: 16px; line-height: 1.45; color: #d1fae5; font-weight: 700; }
-
-    .swipe-tip { text-align: center; font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: 2px; }
-
-    /* BOTTOM DOCK */
-    .dock {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 74px;
-      background: #0b1426; border-top: 1px solid #1e293b;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      padding: 10px 14px; z-index: 100;
+    /* MODULE THEME VARIABLES (syncs header + Say card automatically!) */
+    .wrap {
+      --ac: #3b82f6;
+      --ac-bg1: #0e2759;
+      --ac-bg2: #0a1838;
+      --ac-bdr: rgba(96, 165, 250, 0.55);
+      --ac-glow: rgba(37, 99, 235, 0.28);
     }
-    .nav-btn {
-      border: none; border-radius: 12px; font-size: 17px; font-weight: 900;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .nav-prev { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
-    .nav-next { background: #2563eb; color: #fff; }
-    .nav-btn:disabled { opacity: 0.35; }
+    .wrap.m-violet { --ac: #a78bfa; --ac-bg1: #23144a; --ac-bg2: #120b2a; --ac-bdr: rgba(167, 139, 250, 0.55); --ac-glow: rgba(124, 58, 237, 0.28); }
+    .wrap.m-green  { --ac: #34d399; --ac-bg1: #093326; --ac-bg2: #051c16; --ac-bdr: rgba(52, 211, 153, 0.55);  --ac-glow: rgba(5, 150, 105, 0.28); }
+    .wrap.m-red    { --ac: #f87171; --ac-bg1: #3a1218; --ac-bg2: #1d090d; --ac-bdr: rgba(248, 113, 113, 0.55); --ac-glow: rgba(220, 38, 38, 0.28); }
+    .wrap.m-gold   { --ac: #fbbf24; --ac-bg1: #382807; --ac-bg2: #1c1404; --ac-bdr: rgba(251, 191, 36, 0.55);  --ac-glow: rgba(217, 119, 6, 0.28); }
 
-    /* JUMP DRAWER */
+    .head-card {
+      flex-shrink: 0; overflow: hidden;
+      background: #0f1d38; border: 1px solid #243656;
+      box-shadow: inset 0 3px 0 var(--ac), 0 6px 18px -10px rgba(0,0,0,0.45);
+      border-radius: 13px; padding: 10px 13px 9px;
+    }
+
+    .head-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .mod-tag {
+      display: inline-block; font-size: 9.8px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.7px; padding: 2px 9px; border-radius: 99px;
+      background: rgba(255,255,255,0.09); border: 1px solid var(--ac-bdr); color: var(--ac);
+    }
+    .pace-lbl { font-size: 10.5px; font-weight: 800; color: #94a3b8; font-family: Consolas, monospace; }
+
+    .title { font-size: 18px; font-weight: 900; color: #fff; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pace-bar-wrap { margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+    .pace-track { flex: 1; height: 5px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+    .pace-fill { height: 100%; width: 0%; background: #10b981; border-radius: 99px; transition: width 0.9s linear, background-color 0.25s ease; }
+    .pace-fill.warn { background: #f59e0b; }
+    .pace-fill.over { background: #ef4444; }
+    .pace-msg { font-size: 10px; font-weight: 800; color: #6ee7b7; white-space: nowrap; }
+    .pace-msg.warn { color: #fde68a; }
+    .pace-msg.over { color: #fca5a5; }
+    .next-line {
+      margin-top: 6px; padding-top: 5px; border-top: 1px dashed #243656;
+      font-size: 11px; color: #94a3b8; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .next-line strong { color: #e2e8f0; }
+
+    .card { border-radius: 14px; padding: 11px 14px; min-height: 0; }
+    .lbl {
+      font-size: 10px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.85px; margin-bottom: 6px; display: block;
+    }
+
+    /* TELEPROMPTER SAY CARD (auto-scaled JS + matched module theme + watermark!) */
+    .say {
+      position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto;
+      display: flex; flex-direction: column; justify-content: flex-start;
+      background: linear-gradient(160deg, var(--ac-bg1) 0%, var(--ac-bg2) 100%);
+      border: 1.5px solid var(--ac-bdr);
+      box-shadow: 0 12px 28px -12px var(--ac-glow), inset 0 1px 0 rgba(255,255,255,0.08);
+      padding: 13px 16px 14px;
+    }
+    .say-wmark {
+      position: absolute; right: 12px; bottom: -8px;
+      font-size: 96px; font-weight: 900; line-height: 1; letter-spacing: -4px;
+      color: var(--ac); opacity: 0.08; pointer-events: none; user-select: none;
+      font-family: Consolas, monospace;
+    }
+    .say .lbl {
+      position: relative; z-index: 1; flex-shrink: 0;
+      color: #fde68a; display: inline-flex; align-items: center; gap: 6px;
+      margin-bottom: 10px; padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255,255,255,0.14);
+    }
+    .say-body {
+      position: relative; z-index: 1; flex: 1;
+      display: flex; align-items: center; min-height: 0;
+    }
+    .say p {
+      width: 100%; font-size: 18px; line-height: 1.36;
+      color: #ffffff; font-weight: 600; letter-spacing: -0.1px;
+    }
+
+    /* EXTRA QUICK-KEY CARD (Slides 9 & 19) */
+    .extra-card {
+      flex-shrink: 0; display: none; padding: 9px 13px;
+      background: #132038; border: 1px solid #334155; border-left: 4px solid #38bdf8;
+    }
+    .extra-card.show { display: block; }
+    .extra-card .lbl { color: #7dd3fc; font-size: 10.5px; margin-bottom: 4px; }
+    .extra-card p { font-size: 13.4px; line-height: 1.38; color: #f1f5f9; font-weight: 700; white-space: pre-line; }
+
+    /* TONE & AUDIENCE CARDS — BIG, BOLD & EASY TO READ AT ARM'S LENGTH! */
+    .tone {
+      flex-shrink: 0; background: #1b1336;
+      border: 1.5px solid rgba(167,139,250,0.55); border-left: 5px solid #a78bfa;
+      padding: 12px 15px; transition: padding 0.2s ease;
+    }
+    .tone .lbl { color: #c4b5fd; font-size: 11px; margin-bottom: 5px; }
+    .tone p { font-size: 16.5px; line-height: 1.38; color: #f5f3ff; font-weight: 600; }
+
+    .ask {
+      flex-shrink: 0; background: #052e20;
+      border: 1.5px solid rgba(52,211,153,0.55); border-left: 5px solid #34d399;
+      padding: 12px 15px; transition: padding 0.2s ease;
+    }
+    .ask .lbl { color: #6ee7b7; font-size: 11px; margin-bottom: 5px; }
+    .ask p { font-size: 17px; line-height: 1.36; color: #ecfdf5; font-weight: 700; }
+
+    /* Extra spacious on SHORT slides (Module dividers etc.) */
+    .wrap.is-spacious .tone,
+    .wrap.is-spacious .ask { padding: 15px 16px; }
+    .wrap.is-spacious .tone p,
+    .wrap.is-spacious .ask p { font-size: 18.5px; line-height: 1.38; }
+
+    /* Still comfortably readable even on longest/extra slides */
+    .wrap.is-tight .tone,
+    .wrap.is-tight .ask { padding: 10px 13px; }
+    .wrap.is-tight .tone p,
+    .wrap.is-tight .ask p { font-size: 14.8px; line-height: 1.32; }
+
+    /* ULTRA-SLIM SWIPE HINT (replaces bulky bottom buttons!) */
+    .swipe-bar {
+      flex-shrink: 0; text-align: center;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px;
+      text-transform: uppercase; color: rgba(148, 163, 184, 0.72);
+      padding: 1px 0 0; user-select: none;
+    }
+
+    /* JUMP DRAWER & GOLDEN TIPS OVERLAY */
     .drawer {
-      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.96);
+      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.97);
       z-index: 200; padding: 18px 14px 30px; overflow-y: auto;
     }
     .drawer.open { display: block; }
-    .d-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .d-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .d-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; max-width: 740px; margin-left: auto; margin-right: auto; }
+    .d-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; max-width: 740px; margin: 0 auto; }
     .d-item {
       background: #0f1d38; border: 1.5px solid #243656; border-radius: 11px;
       padding: 12px; text-align: left; color: #fff; cursor: pointer;
     }
     .d-item.curr { border-color: #f59e0b; background: #1e3a8a; }
-    .d-item span { display: block; font-size: 10.5px; font-weight: 900; color: #fde68a; margin-bottom: 3px; }
-    .d-item strong { display: block; font-size: 13px; line-height: 1.3; }
+    .d-item > .d-meta { display: block; font-size: 10px; font-weight: 900; color: #fde68a; margin-bottom: 3px; }
+    .d-item strong { display: block; font-size: 12.8px; line-height: 1.3; }
+
+    .tips-wrap { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .tip-card { background: #0f1d38; border: 1px solid #243656; border-left: 4px solid #f59e0b; border-radius: 12px; padding: 13px 15px; font-size: 14.5px; line-height: 1.48; }
+    .tip-card strong { color: #fde68a; }
+    .keys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key-tile { background: #111c32; border: 1px solid #334155; border-radius: 10px; padding: 10px; text-align: center; font-size: 12px; color: #cbd5e1; }
+    .key-tile strong { display: block; font-family: Consolas, monospace; font-size: 16px; color: #fde68a; margin-bottom: 2px; }
 
     /* PRINT ALL 20 CUE CARDS */
     .print-sheet { display: none; }
     @media print {
       html, body { background: #fff; color: #0f172a; padding: 0; height: auto; }
       .topbar, .wrap, .dock, .drawer { display: none !important; }
-      .print-sheet { display: block; padding: 12px; }
+      .print-sheet { display: block; padding: 10px; }
       .ps-head { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px; }
-      .ps-head h1 { font-size: 18px; }
-      .ps-head p { font-size: 11px; color: #475569; }
-      .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-      .ps-card { border: 1px solid #94a3b8; border-radius: 7px; padding: 8px 10px; page-break-inside: avoid; font-size: 10.5px; line-height: 1.38; }
-      .ps-card h3 { font-size: 11.5px; color: #0f2557; margin-bottom: 4px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 2px; }
-      .ps-card div { margin-bottom: 3px; }
+      .ps-head h1 { font-size: 18px; color: #0f2557; }
+      .ps-head p { font-size: 11px; color: #475569; margin-top: 2px; }
+      .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .ps-card { border: 1px solid #94a3b8; border-left: 4px solid #1e3a8a; border-radius: 6px; padding: 7px 9px; page-break-inside: avoid; font-size: 10px; line-height: 1.36; }
+      .ps-card h3 { font-size: 11px; color: #0f2557; margin-bottom: 3px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 2px; }
+      .ps-card div { margin-bottom: 2.5px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="t-left">
-      <span id="slidePill" class="slide-pill">01/20</span>
-      <span id="pacePill" class="pace-pill">~1 min</span>
+      <span class="slide-pill"><span id="slidePill">01/20</span><i id="wakeDot" class="wake-dot" title="Screen Awake ON"></i></span>
+      <span id="sTimerPill" class="stimer-pill" title="Slide Countdown">01:00</span>
     </div>
     <div class="t-right">
       <button id="timerBtn" type="button" class="timer-btn" onclick="toggleTimer()">⏱ 00:00</button>
+      <button id="tipsBtn" type="button" class="icon-btn" title="Golden Tips &amp; Keys" onclick="toggleTips()">💡</button>
       <button type="button" class="icon-btn" title="All Slides" onclick="toggleDrawer()">▦</button>
       <button type="button" class="icon-btn" title="Print Cue Cards" onclick="printCueCards()">🖨</button>
     </div>
@@ -124,15 +255,28 @@
   <main class="wrap" id="cardArea">
     <div class="progress"><div id="progFill" class="progress-fill"></div></div>
 
-    <div class="head-card">
-      <div class="eyebrow">PBL JAN-2027 &bull; Pocket Cue-Sheet</div>
+    <div id="headCard" class="head-card">
+      <div class="head-top-row">
+        <span id="cMod" class="mod-tag">INTRO</span>
+        <span id="pacePill" class="pace-lbl">Budget: 1 min</span>
+      </div>
       <h1 id="cTitle" class="title">-</h1>
+      <div class="pace-bar-wrap">
+        <div class="pace-track"><div id="paceFill" class="pace-fill"></div></div>
+        <span id="paceMsg" class="pace-msg">On Track</span>
+      </div>
       <div class="next-line">Up Next: <strong id="cNext">-</strong></div>
     </div>
 
-    <div class="card say">
+    <div id="sayCard" class="card say">
+      <div id="sayWmark" class="say-wmark">01</div>
       <span class="lbl">🗣️ Kya Bolna Hai (Ready Script)</span>
-      <p id="cSay">-</p>
+      <div class="say-body"><p id="cSay">-</p></div>
+    </div>
+
+    <div id="extraCard" class="card extra-card">
+      <span class="lbl">📌 Quick Key / Answers</span>
+      <p id="cExtra">-</p>
     </div>
 
     <div class="card tone">
@@ -145,69 +289,196 @@
       <p id="cAsk">-</p>
     </div>
 
-    <div class="swipe-tip">Swipe left/right or tap Prev / Next &bull; Tap ⏱ to start/pause timer</div>
+    <div id="swipeBar" class="swipe-bar">‹ &nbsp; Swipe Left / Right &nbsp; ›</div>
   </main>
-
-  <nav class="dock">
-    <button id="btnPrev" type="button" class="nav-btn nav-prev" onclick="move(-1)">&larr; Prev</button>
-    <button id="btnNext" type="button" class="nav-btn nav-next" onclick="move(1)">Next &rarr;</button>
-  </nav>
 
   <div id="drawer" class="drawer">
     <div class="d-head">
-      <h2 style="font-size:18px;">Jump to Any Slide</h2>
+      <h2 style="font-size:18px;">Jump to Any Slide (20)</h2>
       <button type="button" class="icon-btn" onclick="toggleDrawer()">✕ Close</button>
     </div>
     <div id="dGrid" class="d-grid"></div>
+  </div>
+
+  <div id="tipsDrawer" class="drawer">
+    <div class="d-head">
+      <h2 style="font-size:18px;">Pre-Session Golden Tips &amp; Keys</h2>
+      <button type="button" class="icon-btn" onclick="toggleTips()">✕ Close</button>
+    </div>
+    <div class="tips-wrap">
+      <div class="tip-card"><strong>1. Projector Start:</strong> Pehle <b>F</b> (Fullscreen) aur <b>T</b> (Session Timer) start karo — target <b>25–30 min max</b>.</div>
+      <div class="tip-card"><strong>2. Eye Contact:</strong> Screen ko peeth mat dikhana — side pe khade ho jao. Important point bolne ke baad <b>3-second pause</b> do!</div>
+      <div class="tip-card"><strong>3. Conversation, Not Lecture:</strong> Har 2–3 slides ke baad "Hath uthao" ya "YES ya NO?" pucho. Real team examples lo.</div>
+      <div class="tip-card"><strong>4. Time Check:</strong> Agar <b>Slide 12</b> tak 15 min ho gaye toh bilkul perfect pace hai!</div>
+      <div class="tip-card"><strong>5. Exam Portal Tip:</strong> PC screensaver <b>3 min idle</b> pe auto-lock hota hai — staff ko bolo mouse hilate rahein aur Hinglish Hint button use karein.</div>
+      <div class="keys-grid">
+        <div class="key-tile"><strong>F</strong>Fullscreen</div>
+        <div class="key-tile"><strong>L</strong>Laser Dot</div>
+        <div class="key-tile"><strong>B</strong>Blackout</div>
+        <div class="key-tile"><strong>O</strong>Slide Grid</div>
+        <div class="key-tile"><strong>V</strong>Dual Screen</div>
+        <div class="key-tile"><strong>T</strong>Timer On/Off</div>
+      </div>
+    </div>
   </div>
 
   <div id="printSheet" class="print-sheet"></div>
 
   <script>
     const SLIDES = [
-      { title: "Welcome & Title", time: "1 min", say: "Good morning / Good afternoon everyone! Thank you time nikalne ke liye. Aaj ka session sirf formality nahi — ye hum sab ki aur humare clients ki safety ke liye hai. Pan Business Lists ek ISO/IEC 27001:2022 certified company hai (Euroglobal Certifications UK se). Aaj hum 25 min mein simple examples se dekhenge ki kaam safely kaise karein — aur uske baad chhota sa online quiz hoga!", tone: "Warm smile, high energy. Left se right poore room se eye contact rakho.", ask: "Ek quick check — pichle saal 2026 ka awareness quiz kis-kis ne diya tha? Hath uthao!" },
-      { title: "Today's Roadmap", time: "1 min", say: "Aaj ke sirf 4 simple topics hain — Passwords & Lock, Phishing & Safe Browsing, EU GDPR & DLP, aur POSH & Incident Reporting. Koi boring theory nahi — jo daily PC pe karte hain bas wahi. End mein 20 questions ka exam, 10 minutes, pass 15/20 — aur har question mein Hinglish Hint button bhi hai!", tone: "Reassuring tone — exam ka darr khatam karo. 'L' Laser se 4 tiles point karo.", ask: "Batao, Hinglish hint sunkar thoda tension kam hua ya nahi?" },
-      { title: "Who We Protect (EU Clients)", time: "1.5 min", say: "Ek minute socho — hum kya handle karte hain? Germany, Austria, Italy, Slovenia ke real logon ke invoices, bank details aur financial forms. 20+ saal se unke trust par kaam kar rahe hain. Ek chhoti si galti — jaise galti se photo ya leaked file — fine ke saath client ka bharosa aur project dono khatre mein daal sakti hai.", tone: "Proud & serious — unke kaam ki value feel karao.", ask: "Kisi ne notice kiya hai German invoice pe kitni personal details hoti hain? Koi 2 cheezein batao!" },
-      { title: "ISO 27001:2022 & CIA Triad", time: "2 min", say: "ISO/IEC 27001:2022 ke sirf 3 simple words hain — C, I, A. Click C: Confidentiality (data sirf sahi logon ko dikhe — no WhatsApp, USB, phone photo). Click I: Integrity (data accurate rahe — no shared passwords, no .exe files). Click A: Availability (systems aur P: Drive kaam ke liye ready rahein).", tone: "Har card click karne se pehle 1 sec pause — curiosity build hogi.", ask: "Agar PC hang ho jaye aur kaam ruk jaye, toh C, I ya A mein se kaun sa toot raha hai? (Answer: Availability!)" },
-      { title: "Module 1: Passwords & Lock", time: "15 sec", say: "Chalo start karte hain Module 1 — hamari sabse pehli security wall: Password aur Screen Lock. Isse 5 questions aayenge.", tone: "Crisp, quick energy shift. Zyada rukna nahi.", ask: "Ready for Module 1?" },
-      { title: "Live Password Policy Lab", time: "2.5 min", say: "PBL rule: 10+ characters (A-Z, a-z, 0-9, symbol), 90 din mein change, pichle 10 repeat nahi — aur 5 galat try = 15 min lockout! Live demo: Pehle 'Try Weak' (red), phir 'Try 9-Char' (sirf 9 hai — short!), phir 'Try Strong' (solid GREEN — easy phrase + symbol + number).", tone: "Playful demo-host energy! Meter color back row tak clear dikhega.", ask: "Koi room se ek fake strong password do — main abhi live type karke test karta hoon! (Apna real password mat bolna!)" },
-      { title: "Screen Lock & No Sharing", time: "1.5 min", say: "Seat se uthoge — chahe 1 minute paani lene — haath automatically Win + L pe jana chahiye. Sirf monitor off karne se PC lock nahi hota! Safety net hai: 3 minute (180s) idle pe screensaver khud lock laga deta hai. Aur dusri rule: Password kisi ko mat do — chahe dost ho ya urgent German batch. Jo aapki ID pe hoga woh aapke naam pe log hoga.", tone: "Firm & clear. Win + L bolte waqt haath se keyboard press gesture karo.", ask: "Sab ek saath bolo — seat chhodte hi kaun si 2 keys dabani hain? (Win + L!)" },
-      { title: "Module 2: Phishing & Browsing", time: "15 sec", say: "Ab Module 2 — Phishing, fake popups aur browsing safety. Agli slide pe ek live game hai — dekhte hain kaun sabse pehle hacker ko pakadta hai!", tone: "Game-show excitement!", ask: "Ready to catch a hacker?" },
-      { title: "Game: Spot the Phishing Email", time: "3 min", say: "Yeh ek real-style fake email hai. Isme 4 red flags chhupe hain! Wait for guesses, then click: (1) panbusines-secure.com (ek 's' gayab!), (2) URGENT!! 1 HOUR! (fear pressure), (3) Valued User + password ask, (4) verify-login-now.xyz (suspicious link).", tone: "Let the room shout clues and win each reveal!", ask: "Aisi mail aaye toh kya karoge — click? forward? ya Report to Team IT?" },
-      { title: "Fake Popups & Blocked Apps", time: "1.5 min", say: "Kabhi popup aata hai: 'Your PC is Infected! Call this number ya FixNow.exe download karo!' Ye 100% fake scareware hai — bas tab band karo! Aur agar Desktop/Downloads se .exe, .msi, .bat, .cmd, .vbs nahi chalte, toh PC kharab nahi — PBL GPO ne malware rokne ke liye block kiya hai.", tone: "Reassuring + firm warning. 'L' Laser se red file pills dikhao.", ask: "Agar wahi popup baar-baar aaye toh kya karoge? (Team IT ko batayenge!)" },
-      { title: "Safe Microsoft Edge Rules", time: "1 min", say: "Edge mein personal sign-in, sync aur password save isliye band hain kyunki Office Data ≠ Personal Cloud! Fake extensions bhi screen data chura sakte hain. Sirf approved favorites use karo: PBL Connect, GDP-207, Citrix, Webmail, Rediff Mail.", tone: "Calm & logical — 'restrictions kyun hain' clear karo.", ask: "Quick nod check — ab clear hua Edge pe ye settings kyun off hain?" },
-      { title: "Module 3: EU GDPR & DLP", time: "15 sec", say: "Ab aata hai Module 3 — EU GDPR & DLP. Hamare Noida aur Dehradun production floor ke liye sabse important module!", tone: "Slow down slightly to signal importance.", ask: "Dhyan se dekhna agle 3 slides!" },
-      { title: "What Is Personal Data? (GDPR)", time: "1.5 min", say: "Ye sample German invoice dekho. Laser (L) se highlight: naam, address, email, phone, Customer ID, IBAN bank number — ye SAB Personal Data hai EU GDPR ke under. Jo bhi kisi insaan ki pehchan bata sake, protect karna hai. Holiday calendar ya weather report personal data nahi hai.", tone: "Clear visual pointing with 'L' Laser.", ask: "Kisi person ka phone number aur email Personal Data hai ya nahi? YES ya NO?" },
-      { title: "Safe vs Blocked Storage (DLP)", time: "2 min", say: "BAHUT ZAROORI UPDATE: 2026 mein kahin OneDrive ka zikr tha — aaj se clear rakhna, OneDrive BLOCKED hai! Official files sirf Company Server (P: Drive / Production Share) pe hi save hongi. Google Drive, Dropbox, WeTransfer, USB, WhatsApp Web, Telegram, personal email, Desktop — sab strict DLP violation hain!", tone: "Bold, crystal clear — pause after 'OneDrive BLOCKED hai!'", ask: "Ghar pe kaam check karne ke liye file personal Gmail pe bhej sakte hain? (NO!)" },
-      { title: "Clean Desk & Mobile Photo Rule", time: "2 min", say: "Start on Risky Desk: Sticky note password, open German papers, unlocked PC, aur phone se screen photo! Phone photo — chahe kal delete kar do — serious GDPR breach hai! Phir click 'Safe PBL Desk' to flip all 4 GREEN (Annex A.7.7).", tone: "Dramatic contrast! Pause 2 sec after switching to Safe Desk.", ask: "Koi German word ya format samajh na aaye, toh phone photo khinchoge ya Team Leader se puchoge?" },
-      { title: "Module 4: POSH & Reporting", time: "15 sec", say: "Last module — Module 4: POSH & Incident Reporting. Security ke saath safe, respectful office atmosphere hamari top priority hai.", tone: "Calm, dignified, respectful.", ask: "Bas 3 slides aur, phir rapid-fire warm-up!" },
-      { title: "Respectful Workplace (POSH)", time: "1.5 min", say: "POSH = Prevention of Sexual Harassment. PBL mein zero tolerance policy hai. Polite baat, work feedback, teamwork = respect. Unwelcome jokes, comments, messages, stares ya touch = strictly unacceptable. Kabhi aisa face ya witness karo: chup mat raho, social media pe mat daalo — confidentially Internal Committee (IC) ya HR ko report karo.", tone: "Serious, supportive, clear — NO jokes on this slide!", ask: "POSH incident kahan report karni hai — social media, gossip, ya IC / HR?" },
-      { title: "Incident Reporting & Shared Duty", time: "1.5 min", say: "Honest baat: hum sab insaan hain. Galti se bad link click ho jaye toh darr ke chhupao mat! Chhupane se risk 10× badhta hai. Sirf 3 steps: 1. STOP, 2. DO NOT HIDE, 3. REPORT IMMEDIATELY TO TEAM IT! Hum daantne ke liye nahi, data bachane ke liye hain. Aur security sirf IT ki nahi — HAR EMPLOYEE ki zimmedari hai!", tone: "Warm, trust-building, non-blaming tone.", ask: "Promise — weird click ho jaye toh PC 5 baar restart karoge ya seedha Team IT ko bataoge?" },
-      { title: "Rapid-Fire Warm-Up Quiz", time: "2 min", say: "Exam se pehle 5 quick warm-up rounds! Sab zor se YES ya NO bolenge! Click each row 1-by-1 after room shouts.", tone: "Fast, upbeat, celebratory — clap when they nail all 5!", ask: "Full room answering YES or NO out loud!" },
-      { title: "Exam Time & Q&A", time: "1–2 min + Q&A", say: "Awesome job everyone — aap log 100% ready ho! Pehle 2 min Q&A — koi doubt ho abhi puch lo. Phir portal open karo: 20 questions, 10 minutes, passing 15/20, max 3 attempts, Hinglish Hint included! Pass hote hi apna ISO/IEC 27001:2022 certificate print/save kar lena. Thank you & All the best!", tone: "Confident, motivating, appreciative closing.", ask: "Any questions before we open the JAN-2027 Assessment?" }
+      { mod: "INTRO", cls: "", title: "Welcome & Title", time: "1 min", say: "Good morning / Good afternoon everyone! Thank you time nikalne ke liye. Aaj ka session sirf formality nahi — ye hum sab ki aur humare clients ki safety ke liye hai. Pan Business Lists ek ISO/IEC 27001:2022 certified company hai (Euroglobal Certifications UK se). Aaj hum 25 min mein simple examples se dekhenge ki kaam safely kaise karein — aur uske baad chhota sa online quiz hoga!", tone: "Warm smile, high energy. Left se right poore room se eye contact rakho.", ask: "Ek quick check — pichle saal 2026 ka awareness quiz kis-kis ne diya tha? Hath uthao!" },
+      { mod: "INTRO", cls: "", title: "Today's Roadmap", time: "1 min", say: "Aaj ke sirf 4 simple topics hain — Passwords & Lock, Phishing & Safe Browsing, EU GDPR & DLP, aur POSH & Incident Reporting. Koi boring theory nahi — jo daily PC pe karte hain bas wahi. End mein 20 questions ka exam, 10 minutes, pass 15/20 — aur har question mein Hinglish Hint button bhi hai!", tone: "Reassuring tone — exam ka darr khatam karo. 'L' Laser se 4 SVG tiles point karo.", ask: "Batao, Hinglish hint sunkar thoda tension kam hua ya nahi?" },
+      { mod: "INTRO", cls: "", title: "Who We Protect (EU Clients)", time: "1.5 min", say: "Ek minute socho — hum kya handle karte hain? Germany, Austria, Italy, Slovenia (SVG flags dikhao!) ke real logon ke invoices, bank details aur financial forms. 20+ saal se unke trust par kaam kar rahe hain. Ek chhoti si galti — jaise photo ya leaked file — fine ke saath client ka bharosa dono khatre mein daal sakti hai.", tone: "Proud & serious — unke kaam ki value feel karao.", ask: "Kisi ne notice kiya hai German invoice pe kitni personal details hoti hain? Koi 2 cheezein batao!" },
+      { mod: "INTRO", cls: "", title: "ISO 27001:2022 & CIA Triad", time: "2 min", say: "ISO/IEC 27001:2022 ke sirf 3 simple words hain — C, I, A. Click C: Confidentiality (data sirf sahi logon ko dikhe — no WhatsApp, USB, phone photo). Click I: Integrity (data accurate rahe — no shared passwords, no .exe files). Click A: Availability (systems aur P: Drive kaam ke liye ready rahein).", tone: "Har card click karne se pehle 1 sec pause — curiosity build hogi.", ask: "Agar PC hang ho jaye aur kaam ruk jaye, toh C, I ya A mein se kaun sa toot raha hai? (Answer: Availability!)" },
+      { mod: "MODULE 01", cls: "", title: "Module 1: Passwords & Lock", time: "15 sec", say: "Chalo start karte hain Module 1 — hamari sabse pehli security wall: Password aur Screen Lock. Isse 5 questions aayenge.", tone: "Crisp, quick energy shift. PBL logo divider pe 2 sec pause.", ask: "Ready for Module 1?" },
+      { mod: "MODULE 01", cls: "", title: "Live Password Policy Lab", time: "2.5 min", say: "PBL rule: 10+ characters (A-Z, a-z, 0-9, symbol), 90 din mein change, pichle 10 repeat nahi — aur 5 galat try = 15 min lockout! Live demo: Pehle 'Try Weak' (red), phir 'Try 9-Char' (sirf 9 hai — short!), phir 'Try Strong' (solid GREEN — easy phrase + symbol + number).", tone: "Playful demo-host energy! Meter color back row tak clear dikhega.", ask: "Koi room se ek fake strong password do — main abhi live type karke test karta hoon! (Apna real password mat bolna!)" },
+      { mod: "MODULE 01", cls: "", title: "Screen Lock & No Sharing", time: "1.5 min", say: "Seat se uthoge — chahe 1 minute paani lene — haath automatically Win + L pe jana chahiye. Sirf monitor off karne se PC lock nahi hota! Safety net hai: 3 minute (180s) idle pe screensaver khud lock laga deta hai. Aur dusri rule: Password kisi ko mat do — chahe dost ho ya urgent German batch. Jo aapki ID pe hoga woh aapke naam pe log hoga.", tone: "Firm & clear. Win + L bolte waqt haath se keyboard press gesture karo.", ask: "Sab ek saath bolo — seat chhodte hi kaun si 2 keys dabani hain? (Win + L!)" },
+      { mod: "MODULE 02", cls: "m-violet", title: "Module 2: Phishing & Browsing", time: "15 sec", say: "Ab Module 2 — Phishing, fake popups aur browsing safety. Agli slide pe ek live game hai — dekhte hain kaun sabse pehle hacker ko pakadta hai!", tone: "Game-show excitement!", ask: "Ready to catch a hacker?" },
+      { mod: "MODULE 02", cls: "m-violet", title: "Game: Spot the Phishing Email", time: "3 min", say: "Yeh ek real-style fake email hai. Top-right live counter dekho (0 / 4 Clues Found)! Wait for guesses, then click each clue: (1) panbusines-secure.com (ek 's' gayab!), (2) URGENT!! 1 HOUR! (fear pressure), (3) Valued User + password ask, (4) verify-login-now.xyz (suspicious link).", tone: "Let the room shout clues and watch counter hit 4 / 4 Clues Caught!", extra: "1. panbusines-secure.com (spelling)\n2. URGENT!! 1 HOUR! (pressure)\n3. Valued User + Password ask\n4. http://verify-login-now.xyz (.xyz link)", ask: "Aisi mail aaye toh kya karoge — click? forward? ya Report to Team IT?" },
+      { mod: "MODULE 02", cls: "m-violet", title: "Fake Popups & Blocked Apps", time: "1.5 min", say: "Kabhi popup aata hai: 'Your PC is Infected! Call this number ya FixNow.exe download karo!' Ye 100% fake scareware hai — bas tab band karo! Aur agar Desktop/Downloads se .exe, .msi, .bat, .cmd, .vbs nahi chalte, toh PC kharab nahi — PBL GPO ne malware rokne ke liye block kiya hai.", tone: "Reassuring + firm warning. 'L' Laser se red file pills dikhao.", ask: "Agar wahi popup baar-baar aaye toh kya karoge? (Team IT ko batayenge!)" },
+      { mod: "MODULE 02", cls: "m-violet", title: "Safe Microsoft Edge Rules", time: "1 min", say: "Edge mein personal sign-in, sync aur password save isliye band hain kyunki Office Data ≠ Personal Cloud! Fake extensions bhi screen data chura sakte hain. Sirf approved favorites use karo: PBL Connect, GDP-207, Citrix, Webmail, Rediff Mail.", tone: "Calm & logical — 'restrictions kyun hain' clear karo.", ask: "Quick nod check — ab clear hua Edge pe ye settings kyun off hain?" },
+      { mod: "MODULE 03", cls: "m-green", title: "Module 3: EU GDPR & DLP", time: "15 sec", say: "Ab aata hai Module 3 — EU GDPR & DLP. Hamare Noida aur Dehradun production floor ke liye sabse important module!", tone: "Slow down slightly to signal importance.", ask: "Dhyan se dekhna agle 3 slides!" },
+      { mod: "MODULE 03", cls: "m-green", title: "What Is Personal Data? (GDPR)", time: "1.5 min", say: "Ye sample German invoice dekho. Laser (L) se highlight: naam, address, email, phone, Customer ID, IBAN bank number — ye SAB Personal Data hai EU GDPR ke under. Jo bhi kisi insaan ki pehchan bata sake, protect karna hai. Holiday calendar ya weather report personal data nahi hai.", tone: "Clear visual pointing with 'L' Laser.", ask: "Kisi person ka phone number aur email Personal Data hai ya nahi? YES ya NO?" },
+      { mod: "MODULE 03", cls: "m-green", title: "Safe vs Blocked Storage (DLP)", time: "2 min", say: "BAHUT ZAROORI UPDATE: 2026 mein kahin OneDrive ka zikr tha — aaj se clear rakhna, OneDrive BLOCKED hai! Official files sirf Company Server (P: Drive / Production Share) pe hi save hongi. Google Drive, Dropbox, WeTransfer, USB, WhatsApp Web, Telegram, personal email, Desktop — sab strict DLP violation hain!", tone: "Bold, crystal clear — pause after 'OneDrive BLOCKED hai!'", ask: "Ghar pe kaam check karne ke liye file personal Gmail pe bhej sakte hain? (NO!)" },
+      { mod: "MODULE 03", cls: "m-green", title: "Clean Desk & Mobile Photo Rule", time: "2 min", say: "Start on Risky Desk: Sticky note password, open German papers, unlocked PC, aur phone se screen photo! Phone photo — chahe kal delete kar do — serious GDPR breach hai! Phir click 'Safe PBL Desk' to flip all 4 GREEN (Annex A.7.7).", tone: "Dramatic contrast! Pause 2 sec after switching to Safe Desk.", ask: "Koi German word ya format samajh na aaye, toh phone photo khinchoge ya Team Leader se puchoge?" },
+      { mod: "MODULE 04", cls: "m-red", title: "Module 4: POSH & Reporting", time: "15 sec", say: "Last module — Module 4: POSH & Incident Reporting. Security ke saath safe, respectful office atmosphere hamari top priority hai.", tone: "Calm, dignified, respectful.", ask: "Bas 3 slides aur, phir rapid-fire warm-up!" },
+      { mod: "MODULE 04", cls: "m-red", title: "Respectful Workplace (POSH)", time: "1.5 min", say: "POSH = Prevention of Sexual Harassment. PBL mein zero tolerance policy hai. Polite baat, work feedback, teamwork = respect. Unwelcome jokes, comments, messages, stares ya touch = strictly unacceptable. Kabhi aisa face ya witness karo: chup mat raho, social media pe mat daalo — confidentially Internal Committee (IC) ya HR ko report karo.", tone: "Serious, supportive, clear — floor noticeboard ke IC/HR contact ki taraf point karo.", ask: "POSH incident kahan report karni hai — social media, gossip, ya IC / HR?" },
+      { mod: "MODULE 04", cls: "m-red", title: "Incident Reporting & Shared Duty", time: "1.5 min", say: "Honest baat: hum sab insaan hain. Galti se bad link click ho jaye toh darr ke chhupao mat! Chhupane se risk 10× badhta hai. Sirf 3 steps: 1. STOP, 2. DO NOT HIDE, 3. REPORT IMMEDIATELY TO TEAM IT! Hum daantne ke liye nahi, data bachane ke liye hain. Aur security sirf IT ki nahi — HAR EMPLOYEE ki zimmedari hai!", tone: "Warm, trust-building, non-blaming tone.", ask: "Promise — weird click ho jaye toh PC 5 baar restart karoge ya seedha Team IT ko bataoge?" },
+      { mod: "WARM-UP", cls: "m-gold", title: "Rapid-Fire Warm-Up Quiz", time: "2 min", say: "Exam se pehle 5 quick warm-up rounds! Sab zor se YES ya NO bolenge! Click each row 1-by-1 after room shouts.", tone: "Fast, upbeat, celebratory — clap when they nail all 5!", extra: "1. 8-char Pass@123 allowed? → NO (10+ chars!)\n2. Auto-lock 3 min? → YES (180 seconds!)\n3. Personal OneDrive OK? → NO (P: Drive ONLY!)\n4. Photo & delete tomorrow? → NO (GDPR Breach!)\n5. Report bad click to IT? → YES (Always Report!)", ask: "Full room answering YES or NO out loud!" },
+      { mod: "CLOSING", cls: "m-gold", title: "Exam Time & Q&A", time: "1–2 min + Q&A", say: "Awesome job everyone — aap log 100% ready ho! Pehle 2 min Q&A. Phir portal kholo: 20 questions, 10 minutes, passing 15/20, max 3 attempts, Hinglish Hint button included! Note: FAIL hone pe exact answers nahi dikhte — sirf weak modules guide milti hai, isliye dhyan se attempt karna! Aur mouse hilate rehna (3-min auto-lock). Pass hote hi ISO/IEC 27001:2022 certificate print/save kar lena. Thank you & All the best!", tone: "Confident, motivating, appreciative closing.", ask: "Any questions before we open the JAN-2027 Assessment?" }
     ];
 
     let idx = 0, timerOn = false, timerSec = 0, tInt = null, startX = 0;
+    let slidePaceInt = null, slidePaceTotal = 60, slidePaceElapsed = 0;
+    let wakeLock = null;
+
+    function parseSlideSeconds(timeStr) {
+      const s = String(timeStr || "1 min").toLowerCase();
+      if (s.includes("sec")) return Math.max(10, Math.round(parseFloat(s) || 15));
+      if (s.includes("q&a")) return 120;
+      return Math.max(15, Math.round((parseFloat(s) || 1) * 60));
+    }
+
+    function fmtMMSS(sec) {
+      const a = Math.abs(Math.round(sec));
+      return `${String(Math.floor(a / 60)).padStart(2, "0")}:${String(a % 60).padStart(2, "0")}`;
+    }
+
+    function paintSlidePace() {
+      const pill = document.getElementById("sTimerPill");
+      const fill = document.getElementById("paceFill");
+      const msg = document.getElementById("paceMsg");
+      const left = slidePaceTotal - slidePaceElapsed;
+      const pct = Math.min(100, (slidePaceElapsed / slidePaceTotal) * 100);
+
+      fill.style.width = `${pct}%`;
+      pill.classList.remove("warn", "over");
+      fill.classList.remove("warn", "over");
+      msg.classList.remove("warn", "over");
+
+      if (left < 0) {
+        pill.textContent = `-${fmtMMSS(left)}`;
+        pill.classList.add("over"); fill.classList.add("over"); msg.classList.add("over");
+        msg.textContent = `OVER +${fmtMMSS(left)} → NEXT!`;
+      } else if (left <= Math.max(10, Math.round(slidePaceTotal * 0.25))) {
+        pill.textContent = fmtMMSS(left);
+        pill.classList.add("warn"); fill.classList.add("warn"); msg.classList.add("warn");
+        msg.textContent = `Wrap up (${fmtMMSS(left)})`;
+      } else {
+        pill.textContent = fmtMMSS(left);
+        msg.textContent = `${fmtMMSS(left)} left`;
+      }
+    }
+
+    function startSlidePace(timeStr) {
+      clearInterval(slidePaceInt);
+      slidePaceTotal = parseSlideSeconds(timeStr);
+      slidePaceElapsed = 0;
+      paintSlidePace();
+      slidePaceInt = setInterval(() => {
+        slidePaceElapsed++;
+        paintSlidePace();
+      }, 1000);
+    }
 
     function render() {
       const s = SLIDES[idx];
       document.getElementById("slidePill").textContent = `${String(idx + 1).padStart(2, "0")}/${SLIDES.length}`;
-      document.getElementById("pacePill").textContent = `~${s.time}`;
+      document.getElementById("pacePill").textContent = `Budget: ${s.time}`;
       document.getElementById("progFill").style.width = `${((idx + 1) / SLIDES.length) * 100}%`;
+
+      const wrap = document.getElementById("cardArea");
+      const mt = document.getElementById("cMod");
+      const hasExtra = Boolean(s.extra);
+      const sayLen = String(s.say || "").length;
+
+      // Sync unified module theme across header + Say card!
+      wrap.className = "wrap"
+        + (s.cls ? " " + s.cls : "")
+        + (!hasExtra && sayLen <= 170 ? " is-spacious" : "")
+        + (hasExtra || sayLen > 310 ? " is-tight" : "");
+
+      mt.textContent = s.mod;
+      document.getElementById("sayWmark").textContent = String(idx + 1).padStart(2, "0");
       document.getElementById("cTitle").textContent = s.title;
       document.getElementById("cNext").textContent = idx < SLIDES.length - 1 ? `${idx + 2}. ${SLIDES[idx + 1].title}` : "End of Session 🎉";
       document.getElementById("cSay").textContent = s.say;
       document.getElementById("cTone").textContent = s.tone;
       document.getElementById("cAsk").textContent = s.ask;
-      document.getElementById("btnPrev").disabled = idx === 0;
-      document.getElementById("btnNext").disabled = idx === SLIDES.length - 1;
+
+      const exCard = document.getElementById("extraCard");
+      if (hasExtra) {
+        exCard.classList.add("show");
+        document.getElementById("cExtra").textContent = s.extra;
+      } else {
+        exCard.classList.remove("show");
+      }
+
+      const sb = document.getElementById("swipeBar");
+      if (sb) {
+        if (idx === 0) sb.innerHTML = `Swipe Left for Next &nbsp; ›`;
+        else if (idx === SLIDES.length - 1) sb.innerHTML = `‹ &nbsp; Swipe Right for Previous`;
+        else sb.innerHTML = `‹ &nbsp; Swipe Left / Right &nbsp; ›`;
+      }
       document.querySelectorAll("#dGrid .d-item").forEach((el, i) => el.classList.toggle("curr", i === idx));
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      startSlidePace(s.time);
+      requestAnimationFrame(fitSayText);
     }
 
-    function move(d) {
-      idx = Math.max(0, Math.min(SLIDES.length - 1, idx + d));
-      render();
+    let isAnimating = false;
+    function move(d, animate = true) {
+      if (isAnimating) return;
+      const target = Math.max(0, Math.min(SLIDES.length - 1, idx + d));
+      const area = document.getElementById("cardArea");
+      if (target === idx) {
+        // Elastic rubber-band bounce at first/last slide
+        area.classList.remove("dragging");
+        area.style.transform = "translateX(0)";
+        area.style.opacity = "1";
+        return;
+      }
+      if (!animate) {
+        idx = target;
+        render();
+        return;
+      }
+      isAnimating = true;
+      area.classList.remove("dragging");
+      area.style.transform = `translateX(${d > 0 ? "-70px" : "70px"})`;
+      area.style.opacity = "0";
+      setTimeout(() => {
+        idx = target;
+        render();
+        area.classList.add("dragging");
+        area.style.transform = `translateX(${d > 0 ? "70px" : "-70px"})`;
+        area.style.opacity = "0";
+        void area.offsetWidth;
+        area.classList.remove("dragging");
+        area.style.transform = "translateX(0)";
+        area.style.opacity = "1";
+        setTimeout(() => { isAnimating = false; }, 220);
+      }, 140);
     }
 
     function toggleTimer() {
@@ -217,9 +488,7 @@
         btn.classList.add("on");
         tInt = setInterval(() => {
           timerSec++;
-          const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
-          const s = String(timerSec % 60).padStart(2, "0");
-          btn.textContent = `⏱ ${m}:${s}`;
+          btn.textContent = `⏱ ${fmtMMSS(timerSec)}`;
         }, 1000);
       } else {
         timerOn = false;
@@ -229,17 +498,27 @@
     }
 
     function toggleDrawer() {
+      document.getElementById("tipsDrawer").classList.remove("open");
+      document.getElementById("tipsBtn").classList.remove("active");
       const dr = document.getElementById("drawer");
       const open = !dr.classList.contains("open");
       if (open) {
         document.getElementById("dGrid").innerHTML = SLIDES.map((s, i) => `
           <button type="button" class="d-item ${i === idx ? "curr" : ""}" onclick="idx=${i};render();toggleDrawer();">
-            <span>SLIDE ${String(i + 1).padStart(2, "0")} • ${s.time}</span>
+            <span class="d-meta">SLIDE ${String(i + 1).padStart(2, "0")} • ${s.mod} • ${s.time}</span>
             <strong>${s.title}</strong>
           </button>
         `).join("");
       }
       dr.classList.toggle("open", open);
+    }
+
+    function toggleTips() {
+      document.getElementById("drawer").classList.remove("open");
+      const td = document.getElementById("tipsDrawer");
+      const open = !td.classList.contains("open");
+      td.classList.toggle("open", open);
+      document.getElementById("tipsBtn").classList.toggle("active", open);
     }
 
     function printCueCards() {
@@ -251,8 +530,9 @@
         <div class="ps-grid">
           ${SLIDES.map((s, i) => `
             <div class="ps-card">
-              <h3>${String(i + 1).padStart(2, "0")}. ${s.title} (${s.time})</h3>
+              <h3>${String(i + 1).padStart(2, "0")}. ${s.title} [${s.mod} • ${s.time}]</h3>
               <div><strong>Say:</strong> ${s.say}</div>
+              ${s.extra ? `<div><strong>Key:</strong> ${s.extra.replace(/\n/g, " | ")}</div>` : ""}
               <div><strong>Tone:</strong> ${s.tone}</div>
               <div><strong>Ask:</strong> ${s.ask}</div>
             </div>
@@ -262,21 +542,104 @@
       setTimeout(() => window.print(), 80);
     }
 
-    // Touch swipe on phone
+    // Keep presenter's phone screen awake during session (safe fallback if unsupported)
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator) {
+          wakeLock = await navigator.wakeLock.request("screen");
+          const wd = document.getElementById("wakeDot");
+          if (wd) wd.classList.add("on");
+          wakeLock.addEventListener("release", () => {
+            if (wd) wd.classList.remove("on");
+          });
+        }
+      } catch (e) {}
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") requestWakeLock();
+    });
+
+    // Smooth finger drag & swipe on phone (left = Next, right = Prev)
     const area = document.getElementById("cardArea");
-    area.addEventListener("touchstart", e => { startX = e.changedTouches[0].screenX; }, { passive: true });
-    area.addEventListener("touchend", e => {
-      const dx = e.changedTouches[0].screenX - startX;
-      if (Math.abs(dx) > 55) move(dx < 0 ? 1 : -1);
+    let startY = 0, currDx = 0, swiping = false;
+
+    area.addEventListener("touchstart", e => {
+      if (isAnimating || document.getElementById("drawer").classList.contains("open") || document.getElementById("tipsDrawer").classList.contains("open")) return;
+      const t = e.changedTouches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      currDx = 0;
+      swiping = true;
+    }, { passive: true });
+
+    area.addEventListener("touchmove", e => {
+      if (!swiping) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      if (Math.abs(dy) > Math.abs(dx) * 1.2) {
+        swiping = false;
+        area.classList.remove("dragging");
+        area.style.transform = "translateX(0)";
+        area.style.opacity = "1";
+        return;
+      }
+      currDx = dx;
+      area.classList.add("dragging");
+      const resist = (idx === 0 && dx > 0) || (idx === SLIDES.length - 1 && dx < 0) ? 0.18 : 0.45;
+      area.style.transform = `translateX(${(dx * resist).toFixed(1)}px)`;
+      area.style.opacity = String(Math.max(0.55, 1 - Math.abs(dx) / 420));
+    }, { passive: true });
+
+    area.addEventListener("touchend", () => {
+      if (!swiping) return;
+      swiping = false;
+      if (Math.abs(currDx) > 48) {
+        move(currDx < 0 ? 1 : -1, true);
+      } else {
+        area.classList.remove("dragging");
+        area.style.transform = "translateX(0)";
+        area.style.opacity = "1";
+      }
     }, { passive: true });
 
     // Keyboard support if opened on tablet/laptop
     document.addEventListener("keydown", e => {
-      if (e.key === "ArrowRight" || e.key === " ") move(1);
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); move(1); }
       else if (e.key === "ArrowLeft") move(-1);
+      else if (e.key.toLowerCase() === "t") toggleTimer();
+      else if (e.key.toLowerCase() === "o") toggleDrawer();
     });
 
     render();
+	
+	// Binary-search auto-fit: fills available Say card space as BIG as possible with zero overflow!
+    function fitSayText() {
+      const box = document.querySelector("#sayCard .say-body");
+      const p = document.getElementById("cSay");
+      if (!box || !p) return;
+
+      const availH = box.clientHeight - 4;
+      if (availH <= 20) return;
+
+      let lo = 12.5, hi = 30, best = 13;
+      for (let i = 0; i < 8; i++) {
+        const mid = (lo + hi) / 2;
+        p.style.fontSize = mid.toFixed(1) + "px";
+        p.style.lineHeight = mid >= 22 ? "1.26" : (mid >= 17 ? "1.34" : "1.36");
+        if (p.scrollHeight <= availH) {
+          best = mid;
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      p.style.fontSize = best.toFixed(1) + "px";
+      p.style.lineHeight = best >= 22 ? "1.26" : (best >= 17 ? "1.34" : "1.36");
+    }
+
+    window.addEventListener("resize", () => requestAnimationFrame(fitSayText));
+    requestWakeLock();
   </script>
 </body>
 </html>
