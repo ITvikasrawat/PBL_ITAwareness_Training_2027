@@ -59,29 +59,69 @@
 
     .slide {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      background: var(--slide-bg);
-      padding: 36px 52px calc(var(--hud-h) + 22px);
+      background-color: var(--slide-bg);
+      background-image:
+        radial-gradient(circle at 96% 4%, rgba(37, 99, 235, 0.08) 0%, transparent 32%),
+        radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      padding: 30px 46px calc(var(--hud-h) + 18px);
       display: flex; flex-direction: column; justify-content: space-between;
       opacity: 0; pointer-events: none;
-      transform: translateX(42px) scale(0.99);
+      transform: translateX(36px) scale(0.992);
       transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
     }
+    body.proj-dark .slide {
+      background-image:
+        radial-gradient(circle at 96% 4%, rgba(59, 130, 246, 0.14) 0%, transparent 36%),
+        radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+    }
+    /* Crisp top brand stripe on light/content slides */
+    .slide:not(.dark)::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, #0b1f4b 0%, #2563eb 55%, #f59e0b 100%);
+      pointer-events: none;
+    }
     .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); z-index: 2; }
-    .slide.prev { opacity: 0; transform: translateX(-42px) scale(0.99); }
+    .slide.prev { opacity: 0; transform: translateX(-36px) scale(0.992); }
 
     /* Dark Hero / Section Divider Slides */
     .slide.dark {
-      background: radial-gradient(circle at 85% 18%, #1e3a8a 0%, #0b1f4b 52%, #061028 100%);
+      background-color: #061028;
+      background-image:
+        radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.62) 0%, rgba(11, 31, 75, 0.92) 48%, #061028 100%),
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
       color: #ffffff;
     }
     .slide.dark::before {
-      content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
-      border: 60px solid rgba(255,255,255,0.03); right: -160px; bottom: -180px; pointer-events: none;
+      content: ""; position: absolute; width: 540px; height: 540px; border-radius: 50%;
+      border: 52px solid rgba(255,255,255,0.035); right: -160px; bottom: -180px; pointer-events: none;
     }
-    .slide.divider-violet { background: radial-gradient(circle at 82% 20%, #6d28d9 0%, #1e1b4b 58%, #0b0a21 100%); }
-    .slide.divider-green  { background: radial-gradient(circle at 82% 20%, #047857 0%, #064e3b 58%, #032119 100%); }
-    .slide.divider-red    { background: radial-gradient(circle at 82% 20%, #b91c1c 0%, #450a0a 62%, #1d0404 100%); }
+    .slide.dark::after {
+      content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.16), transparent 70%);
+      left: -100px; top: -100px; pointer-events: none;
+    }
+    .slide.divider-violet {
+      background-image:
+        radial-gradient(circle at 82% 20%, rgba(124, 58, 237, 0.7) 0%, rgba(30, 27, 75, 0.94) 54%, #0b0a21 100%),
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+    }
+    .slide.divider-green {
+      background-image:
+        radial-gradient(circle at 82% 20%, rgba(5, 150, 105, 0.72) 0%, rgba(6, 78, 59, 0.94) 54%, #032119 100%),
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+    }
+    .slide.divider-red {
+      background-image:
+        radial-gradient(circle at 82% 20%, rgba(220, 38, 38, 0.68) 0%, rgba(69, 10, 10, 0.94) 56%, #1d0404 100%),
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+    }
 
     /* Slide Header */
     .s-head {
@@ -119,12 +159,23 @@
     .c-chip { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.28); color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 14px; font-weight: 800; }
 
     .cover-seal-panel { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+    .seal-aura {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      padding: 16px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 72%);
+    }
+    .seal-aura::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      border: 2px dashed rgba(253, 230, 138, 0.42);
+      animation: sealSpin 28s linear infinite;
+    }
+    @keyframes sealSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .iso-big-seal {
-      width: 240px; height: 240px; border-radius: 50%;
-      background: linear-gradient(145deg, #1e3a8a, #0b1f4b);
-      border: 7px solid #f59e0b; outline: 3px solid rgba(255,255,255,0.35); outline-offset: -16px;
+      position: relative; width: 224px; height: 224px; border-radius: 50%;
+      background: linear-gradient(145deg, #1e3a8a 0%, #0b1f4b 100%);
+      border: 6px solid #f59e0b; outline: 2.5px solid rgba(255,255,255,0.38); outline-offset: -15px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 24px 55px rgba(0,0,0,0.45);
+      box-shadow: 0 24px 55px rgba(0,0,0,0.48), inset 0 0 30px rgba(96, 165, 250, 0.16);
     }
     .iso-big-seal .k { font-size: 18px; font-weight: 800; color: #fde68a; letter-spacing: 2px; }
     .iso-big-seal .v { font-size: 32px; font-weight: 900; color: #fff; margin: 4px 0; }
@@ -138,6 +189,19 @@
     }
 
     /* ---------- DIVIDER SLIDES ---------- */
+    .div-brand {
+      display: inline-flex; align-items: center; gap: 12px; width: fit-content; flex-shrink: 0;
+    }
+    .div-logo-box {
+      background: #fff; padding: 6px 12px; border-radius: 10px;
+      display: inline-flex; align-items: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+    }
+    .div-logo-box img { height: 34px; width: auto; display: block; }
+    .div-brand-txt {
+      font-size: 13px; font-weight: 800; color: rgba(255,255,255,0.88);
+      letter-spacing: 0.9px; text-transform: uppercase;
+    }
     .div-center { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 980px; }
     .div-num { font-size: 22px; font-weight: 900; color: #fde68a; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
     .div-title { font-size: 62px; font-weight: 900; line-height: 1.08; letter-spacing: -1px; margin-bottom: 18px; }
@@ -175,24 +239,64 @@
     body.proj-dark .stat-box strong { color: #60a5fa; }
     .stat-box span { display: block; font-size: 13px; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
 
-    /* Country Flag Cards (Slide 3) */
-    .eu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .eu-card { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 20px; text-align: center; }
-    .eu-code {
-      width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px; font-weight: 900; color: #fff; background: var(--navy-2);
+    /* Roadmap Vector Icon Cards (Slide 2) */
+    .rm-card { position: relative; padding: 22px 20px; border-radius: 18px; border-top: 6px solid #1d4ed8; gap: 6px; }
+    .rm-num {
+      position: absolute; top: 14px; right: 16px;
+      font-family: Consolas, monospace; font-size: 12px; font-weight: 900;
+      padding: 3px 8px; border-radius: 99px; background: var(--surface); color: var(--soft);
     }
-    .eu-card strong { display: block; font-size: 22px; color: var(--text); }
-    .eu-card span { display: block; font-size: 14px; color: var(--soft); font-weight: 700; margin-top: 3px; }
+    .rm-ico {
+      width: 54px; height: 54px; border-radius: 14px; margin-bottom: 10px;
+      display: inline-flex; align-items: center; justify-content: center; color: #fff;
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.5);
+    }
+    .rm-ico svg { width: 28px; height: 28px; display: block; }
+    .rm-card.m2 { border-top-color: #7c3aed; }
+    .rm-card.m2 .rm-ico { background: linear-gradient(135deg, #8b5cf6, #5b21b6); box-shadow: 0 10px 20px -8px rgba(124, 58, 237, 0.5); }
+    .rm-card.m3 { border-top-color: #059669; }
+    .rm-card.m3 .rm-ico { background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 10px 20px -8px rgba(5, 150, 105, 0.5); }
+    .rm-card.m4 { border-top-color: #dc2626; }
+    .rm-card.m4 .rm-ico { background: linear-gradient(135deg, #ef4444, #991b1b); box-shadow: 0 10px 20px -8px rgba(220, 38, 38, 0.5); }
 
-    /* CIA Triad Interactive (Slide 4) */
-    .cia-card { text-align: center; padding: 30px 24px; border-top: 8px solid var(--royal); }
+    /* Real SVG European Flag Cards (Slide 3) */
+    .eu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .eu-card {
+      background: var(--card-bg); border: 2px solid var(--border); border-radius: 16px;
+      padding: 18px 16px; text-align: center;
+      box-shadow: 0 10px 22px -14px rgba(15, 23, 42, 0.2);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .eu-card:hover { transform: translateY(-3px); border-color: var(--royal); }
+    .eu-flag {
+      width: 78px; height: 52px; border-radius: 8px; overflow: hidden;
+      margin: 0 auto 12px; border: 1.5px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    }
+    .eu-flag svg { width: 100%; height: 100%; display: block; }
+    .eu-card strong { display: block; font-size: 21px; color: var(--text); }
+    .eu-card > .eu-sub { display: block; font-size: 13.5px; color: var(--soft); font-weight: 700; margin-top: 3px; }
+
+    /* CIA Triad Interactive Gradient Orbs (Slide 4) */
+    .cia-card { text-align: center; padding: 26px 22px; border-top: 7px solid var(--royal); }
     .cia-card.i-card { border-top-color: var(--ok); }
     .cia-card.a-card { border-top-color: var(--gold); }
-    .cia-letter { font-size: 72px; font-weight: 900; line-height: 1; color: var(--royal); margin-bottom: 8px; }
-    .cia-card.i-card .cia-letter { color: var(--ok); }
-    .cia-card.a-card .cia-letter { color: var(--gold); }
+    .cia-letter {
+      width: 82px; height: 82px; border-radius: 22px; margin: 0 auto 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 46px; font-weight: 900; line-height: 1; color: #fff;
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+      box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.5);
+    }
+    .cia-card.i-card .cia-letter {
+      background: linear-gradient(135deg, #10b981, #047857);
+      box-shadow: 0 12px 24px -8px rgba(5, 150, 105, 0.5);
+    }
+    .cia-card.a-card .cia-letter {
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      box-shadow: 0 12px 24px -8px rgba(217, 119, 6, 0.5);
+    }
     .cia-detail {
       margin-top: 14px; padding: 13px 14px; border-radius: 10px; background: var(--surface);
       font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.4;
@@ -237,15 +341,31 @@
       background: #ffffff; color: #0f172a; border: 3px solid #94a3b8; border-radius: 16px;
       overflow: hidden; box-shadow: 0 16px 40px rgba(15,23,42,0.18);
     }
-    .mail-top { background: #1e293b; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; }
-    .mail-headers { padding: 14px 22px; background: #f8fafc; border-bottom: 2px solid #e2e8f0; font-size: 18px; line-height: 1.7; }
-    .mail-body { padding: 20px 22px; font-size: 20px; line-height: 1.6; }
+    .mail-top { background: linear-gradient(90deg, #0f172a, #1e293b); color: #fff; padding: 11px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; font-weight: 800; }
+    .mail-win-left { display: inline-flex; align-items: center; gap: 10px; }
+    .mail-dots { display: inline-flex; gap: 6px; }
+    .mail-dots i { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; display: inline-block; }
+    .mail-dots i:nth-child(2) { background: #f59e0b; }
+    .mail-dots i:nth-child(3) { background: #10b981; }
+    .phish-score {
+      font-family: Consolas, monospace; font-size: 12.5px; font-weight: 900;
+      padding: 4px 11px; border-radius: 99px; background: rgba(245, 158, 11, 0.22);
+      border: 1px solid #f59e0b; color: #fde68a;
+    }
+    .phish-score.all { background: rgba(220, 38, 38, 0.3); border-color: #ef4444; color: #fecaca; }
+    .mail-headers { padding: 13px 22px; background: #f8fafc; border-bottom: 2px solid #e2e8f0; font-size: 18px; line-height: 1.68; }
+    .mail-body { padding: 18px 22px; font-size: 19.5px; line-height: 1.56; }
     .phish-spot {
       display: inline-block; padding: 2px 8px; border-radius: 7px; cursor: pointer;
       border: 2px dashed transparent; transition: all 0.25s ease;
     }
     .phish-spot:hover { background: #fef9c3; }
-    .phish-spot.found { background: #fee2e2; color: #991b1b; border: 2.5px solid #dc2626; font-weight: 900; }
+    .phish-spot.found {
+      background: #fee2e2; color: #991b1b; border: 2.5px solid #dc2626; font-weight: 900;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14);
+      animation: spotPop 0.3s ease;
+    }
+    @keyframes spotPop { 0% { transform: scale(0.96); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
     .fake-btn {
       display: inline-block; background: #2563eb; color: #fff; padding: 11px 26px; border-radius: 9px;
       font-weight: 800; font-size: 19px; margin: 12px 0; cursor: pointer; border: 3px solid transparent;
@@ -324,9 +444,11 @@
 
     .hud {
       position: fixed; bottom: 0; left: 0; right: 0; height: var(--hud-h);
-      background: rgba(11, 31, 75, 0.96); color: #fff; z-index: 950;
-      display: flex; align-items: center; justify-content: space-between; padding: 0 22px; gap: 14px;
-      border-top: 1px solid rgba(255,255,255,0.12);
+      background: rgba(8, 20, 52, 0.92); backdrop-filter: blur(12px);
+      color: #fff; z-index: 950;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
     }
     .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; }
     .hud-brand { font-size: 13px; font-weight: 800; color: #fde68a; letter-spacing: 0.6px; }
@@ -381,32 +503,67 @@
     }
     .blackout.open { display: flex; }
 
-    /* ---------- 1920x1080 (FULL HD) ENLARGE ---------- */
-    @media (min-width: 1600px) {
-      .slide { padding: 46px 76px calc(var(--hud-h) + 28px); }
+    /* ---------- TRUE FULLSCREEN 1080p (F11) ENLARGE ---------- */
+    @media (min-width: 1650px) and (min-height: 980px) {
+      .slide { padding: 44px 72px calc(var(--hud-h) + 26px); }
       .s-title { font-size: 46px; }
-      .cover-title { font-size: 68px; }
-      .cover-sub { font-size: 25px; }
-      .div-title { font-size: 74px; }
-      .card-h { font-size: 27px; }
-      .card-p, .big-list { font-size: 21px; }
-      .mail-body { font-size: 23px; }
+      .cover-title { font-size: 66px; }
+      .cover-sub { font-size: 24px; }
+      .div-title { font-size: 72px; }
+      .card-h { font-size: 26px; }
+      .card-p, .big-list { font-size: 20.5px; }
+      .mail-body { font-size: 22px; }
       .inv-mock { font-size: 21px; }
+      .iso-big-seal { width: 250px; height: 250px; }
     }
 
-    /* ---------- 1280x1024 (PRIMARY 5:4 PROJECTOR) TUNE ---------- */
-    @media (max-width: 1360px) {
-      .slide { padding: 28px 36px calc(var(--hud-h) + 18px); }
-      .s-title { font-size: 33px; }
-      .cover-title { font-size: 48px; }
-      .div-title { font-size: 52px; }
-      .iso-big-seal { width: 210px; height: 210px; }
-      .iso-big-seal .v { font-size: 28px; }
-      .card-h { font-size: 21px; }
-      .card-p { font-size: 16.5px; }
-      .big-list { font-size: 17px; }
-      .mail-headers { font-size: 16px; }
-      .mail-body { font-size: 18px; }
+    /* ---------- 1280x1024 (5:4 PROJECTOR) & SHORT BROWSER SAFE FIT ---------- */
+    @media (max-width: 1380px), (max-height: 860px) {
+      :root { --hud-h: 50px; }
+      .slide { padding: 20px 30px calc(var(--hud-h) + 12px); }
+      .s-head { padding-bottom: 10px; }
+      .s-eyebrow { font-size: 11px; margin-bottom: 3px; }
+      .s-title { font-size: 29px; }
+      .s-badge { font-size: 11.5px; padding: 5px 12px; margin-top: 3px; }
+      .s-body { padding: 12px 0 4px; gap: 13px; }
+      .cover-title { font-size: 44px; margin-bottom: 12px; }
+      .cover-sub { font-size: 18.5px; margin-bottom: 18px; }
+      .div-title { font-size: 48px; }
+      .div-desc { font-size: 20px; }
+      .seal-aura { padding: 12px; }
+      .iso-big-seal { width: 192px; height: 192px; }
+      .iso-big-seal .k { font-size: 15px; }
+      .iso-big-seal .v { font-size: 26px; }
+      .p-card { padding: 16px 18px; border-radius: 14px; }
+      .big-icon { font-size: 36px; margin-bottom: 9px; }
+      .rm-ico { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 8px; }
+      .rm-ico svg { width: 22px; height: 22px; }
+      .card-h { font-size: 19.5px; margin-bottom: 7px; }
+      .card-p { font-size: 15.2px; line-height: 1.4; }
+      .big-list { font-size: 15.5px; gap: 9px; }
+      .stat-box { padding: 12px; }
+      .stat-box strong { font-size: 30px; }
+      .eu-flag { width: 66px; height: 44px; margin-bottom: 9px; }
+      .eu-card strong { font-size: 18.5px; }
+      .cia-letter { width: 66px; height: 66px; font-size: 38px; border-radius: 18px; margin-bottom: 10px; }
+      .kbd { font-size: 30px; padding: 13px 24px; min-width: 90px; }
+      .pw-lab { padding: 16px 20px; }
+      .pw-input { font-size: 21px; padding: 10px 14px; margin-bottom: 10px; }
+      .mail-headers { font-size: 15px; padding: 10px 18px; line-height: 1.55; }
+      .mail-body { font-size: 16.5px; padding: 13px 18px; line-height: 1.45; }
+      .fake-btn { font-size: 16px; padding: 8px 18px; margin: 8px 0; }
+      .clue-tag { font-size: 12px; padding: 8px 10px; }
+      .inv-mock { font-size: 15.5px; padding: 16px 20px; line-height: 1.58; }
+      .desk-tile { padding: 16px 14px; }
+      .desk-tile .di { font-size: 40px; margin-bottom: 8px; }
+      .desk-tile strong { font-size: 17px; }
+      .desk-tile span { font-size: 13.5px; }
+      .poll-item { padding: 10px 16px; }
+      .poll-q { font-size: 16.5px; }
+      .poll-ans { font-size: 13.5px; min-width: 165px; padding: 6px 12px; }
+      .hud { padding: 0 12px; gap: 8px; }
+      .hud-btn { padding: 5px 8px; font-size: 11px; }
+      .hud-count { font-size: 13px; padding: 4px 9px; }
       .ov-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
@@ -451,10 +608,12 @@
           </div>
         </div>
         <div class="cover-seal-panel">
-          <div class="iso-big-seal">
-            <span class="k">ISO/IEC</span>
-            <span class="v">27001:2022</span>
-            <span class="s">Certified ISMS</span>
+          <div class="seal-aura">
+            <div class="iso-big-seal">
+              <span class="k">ISO/IEC</span>
+              <span class="v">27001:2022</span>
+              <span class="s">Certified ISMS</span>
+            </div>
           </div>
           <div class="cover-cert-by">
             Certified by
@@ -482,24 +641,36 @@
       </div>
       <div class="s-body">
         <div class="grid-4">
-          <div class="p-card" style="border-top:8px solid #1d4ed8;">
-            <div class="big-icon">🔐</div>
-            <div class="card-h">1. Passwords &amp; Lock</div>
+          <div class="p-card rm-card">
+            <span class="rm-num">01</span>
+            <div class="rm-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </div>
+            <div class="card-h">Passwords &amp; Lock</div>
             <p class="card-p">10+ character rule, 90-day expiry, Win + L habit &amp; never sharing IDs.</p>
           </div>
-          <div class="p-card" style="border-top:8px solid #6d28d9;">
-            <div class="big-icon">🎣</div>
-            <div class="card-h">2. Phishing &amp; Edge</div>
+          <div class="p-card rm-card m2">
+            <span class="rm-num">02</span>
+            <div class="rm-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path><path d="m22 8-10 6L2 8"></path></svg>
+            </div>
+            <div class="card-h">Phishing &amp; Edge</div>
             <p class="card-p">Spot fake emails, close scareware popups &amp; safe browsing rules.</p>
           </div>
-          <div class="p-card" style="border-top:8px solid #059669;">
-            <div class="big-icon">🛡️</div>
-            <div class="card-h">3. EU GDPR &amp; DLP</div>
+          <div class="p-card rm-card m3">
+            <span class="rm-num">03</span>
+            <div class="rm-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </div>
+            <div class="card-h">EU GDPR &amp; DLP</div>
             <p class="card-p">Protect European client invoices, use Server P: Drive &amp; clean desk.</p>
           </div>
-          <div class="p-card" style="border-top:8px solid #dc2626;">
-            <div class="big-icon">🤝</div>
-            <div class="card-h">4. POSH &amp; Reporting</div>
+          <div class="p-card rm-card m4">
+            <span class="rm-num">04</span>
+            <div class="rm-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+            </div>
+            <div class="card-h">POSH &amp; Reporting</div>
             <p class="card-p">Respectful workplace, IC / HR reporting &amp; fast alerts to Team IT.</p>
           </div>
         </div>
@@ -525,10 +696,22 @@
       </div>
       <div class="s-body">
         <div class="eu-grid">
-          <div class="eu-card"><div class="eu-code" style="background:#1e293b;">DE</div><strong>Germany</strong><span>Invoices &amp; Financial Data</span></div>
-          <div class="eu-card"><div class="eu-code" style="background:#b91c1c;">AT</div><strong>Austria</strong><span>Documents &amp; Forms</span></div>
-          <div class="eu-card"><div class="eu-code" style="background:#059669;">IT</div><strong>Italy</strong><span>Data Capture &amp; QA</span></div>
-          <div class="eu-card"><div class="eu-code" style="background:#1d4ed8;">SI</div><strong>Slovenia</strong><span>OCR / ICR &amp; Processing</span></div>
+          <div class="eu-card">
+            <div class="eu-flag"><svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#000"/><rect y="0.667" width="3" height="0.667" fill="#DD0000"/><rect y="1.333" width="3" height="0.667" fill="#FFCE00"/></svg></div>
+            <strong>Germany</strong><div class="eu-sub">Invoices &amp; Financial Data</div>
+          </div>
+          <div class="eu-card">
+            <div class="eu-flag"><svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#ED2939"/><rect y="0.667" width="3" height="0.667" fill="#FFFFFF"/></svg></div>
+            <strong>Austria</strong><div class="eu-sub">Documents &amp; Forms</div>
+          </div>
+          <div class="eu-card">
+            <div class="eu-flag"><svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#FFFFFF"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg></div>
+            <strong>Italy</strong><div class="eu-sub">Data Capture &amp; QA</div>
+          </div>
+          <div class="eu-card">
+            <div class="eu-flag"><svg viewBox="0 0 3 2"><rect width="3" height="0.667" fill="#FFFFFF"/><rect y="0.667" width="3" height="0.667" fill="#005DA4"/><rect y="1.333" width="3" height="0.667" fill="#ED1C24"/><path d="M0.55 0.35h0.38v0.32c0 0.14-0.19 0.24-0.19 0.24S0.55 0.81 0.55 0.67V0.35z" fill="#005DA4" stroke="#fff" stroke-width="0.04"/></svg></div>
+            <strong>Slovenia</strong><div class="eu-sub">OCR / ICR &amp; Processing</div>
+          </div>
         </div>
         <div class="grid-2">
           <div class="p-card navy">
@@ -588,6 +771,10 @@
     <section class="slide dark"
       data-title="Module 1: Passwords &amp; Lock"
       data-note="Pause for 3 seconds. Now enter Module 1 — Access Control, Passwords &amp; Screen Lock (5 Exam Questions).">
+      <div class="div-brand">
+        <div class="div-logo-box"><img src="pbl-logo.png" alt="PBL Logo" onerror="this.parentElement.innerHTML='<strong style=&quot;color:#0b1f4b;font-size:18px;letter-spacing:1.5px;&quot;>PBL</strong>';"></div>
+        <span class="div-brand-txt">Pan Business Lists Pvt. Ltd. &bull; JAN-2027</span>
+      </div>
       <div class="div-center">
         <div class="div-num">Module 01 of 04 &bull; 5 Exam Questions</div>
         <h2 class="div-title">Access, Passwords &amp; Screen Lock</h2>
@@ -665,7 +852,10 @@
           <div class="p-card" style="text-align:center;">
             <div class="card-h">Leaving Your Desk? Press This!</div>
             <div class="kbd-row">
-              <div class="kbd">⊞ Win</div>
+              <div class="kbd" style="display:inline-flex;align-items:center;gap:10px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#0284c7"><path d="M2 3.5l9-1.3v9.1H2V3.5zm10-1.5l10-1.5v10.8H12V2zM2 12.5h9v9.2l-9-1.3v-7.9zm10 0h10v10.8l-10-1.5v-9.3z"/></svg>
+                Win
+              </div>
               <div class="kbd-plus">+</div>
               <div class="kbd">L</div>
             </div>
@@ -695,6 +885,10 @@
     <section class="slide dark divider-violet"
       data-title="Module 2: Phishing &amp; Browsing"
       data-note="Energy shift! Tell the room the next slide is a live audience game — everyone has to spot the 4 fake clues!">
+      <div class="div-brand">
+        <div class="div-logo-box"><img src="pbl-logo.png" alt="PBL Logo" onerror="this.parentElement.innerHTML='<strong style=&quot;color:#0b1f4b;font-size:18px;letter-spacing:1.5px;&quot;>PBL</strong>';"></div>
+        <span class="div-brand-txt">Pan Business Lists Pvt. Ltd. &bull; JAN-2027</span>
+      </div>
       <div class="div-center">
         <div class="div-num">Module 02 of 04 &bull; 5 Exam Questions</div>
         <h2 class="div-title">Phishing, Popups &amp; Safe Browsing</h2>
@@ -722,7 +916,13 @@
       </div>
       <div class="s-body">
         <div class="mail-mock">
-          <div class="mail-top"><span>📥 Inbox — Suspicious Message</span><span>10:14 AM</span></div>
+          <div class="mail-top">
+            <span class="mail-win-left">
+              <span class="mail-dots"><i></i><i></i><i></i></span>
+              Inbox — Suspicious Message
+            </span>
+            <span id="phishScore" class="phish-score">0 / 4 Clues Found</span>
+          </div>
           <div class="mail-headers">
             <strong>From:</strong> IT Support Desk &lt;<span class="phish-spot" data-clue="c1" onclick="hitPhish(this)">support@panbusines-secure.com</span>&gt;<br>
             <strong>Subject:</strong> <span class="phish-spot" data-clue="c2" onclick="hitPhish(this)">URGENT!! Your mailbox closes in 1 HOUR!</span>
@@ -835,6 +1035,10 @@
     <section class="slide dark divider-green"
       data-title="Module 3: EU GDPR &amp; DLP"
       data-note="Highlight that this is the MOST important module for our German, Austrian, Italian &amp; Slovenian invoice/form workflows!">
+      <div class="div-brand">
+        <div class="div-logo-box"><img src="pbl-logo.png" alt="PBL Logo" onerror="this.parentElement.innerHTML='<strong style=&quot;color:#0b1f4b;font-size:18px;letter-spacing:1.5px;&quot;>PBL</strong>';"></div>
+        <span class="div-brand-txt">Pan Business Lists Pvt. Ltd. &bull; JAN-2027</span>
+      </div>
       <div class="div-center">
         <div class="div-num">Module 03 of 04 &bull; 5 Exam Questions</div>
         <h2 class="div-title">EU GDPR, Client Data &amp; DLP</h2>
@@ -987,6 +1191,10 @@
     <section class="slide dark divider-red"
       data-title="Module 4: POSH &amp; Reporting"
       data-note="Slow down and speak calmly here. Both workplace respect (POSH) and fast honest IT incident reporting protect our people.">
+      <div class="div-brand">
+        <div class="div-logo-box"><img src="pbl-logo.png" alt="PBL Logo" onerror="this.parentElement.innerHTML='<strong style=&quot;color:#0b1f4b;font-size:18px;letter-spacing:1.5px;&quot;>PBL</strong>';"></div>
+        <span class="div-brand-txt">Pan Business Lists Pvt. Ltd. &bull; JAN-2027</span>
+      </div>
       <div class="div-center">
         <div class="div-num">Module 04 of 04 &bull; 5 Exam Questions</div>
         <h2 class="div-title">POSH &amp; Incident Reporting</h2>
@@ -1408,12 +1616,21 @@
     }
 
     // ---------- SLIDE 9: INTERACTIVE PHISHING GAME ----------
+    function updatePhishScore() {
+      const badge = document.getElementById("phishScore");
+      if (!badge) return;
+      const found = document.querySelectorAll(".clue-tag.found").length;
+      badge.textContent = found >= 4 ? "🚨 4 / 4 Clues Caught!" : `${found} / 4 Clues Found`;
+      badge.classList.toggle("all", found >= 4);
+    }
+
     function hitPhish(el) {
       el.classList.add("found");
       const clueId = el.getAttribute("data-clue");
       if (clueId) {
         document.getElementById(clueId)?.classList.add("found");
       }
+      updatePhishScore();
     }
 
     function revealAllPhish() {
@@ -1423,6 +1640,7 @@
     function resetPhish() {
       document.querySelectorAll(".phish-spot").forEach(el => el.classList.remove("found"));
       document.querySelectorAll(".clue-tag").forEach(el => el.classList.remove("found"));
+      updatePhishScore();
     }
 
     // ---------- SLIDE 15: INTERACTIVE CLEAN DESK TOGGLE ----------
