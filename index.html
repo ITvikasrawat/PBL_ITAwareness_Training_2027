@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PBL Policy Awareness &amp; Assessment 2027 | Pan Business Lists</title>
+  <title>PBL Compliance Awareness &amp; Assessment 2027 | Pan Business Lists</title>
   <style>
     :root {
       --navy: #0f2557;
@@ -97,8 +97,8 @@
     .timer-pill.crit { background: var(--bad); animation: pulse 1s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.86; transform: scale(1.03); } }
 
-    /* MAIN SHELL */
-    .app-shell { flex: 1 0 auto; width: 100%; max-width: 1680px; margin: 0 auto; padding: 12px 22px 10px; }
+    /* MAIN SHELL (Full Edge-to-Edge on 1920x1080 & 1280x1024!) */
+    .app-shell { flex: 1 0 auto; width: 100%; max-width: none; margin: 0 auto; padding: 10px 16px 8px; }
     .stage { display: none; animation: fadeIn 0.25s ease; }
     .stage.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -262,7 +262,8 @@
       --mod-soft: #eff6ff;
       --mod-bdr: #bfdbfe;
       background: #fff;
-      border: 1px solid #d7e0ec; border-top: 4px solid var(--mod-c);
+      border: 1px solid #d7e0ec;
+      box-shadow: inset 0 4px 0 var(--mod-c), 0 8px 22px -14px rgba(15, 37, 87, 0.16);
       border-radius: 14px; padding: 11px 15px;
       box-shadow: 0 8px 22px -14px rgba(15, 37, 87, 0.16);
       display: flex; flex-direction: column; justify-content: flex-start; gap: 8px;
@@ -486,15 +487,41 @@
 
     /* LEFT CANDIDATE COCKPIT RAIL */
     .exam-rail {
-      position: relative; overflow-y: auto; height: 100%; min-height: 0;
+      --q-accent: #2563eb;
+      --q-dark: #1e3a8a;
+      --q-soft: #eff6ff;
+      --q-tint: #f5f8ff;
+      --q-bdr: #bfdbfe;
+      --q-glow: rgba(37, 99, 235, 0.22);
+      position: relative; overflow: hidden; height: 100%; min-height: 0;
       padding: 0; display: flex; flex-direction: column;
-      border-top: 4px solid var(--branch-primary);
+      border: 1.5px solid var(--q-bdr); background: #fff;
+      transition: border-color 0.28s ease;
+    }
+    .exam-rail.mod-phish {
+      --q-accent: #7c3aed; --q-dark: #4c1d95; --q-soft: #f5f3ff; --q-tint: #faf7ff;
+      --q-bdr: #d8b4fe; --q-glow: rgba(124, 58, 237, 0.22);
+    }
+    .exam-rail.mod-dlp {
+      --q-accent: #059669; --q-dark: #064e3b; --q-soft: #ecfdf5; --q-tint: #f2fcf7;
+      --q-bdr: #a7f3d0; --q-glow: rgba(5, 150, 105, 0.22);
+    }
+    .exam-rail.mod-posh {
+      --q-accent: #dc2626; --q-dark: #7f1d1d; --q-soft: #fef2f2; --q-tint: #fff6f6;
+      --q-bdr: #fecaca; --q-glow: rgba(220, 38, 38, 0.22);
+    }
+    .rail-top-bar {
+      height: 5px; width: 100%; flex-shrink: 0;
+      background: linear-gradient(90deg, var(--q-dark), var(--q-accent));
+      transition: background 0.28s ease;
     }
     .rail-inner {
-      padding: 16px 16px 15px; display: flex; flex-direction: column;
-      justify-content: space-between; flex: 1; gap: 12px; min-height: 0;
+      padding: 11px 13px 11px; display: flex; flex-direction: column;
+      justify-content: space-between; flex: 1; gap: 8px; min-height: 0; overflow: hidden;
+      background: linear-gradient(180deg, var(--q-tint) 0%, #ffffff 34%, #ffffff 74%, var(--q-tint) 100%);
+      transition: background 0.28s ease;
     }
-    .rail-top-group { display: flex; flex-direction: column; gap: 12px; }
+    .rail-top-group { display: flex; flex-direction: column; gap: 8px; }
 
     .rail-user-card {
       display: flex; align-items: center; gap: 11px;
@@ -568,11 +595,72 @@
       border-color: var(--branch-primary); color: #fff;
       box-shadow: 0 4px 12px var(--branch-glow);
     }
+	
+	/* Subtle module color indicator on bottom border of 1-20 grid tiles */
+    .q-node.m-it:not(.current)    { border-bottom-color: #3b82f6; }
+    .q-node.m-phish:not(.current) { border-bottom-color: #8b5cf6; }
+    .q-node.m-dlp:not(.current)   { border-bottom-color: #10b981; }
+    .q-node.m-posh:not(.current)  { border-bottom-color: #ef4444; }
 
     .legend {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px;
       background: #f8fafc; border: 1px dashed var(--border-strong); border-radius: 10px;
       padding: 8px 10px; font-size: 10.5px; color: var(--text-muted); font-weight: 700;
+    }
+	
+	/* Sync user card, avatar, progress % & Current node with active module color */
+    .exam-rail .rail-user-card {
+      background: linear-gradient(135deg, var(--q-soft) 0%, #ffffff 100%);
+      border-color: var(--q-bdr);
+      transition: background 0.28s ease, border-color 0.28s ease;
+    }
+    .exam-rail .rail-avatar {
+      background: linear-gradient(135deg, var(--q-accent), var(--q-dark));
+      box-shadow: 0 5px 12px var(--q-glow);
+      transition: background 0.28s ease;
+    }
+    .exam-rail .rail-pill { border-color: var(--q-bdr); color: var(--q-dark); }
+    .exam-rail .rail-pill.att { background: var(--q-accent); border-color: var(--q-accent); color: #fff; }
+    .exam-rail .progress-card { border-color: var(--q-bdr); }
+    .exam-rail .progress-pct { color: var(--q-accent); }
+    .exam-rail .q-node.current {
+      background: linear-gradient(135deg, var(--q-accent), var(--q-dark));
+      border-color: var(--q-dark); color: #fff;
+      box-shadow: 0 4px 12px var(--q-glow);
+    }
+
+    /* LIVE 4-MODULE PROGRESS TRACKER (Bigger, bolder, cleanly spaced!) */
+    .mod-tracker-card {
+      background: #fff; border: 1.5px solid var(--q-bdr); border-radius: 12px;
+      padding: 10px 11px; display: flex; flex-direction: column; gap: 7px;
+      transition: border-color 0.28s ease;
+    }
+    #modTracker { display: flex; flex-direction: column; gap: 6px; }
+    .mod-t-row {
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 8px 11px; border-radius: 9px; cursor: pointer;
+      border: 1.5px solid transparent; background: #f8fafc;
+      transition: all 0.16s ease;
+    }
+    .mod-t-row:hover { border-color: var(--m-bdr); background: var(--m-soft); transform: translateX(2px); }
+    .mod-t-row.active { border-color: var(--m-c); background: var(--m-soft); }
+    .mod-t-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 800; color: var(--navy); line-height: 1.2;
+    }
+    .mod-t-name { display: inline-flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mod-t-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--m-c); flex-shrink: 0; }
+    .mod-t-cnt { font-family: Consolas, monospace; font-size: 12px; font-weight: 900; color: var(--m-c); flex-shrink: 0; }
+    .mod-t-bar { height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .mod-t-fill { height: 100%; width: 0%; background: var(--m-c); border-radius: 99px; transition: width 0.3s ease; }
+
+    .mod-t-row.m-it    { --m-c: #2563eb; --m-soft: #eff6ff; --m-bdr: #bfdbfe; }
+    .mod-t-row.m-phish { --m-c: #7c3aed; --m-soft: #f5f3ff; --m-bdr: #d8b4fe; }
+    .mod-t-row.m-dlp   { --m-c: #059669; --m-soft: #ecfdf5; --m-bdr: #a7f3d0; }
+    .mod-t-row.m-posh  { --m-c: #dc2626; --m-soft: #fef2f2; --m-bdr: #fecaca; }
+
+    @media (max-height: 740px) {
+      .mod-tracker-card { display: none; }
     }
     .lg-item { display: flex; align-items: center; gap: 5px; }
     .lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
@@ -591,34 +679,51 @@
     }
     .rail-submit-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
 
-    /* RIGHT MODULE-THEMED QUESTION STAGE */
+    /* RIGHT MODULE-THEMED QUESTION STAGE (Blue • Purple • Green • Red) */
     .exam-main {
       --q-accent: #2563eb;
       --q-dark: #1e3a8a;
       --q-soft: #eff6ff;
+      --q-tint: #f5f8ff;
       --q-bdr: #bfdbfe;
-      --q-glow: rgba(37, 99, 235, 0.16);
+      --q-opt-bdr: #c7d9f8;
+      --q-glow: rgba(37, 99, 235, 0.18);
       position: relative; padding: 0; height: 100%; min-height: 0; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
-      border-top: 4px solid var(--q-accent);
-      transition: border-top-color 0.25s ease;
+      border: 1.5px solid var(--q-bdr);
+      background: #fff;
+      transition: border-color 0.28s ease;
     }
-    .exam-main.mod-phish { --q-accent: #7c3aed; --q-dark: #4c1d95; --q-soft: #f5f3ff; --q-bdr: #ddd6fe; --q-glow: rgba(124, 58, 237, 0.16); }
-    .exam-main.mod-dlp   { --q-accent: #059669; --q-dark: #064e3b; --q-soft: #ecfdf5; --q-bdr: #a7f3d0; --q-glow: rgba(5, 150, 105, 0.16); }
-    .exam-main.mod-posh  { --q-accent: #dc2626; --q-dark: #7f1d1d; --q-soft: #fef2f2; --q-bdr: #fecaca; --q-glow: rgba(220, 38, 38, 0.16); }
+    .exam-main.mod-phish {
+      --q-accent: #7c3aed; --q-dark: #4c1d95; --q-soft: #f5f3ff; --q-tint: #faf7ff;
+      --q-bdr: #d8b4fe; --q-opt-bdr: #e0d4fc; --q-glow: rgba(124, 58, 237, 0.18);
+    }
+    .exam-main.mod-dlp {
+      --q-accent: #059669; --q-dark: #064e3b; --q-soft: #ecfdf5; --q-tint: #f2fcf7;
+      --q-bdr: #a7f3d0; --q-opt-bdr: #b6ebd1; --q-glow: rgba(5, 150, 105, 0.18);
+    }
+    .exam-main.mod-posh {
+      --q-accent: #dc2626; --q-dark: #7f1d1d; --q-soft: #fef2f2; --q-tint: #fff6f6;
+      --q-bdr: #fecaca; --q-opt-bdr: #f8d0d0; --q-glow: rgba(220, 38, 38, 0.18);
+    }
 
-    /* Subtle top question position bar */
-    .exam-step-track { height: 4px; background: #f1f5f9; width: 100%; flex-shrink: 0; }
-    .exam-step-fill { height: 100%; width: 5%; background: linear-gradient(90deg, var(--q-dark), var(--q-accent)); transition: width 0.3s ease, background 0.25s ease; }
+    /* Full-width crisp module top accent strip (no awkward corner peek!) */
+    .exam-step-track { height: 5px; background: linear-gradient(90deg, var(--q-dark), var(--q-accent)); width: 100%; flex-shrink: 0; }
+    .exam-step-fill { display: none; }
 
     .exam-main-body {
       flex: 1; min-height: 0; overflow-y: auto;
-      padding: 20px 30px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      padding: 18px 30px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      background:
+        radial-gradient(circle at 98% 2%, var(--q-soft) 0%, transparent 38%),
+        linear-gradient(180deg, var(--q-tint) 0%, #ffffff 34%, #ffffff 74%, var(--q-tint) 100%);
+      transition: background 0.28s ease;
     }
     .q-meta-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding-bottom: 12px; border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 12px; border-bottom: 1.5px dashed var(--q-bdr);
       flex-wrap: wrap; flex-shrink: 0;
+      transition: border-color 0.28s ease;
     }
     .q-chip-wrap { display: flex; align-items: center; gap: 10px; }
     .q-mod-ico {
@@ -649,19 +754,22 @@
     .q-content-wrap { display: flex; flex-direction: column; flex: 1; justify-content: center; gap: 13px; min-height: 0; }
     .q-hero-box {
       position: relative; overflow: hidden;
-      background: linear-gradient(135deg, #f8fafc 0%, var(--q-soft) 100%);
-      border: 1px solid var(--q-bdr); border-left: 5px solid var(--q-accent);
-      border-radius: 14px; padding: 18px 24px;
+      background: linear-gradient(125deg, #ffffff 0%, var(--q-soft) 100%);
+      border: 1.5px solid var(--q-bdr);
+      box-shadow: inset 6px 0 0 var(--q-accent), 0 8px 22px -16px var(--q-glow);
+      border-radius: 14px; padding: 18px 26px;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
     }
     .q-wmark {
-      position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
-      font-size: 62px; font-weight: 900; line-height: 1; color: var(--q-accent);
-      opacity: 0.09; pointer-events: none; user-select: none; letter-spacing: -2px;
+      position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+      font-size: 64px; font-weight: 900; line-height: 1; color: var(--q-accent);
+      opacity: 0.12; pointer-events: none; user-select: none; letter-spacing: -2px;
+      font-family: Consolas, "Segoe UI", monospace;
     }
     .q-prompt {
       position: relative; z-index: 1;
       font-size: 20.5px; font-weight: 800; line-height: 1.38; color: var(--navy);
-      padding-right: 52px; margin: 0;
+      padding-right: 110px; margin: 0;
     }
 
     /* Warm Hinglish Hint Box */
@@ -677,13 +785,14 @@
     .options-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .opt-card {
       position: relative; display: flex; align-items: center; gap: 14px;
-      padding: 13px 18px; border: 1.5px solid #cbd5e1; border-bottom-width: 2.5px;
-      border-radius: 12px; background: #fff; cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      padding: 13px 18px; border: 1.5px solid var(--q-opt-bdr); border-bottom-width: 2.5px;
+      border-radius: 12px; background: rgba(255,255,255,0.92); cursor: pointer;
+      box-shadow: 0 3px 10px -8px var(--q-glow);
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
     .opt-card:hover {
       border-color: var(--q-accent); background: var(--q-soft);
-      transform: translateX(3px); box-shadow: 0 5px 14px -6px var(--q-glow);
+      transform: translateX(3px); box-shadow: 0 6px 16px -6px var(--q-glow);
     }
     .opt-card.selected {
       border-color: var(--q-accent); background: var(--q-soft);
@@ -691,10 +800,10 @@
     }
     .opt-key {
       width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
-      background: #f1f5f9; border: 1px solid #cbd5e1; border-bottom-width: 2.5px;
-      color: #334155; font-size: 13.5px; font-weight: 900;
+      background: var(--q-soft); border: 1px solid var(--q-bdr); border-bottom-width: 2.5px;
+      color: var(--q-dark); font-size: 13.5px; font-weight: 900;
       display: inline-flex; align-items: center; justify-content: center;
-      transition: all 0.14s ease;
+      transition: all 0.18s ease;
     }
     .opt-card:hover .opt-key { border-color: var(--q-accent); color: var(--q-dark); }
     .opt-card.selected .opt-key {
@@ -718,11 +827,18 @@
       box-shadow: 0 2px 6px var(--q-glow);
     }
 
-    /* Footer Dock */
+    /* Footer Dock (smoothly matches current module color!) */
     .exam-footer {
       flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 12px 30px; background: #f8fafc; border-top: 1px solid var(--border); flex-wrap: wrap;
+      padding: 12px 30px; background: var(--q-tint); border-top: 1.5px solid var(--q-bdr); flex-wrap: wrap;
+      transition: background 0.28s ease, border-color 0.28s ease;
     }
+    .exam-footer #btnNextQ.btn-primary {
+      background: linear-gradient(135deg, var(--q-accent), var(--q-dark));
+      box-shadow: 0 6px 16px -3px var(--q-glow);
+      transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+    }
+    .exam-footer .kb-key { border-color: var(--q-bdr); color: var(--q-dark); }
     .kb-tip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-light); font-weight: 600; flex-wrap: wrap; }
     .kb-key {
       display: inline-block; font-family: Consolas, monospace; font-size: 10.5px; font-weight: 800;
@@ -934,151 +1050,310 @@
       .brief-footer { padding: 7px 14px; }
     }
     /* ================================================================
-       1280x1024 & SHORT-VIEWPORT SINGLE-PAGE FIT (ZERO CLIPPING!)
-       Placed last before mobile rules so nothing overrides it.
+       1) FULL HD (1920x1080 @ 100% ZOOM) — BOLD "125% FEEL" SIZE!
+          Works inside ~900px Chrome viewport AND 1080px F11 Fullscreen.
     ================================================================ */
-    @media (max-width: 1380px), (max-height: 920px) {
-      :root { --topbar-h: 50px; }
-      .app-shell { padding: 7px 12px 5px; }
-      .site-foot { height: 24px; line-height: 24px; font-size: 9.8px; }
+    @media (min-width: 1440px) {
+      :root { --topbar-h: 64px; }
+      .app-shell { padding: 10px 18px 8px; }
+      .site-foot { height: 28px; line-height: 28px; font-size: 11.5px; }
 
-      /* -------- STAGE 2: POLICY BRIEFING (ALL 4 CARDS FIT 100%) -------- */
-      #stage2.active {
-        height: calc(100vh - var(--topbar-h) - 38px);
-        gap: 7px;
+      /* Topbar */
+      .brand img { height: 40px; }
+      .brand-text strong { font-size: 17.5px; }
+      .brand-text span { font-size: 12px; }
+      .step-pill { padding: 7px 15px; font-size: 13px; }
+      .db-badge { font-size: 12.5px; padding: 6px 13px; }
+      .timer-pill { font-size: 15.5px; padding: 7px 15px; }
+
+      /* Stage 1: Lobby — Full Edge-to-Edge Balanced Hero + Form */
+      .lobby-grid {
+        height: calc(100vh - var(--topbar-h) - 46px);
+        grid-template-columns: 1.15fr 0.85fr; gap: 20px;
       }
+      .lobby-hero { padding: 48px 54px; justify-content: space-between; }
+      .hero-chip { font-size: 13px; padding: 8px 18px; margin-bottom: 24px; }
+      .lobby-hero h1 { font-size: 48px; line-height: 1.12; margin-bottom: 18px; }
+      .lobby-hero p.lead { font-size: 19px; line-height: 1.55; max-width: 780px; margin-bottom: 30px; }
+      .stats-row { gap: 14px; margin-bottom: 26px; }
+      .stat-tile { padding: 20px 14px; border-radius: 13px; }
+      .stat-tile strong { font-size: 31px; }
+      .stat-tile span { font-size: 12px; margin-top: 6px; }
+      .hero-modules { gap: 13px; margin-bottom: 0; }
+      .hm-item { font-size: 16px; padding: 16px 18px; border-radius: 12px; }
+      .hero-foot { font-size: 13.5px; padding-top: 16px; }
 
-      .brief-banner { padding: 8px 14px; gap: 12px; border-radius: 12px; }
-      .banner-kicker { font-size: 8.5px; padding: 1px 7px; margin-bottom: 2px; }
-      .brief-banner h2 { font-size: 16.5px; line-height: 1.1; }
-      .brief-banner p { font-size: 10.5px; margin-top: 1px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+      .lobby-panel { padding: 44px 52px; }
+      .panel-title { font-size: 30px; margin-bottom: 6px; }
+      .panel-sub { font-size: 15.5px; margin-bottom: 26px; }
+      .field-label { font-size: 13px; margin-bottom: 9px; }
+      .loc-toggle { padding: 6px; gap: 10px; margin-bottom: 22px; }
+      .loc-btn { font-size: 16px; padding: 15px 18px; }
+      .text-input { font-size: 17px; padding: 16px 18px; }
+      .candidate-card { padding: 16px 18px; }
+      .cc-name { font-size: 17px; }
+      .cc-sub { font-size: 13.5px; }
+      .rules-mini { font-size: 14.5px; padding: 16px 18px; line-height: 1.6; margin-bottom: 22px; }
+      #btnStartBrief { font-size: 16.5px; padding: 16px 22px; }
 
-      .cia-pills { grid-template-columns: repeat(3, minmax(132px, 165px)); gap: 6px; }
-      .cia-pill { padding: 5px 7px; gap: 6px; border-radius: 8px; }
-      .cia-pill .cia-orb { width: 24px; height: 24px; font-size: 12px; border-radius: 6px; }
-      .cia-pill > div strong { font-size: 9px; }
-      .cia-pill > div span { font-size: 9px; line-height: 1.15; }
+      /* Stage 2: Policy Briefing — Bold Full-Width Fill (Zero Empty Gaps, Zero Clip!) */
+      #stage2.active { height: calc(100vh - var(--topbar-h) - 46px); gap: 10px; }
+      .brief-banner { padding: 13px 24px; }
+      .banner-kicker { font-size: 10.5px; padding: 3px 11px; }
+      .brief-banner h2 { font-size: 24px; }
+      .brief-banner p { font-size: 13.8px; white-space: normal; }
+      .cia-pills { grid-template-columns: repeat(3, minmax(210px, 260px)); gap: 11px; }
+      .cia-pill { padding: 9px 13px; gap: 11px; }
+      .cia-pill .cia-orb { width: 35px; height: 35px; font-size: 17px; border-radius: 9px; }
+      .cia-pill > div strong { font-size: 12px; }
+      .cia-pill > div span { font-size: 11.8px; }
 
-      .brief-grid { gap: 8px; }
-      .b-card {
-        padding: 8px 11px; gap: 5px;
-        border-radius: 12px; border-top-width: 3px;
-        justify-content: flex-start;
-        overflow: hidden;
-      }
+      .brief-grid { gap: 12px; }
+      .b-card { padding: 10px 18px; gap: 6px; }
+      .b-icon { width: 42px; height: 42px; }
+      .b-icon svg { width: 22px; height: 22px; }
+      .b-title { font-size: 18.5px; }
+      .b-sub { font-size: 12px; }
+      .b-tag { font-size: 11.5px; padding: 4px 12px; }
 
-      .b-head { gap: 8px; }
-      .b-head-left { gap: 8px; }
-      .b-icon { width: 30px; height: 30px; border-radius: 8px; }
-      .b-icon svg { width: 16px; height: 16px; }
-      .b-title { font-size: 13.5px; }
-      .b-sub { font-size: 9.5px; margin-top: 0; }
-      .b-tag { font-size: 9px; padding: 2px 7px; }
+      .kpi-mini { padding: 6px 8px; }
+      .kpi-mini strong { font-size: 18px; }
+      .kpi-mini span { font-size: 10.8px; }
+      .hotkey-strip { padding: 5px 14px; }
+      .keycap { font-size: 13px; padding: 2px 10px; }
+      .hk-text { font-size: 13.5px; }
+      .hk-badge { font-size: 11px; padding: 4px 10px; }
 
-      /* Card 1 */
-      .kpi-mini-row { gap: 5px; }
-      .kpi-mini { padding: 4px 4px; border-radius: 7px; }
-      .kpi-mini strong { font-size: 12.5px; }
-      .kpi-mini span { font-size: 8.4px; margin-top: 1px; line-height: 1.12; }
-      .hotkey-strip { padding: 4px 8px; gap: 6px; border-radius: 8px; }
-      .hk-left { gap: 4px; }
-      .keycap { font-size: 10px; padding: 1px 6px; border-bottom-width: 2px; border-radius: 5px; }
-      .hk-plus { font-size: 10px; }
-      .hk-text { font-size: 9.8px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .hk-badge { font-size: 8.6px; padding: 2px 6px; }
+      .phish-demo { font-size: 13.4px; }
+      .phish-bar { font-size: 10px; padding: 4px 12px; }
+      .phish-body { padding: 5px 13px; line-height: 1.38; }
+      .ext-strip { padding: 4px 12px; }
+      .ext-strip > span { font-size: 11.5px; }
+      .ext-pill { font-size: 12px; padding: 3px 8px; }
 
-      /* Card 2 */
-      .phish-demo { font-size: 10px; border-radius: 8px; }
-      .phish-bar { padding: 3px 8px; font-size: 8.5px; }
-      .win-dots i { width: 5.5px; height: 5.5px; }
-      .phish-body { padding: 4px 8px; line-height: 1.32; }
-      .clue { padding: 0 4px; }
-      .ext-strip { padding: 3px 8px; gap: 5px; border-radius: 7px; }
-      .ext-strip > span { font-size: 8.6px; }
-      .ext-pill { font-size: 8.8px; padding: 1px 5px; }
+      .flow-strip { padding: 8px 13px; }
+      .flow-node { font-size: 13.8px; padding: 7px 12px; }
+      .gdpr-lbl { font-size: 11.5px; }
+      .gtag { font-size: 11.8px; padding: 3px 9px; }
+      .bchip { font-size: 12.2px; padding: 4px 10px; }
 
-      /* Card 3 */
-      .flow-strip { padding: 4px 7px; gap: 5px; border-radius: 8px; }
-      .flow-node { font-size: 9.8px; padding: 3px 6px; }
-      .flow-arr { font-size: 14px; }
-      .gdpr-tags { gap: 4px; }
-      .gdpr-lbl { font-size: 8.8px; }
-      .gtag { font-size: 8.8px; padding: 1px 6px; }
-      .block-chips { gap: 3px; }
-      .bchip { font-size: 8.8px; padding: 1.5px 5px; border-radius: 4px; }
+      .s3-box { padding: 8px 12px; }
+      .s3-box .s3-num { width: 28px; height: 28px; font-size: 14px; }
+      .s3-box > div strong { font-size: 13px; }
+      .s3-box > div span { font-size: 11.2px; }
+      .duty-bar { font-size: 13.8px; padding: 8px 14px; margin-top: auto; }
 
-      /* Card 4 */
-      .steps3-strip { gap: 4px; }
-      .s3-box { padding: 4px 7px; gap: 5px; border-radius: 7px; }
-      .s3-box .s3-num { width: 19px; height: 19px; font-size: 10px; }
-      .s3-box > div strong { font-size: 9.4px; }
-      .s3-box > div span { font-size: 8.3px; margin-top: 0; }
-      .s3-arr { font-size: 12px; }
-      .duty-bar { padding: 4px 9px; font-size: 9.8px; border-radius: 7px; margin-top: auto; }
+      .do-dont { gap: 10px; }
+      .dd-col { font-size: 14.5px; line-height: 1.34; padding: 8px 14px; }
+      .dd-col > strong { font-size: 10.8px; margin-bottom: 4px; padding-bottom: 3px; }
+      .dd-col ul { gap: 4.5px; padding-left: 16px; }
 
-      /* All 4 Cards DO/DON'T — compact & zero clipping */
-      .do-dont { gap: 6px; flex: 1; min-height: 0; }
-      .dd-col {
-        padding: 5px 8px; border-radius: 8px;
-        font-size: 10.2px; line-height: 1.24;
-      }
-      .dd-col > strong {
-        font-size: 8.5px; margin-bottom: 3px; padding-bottom: 2px; letter-spacing: 0.4px;
-      }
-      .dd-col ul { padding-left: 12px; gap: 2.5px; justify-content: flex-start; }
+      .brief-footer { padding: 10px 22px; }
+      .gate-msg { font-size: 14px; height: 22px; line-height: 22px; }
+      .gate-track { height: 10px; }
+      #btnStartExam, #btnBackToLobby { font-size: 14.5px; padding: 12px 24px; min-width: 225px; }
 
-      /* Bottom Countdown Footer */
-      .brief-footer { padding: 6px 14px; gap: 14px; border-radius: 11px; }
-      .gate-msg { font-size: 11px; height: 16px; line-height: 16px; margin-bottom: 4px; }
-      .gate-track { height: 6px; }
-      #btnStartExam { min-width: 175px; padding: 8px 14px; font-size: 12px; }
-      #btnBackToLobby { min-width: 145px; padding: 8px 12px; font-size: 12px; }
+      /* Stage 3: Exam Workspace — ZERO Scrollbar on 1920x1080 Browser & F11 */
+      .exam-grid { height: calc(100vh - var(--topbar-h) - 46px); grid-template-columns: 344px minmax(0, 1fr); gap: 20px; }
+      .rail-inner { padding: 12px 15px 12px; gap: 8px; overflow: hidden; }
+      .rail-top-group { gap: 8px; }
+      .rail-user-card { padding: 9px 11px; gap: 10px; }
+      .rail-avatar { width: 42px; height: 42px; font-size: 15.5px; }
+      .rail-user-name { font-size: 15px; }
+      .rail-user-pf { font-size: 11.5px; }
+      .rail-pill { font-size: 10.5px; padding: 2px 8px; }
+      .progress-card { padding: 9px 11px; }
+      .progress-bar { height: 7px; margin-bottom: 7px; }
+      .rail-stat { padding: 4px 4px; }
+      .rail-stat-v { font-size: 16.5px; }
+      .rail-stat-l { font-size: 9.2px; }
+      .nav-section-lbl { margin-bottom: 5px; }
+      .q-matrix { gap: 5px; }
+      .q-node { height: 35px; font-size: 13px; border-radius: 8px; }
+      .legend { font-size: 11.2px; padding: 7px 11px; gap: 4px 8px; }
+      .mod-tracker-card { padding: 11px 12px; gap: 7px; }
+      #modTracker { gap: 6px; }
+      .mod-t-row { padding: 7px 11px; gap: 4.5px; }
+      .mod-t-top { font-size: 13px; }
+      .mod-t-dot { width: 10px; height: 10px; }
+      .mod-t-cnt { font-size: 12.5px; }
+      .mod-t-bar { height: 6px; }
+      .rail-bottom-group { gap: 6px; }
+      .switch-warn { padding: 5px 9px; font-size: 10.8px; }
+      .rail-submit-btn { font-size: 14.5px; padding: 12px 16px; }
 
-      /* -------- STAGE 4: RESULT / FAIL (FITS 100% ON 1 SINGLE PAGE) -------- */
-      .result-grid { grid-template-columns: 285px minmax(0, 1fr); gap: 12px; align-items: start; }
-      .score-panel { padding: 14px 15px; top: calc(var(--topbar-h) + 8px); }
-      .res-badge { font-size: 10.5px; padding: 4px 12px; margin-bottom: 6px; }
-      .gauge-box { width: 126px; height: 126px; margin: 0 auto 6px; }
+      .exam-main-body { padding: 20px 36px 14px; }
+      .q-mod-ico { width: 40px; height: 40px; }
+      .q-chip { font-size: 13px; padding: 7px 16px; }
+      .tool-btn { font-size: 13.5px; padding: 9px 16px; }
+      .q-hero-box { padding: 20px 28px; }
+      .q-prompt { font-size: 25px; line-height: 1.36; padding-right: 128px; }
+      .q-wmark { font-size: 74px; right: 24px; }
+      .hint-box { font-size: 15px; padding: 11px 17px; }
+      .options-list { gap: 12px; }
+      .opt-card { padding: 16px 22px; gap: 16px; }
+      .opt-key { width: 40px; height: 40px; font-size: 15.5px; }
+      .opt-text { font-size: 17.8px; }
+      .opt-radio { width: 23px; height: 23px; }
+      .exam-footer { padding: 12px 36px; }
+      .exam-footer .btn { font-size: 15px; padding: 13px 26px; }
+      .kb-tip { font-size: 12.5px; }
+
+      /* Stage 4: Result Page — wider crisp layout */
+      .result-grid { grid-template-columns: 380px minmax(0, 1fr); gap: 22px; }
+    }
+
+    /* ================================================================
+       2) 1280x1024 (5:4 OFFICE MONITOR @ 100% ZOOM) — BIGGER & CRISP!
+          (No longer affects 1920x1080 browsers!)
+    ================================================================ */
+    @media (max-width: 1380px) {
+      :root { --topbar-h: 54px; }
+      .app-shell { padding: 8px 14px 6px; }
+      .site-foot { height: 26px; line-height: 26px; font-size: 10.5px; }
+
+      /* Stage 1: Lobby */
+      .lobby-grid { height: calc(100vh - var(--topbar-h) - 42px); gap: 16px; }
+      .lobby-hero { padding: 28px 30px; }
+      .lobby-hero h1 { font-size: 31px; }
+      .lobby-hero p.lead { font-size: 14.5px; }
+      .stat-tile strong { font-size: 22px; }
+      .hm-item { font-size: 12.8px; padding: 10px 12px; }
+      .lobby-panel { padding: 26px 28px; }
+      .panel-title { font-size: 22px; }
+      .loc-btn { font-size: 13.5px; }
+      .text-input { font-size: 14.5px; padding: 12px 14px; }
+
+      /* Stage 2: Policy Briefing — bumped ~20% larger for 100% zoom comfort! */
+      #stage2.active { height: calc(100vh - var(--topbar-h) - 42px); gap: 8px; }
+      .brief-banner { padding: 10px 16px; gap: 12px; border-radius: 13px; }
+      .banner-kicker { font-size: 9px; padding: 2px 8px; margin-bottom: 3px; }
+      .brief-banner h2 { font-size: 18.5px; line-height: 1.15; }
+      .brief-banner p { font-size: 11.5px; white-space: normal; line-height: 1.25; }
+      .cia-pills { grid-template-columns: repeat(3, minmax(140px, 175px)); gap: 7px; }
+      .cia-pill { padding: 6px 8px; gap: 7px; }
+      .cia-pill .cia-orb { width: 27px; height: 27px; font-size: 14px; border-radius: 7px; }
+      .cia-pill > div strong { font-size: 10px; }
+      .cia-pill > div span { font-size: 9.8px; line-height: 1.18; }
+
+      .brief-grid { gap: 9px; }
+      .b-card { padding: 10px 13px; gap: 6px; border-radius: 13px; border-top-width: 3.5px; justify-content: flex-start; overflow: hidden; }
+      .b-icon { width: 34px; height: 34px; border-radius: 9px; }
+      .b-icon svg { width: 18px; height: 18px; }
+      .b-title { font-size: 15px; }
+      .b-sub { font-size: 10.5px; }
+      .b-tag { font-size: 10px; padding: 3px 8px; }
+
+      .kpi-mini { padding: 6px 5px; }
+      .kpi-mini strong { font-size: 14.5px; }
+      .kpi-mini span { font-size: 9.4px; }
+      .hotkey-strip { padding: 5px 10px; gap: 7px; }
+      .keycap { font-size: 11.2px; padding: 2px 7px; border-bottom-width: 2.5px; }
+      .hk-text { font-size: 11px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hk-badge { font-size: 9.5px; padding: 3px 7px; }
+
+      .phish-demo { font-size: 11.2px; }
+      .phish-bar { padding: 3px 9px; font-size: 9.2px; }
+      .phish-body { padding: 5px 9px; line-height: 1.38; }
+      .ext-strip { padding: 4px 9px; gap: 5px; }
+      .ext-strip > span { font-size: 9.5px; }
+      .ext-pill { font-size: 9.8px; padding: 1.5px 6px; }
+
+      .flow-strip { padding: 6px 9px; }
+      .flow-node { font-size: 11px; padding: 4px 8px; }
+      .gdpr-lbl { font-size: 9.6px; }
+      .gtag { font-size: 9.8px; padding: 2px 7px; }
+      .block-chips { gap: 4px; }
+      .bchip { font-size: 9.8px; padding: 2px 6px; }
+
+      .s3-box { padding: 6px 8px; gap: 6px; }
+      .s3-box .s3-num { width: 22px; height: 22px; font-size: 11.5px; }
+      .s3-box > div strong { font-size: 10.5px; }
+      .s3-box > div span { font-size: 9.2px; }
+      .duty-bar { font-size: 11px; padding: 6px 10px; margin-top: auto; }
+
+      .do-dont { gap: 7px; flex: 1; min-height: 0; }
+      .dd-col { font-size: 11.8px; line-height: 1.3; padding: 7px 10px; border-radius: 9px; }
+      .dd-col > strong { font-size: 9.4px; margin-bottom: 4px; padding-bottom: 3px; }
+      .dd-col ul { padding-left: 14px; gap: 3.5px; justify-content: center; }
+
+      .brief-footer { padding: 8px 16px; gap: 16px; }
+      .gate-msg { font-size: 12px; height: 18px; line-height: 18px; margin-bottom: 5px; }
+      .gate-track { height: 7px; }
+      #btnStartExam { min-width: 190px; padding: 9px 16px; font-size: 13px; }
+      #btnBackToLobby { min-width: 155px; padding: 9px 14px; font-size: 13px; }
+
+      /* Stage 3: Exam Workspace — ZERO Scrollbar on 1280x1024 */
+      .exam-grid { height: calc(100vh - var(--topbar-h) - 42px); grid-template-columns: 274px minmax(0, 1fr); gap: 14px; }
+      .rail-inner { padding: 10px 12px 10px; gap: 7px; overflow: hidden; }
+      .rail-top-group { gap: 6px; }
+      .rail-user-card { padding: 8px 10px; gap: 9px; }
+      .rail-avatar { width: 36px; height: 36px; font-size: 13.5px; }
+      .rail-user-name { font-size: 13px; }
+      .rail-user-pf { font-size: 10.2px; }
+      .rail-pill { font-size: 9.2px; padding: 2px 6px; }
+      .progress-card { padding: 7px 10px; }
+      .progress-bar { height: 6px; margin-bottom: 6px; }
+      .rail-stat { padding: 3px 4px; }
+      .rail-stat-v { font-size: 14.5px; }
+      .rail-stat-l { font-size: 8.6px; }
+      .nav-section-lbl { font-size: 9.2px; margin-bottom: 4px; }
+      .q-matrix { gap: 4px; }
+      .q-node { height: 30px; font-size: 11.5px; border-radius: 7px; }
+      .legend { font-size: 10px; padding: 6px 9px; gap: 4px 6px; }
+      .mod-tracker-card { padding: 10px 11px; gap: 6px; }
+      #modTracker { gap: 6px; }
+      .mod-t-row { padding: 7px 10px; gap: 4px; }
+      .mod-t-top { font-size: 12px; }
+      .mod-t-dot { width: 9px; height: 9px; }
+      .mod-t-cnt { font-size: 11.5px; }
+      .mod-t-bar { height: 5.5px; }
+      .rail-bottom-group { gap: 5px; }
+      .switch-warn { padding: 4px 8px; font-size: 10px; }
+      .rail-submit-btn { font-size: 13px; padding: 10px 14px; }
+      .exam-main-body { padding: 18px 24px 12px; }
+      .q-hero-box { padding: 17px 22px; }
+      .q-prompt { font-size: 20.5px; }
+      .q-wmark { font-size: 56px; }
+      .options-list { gap: 10px; }
+      .opt-card { padding: 13px 18px; }
+      .opt-key { width: 34px; height: 34px; font-size: 13.5px; }
+      .opt-text { font-size: 15.2px; }
+      .exam-footer { padding: 12px 24px; }
+
+      /* Stage 4: Result / FAIL fits 100% on 1 page */
+      .result-grid { grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: start; }
+      .score-panel { padding: 16px 18px; top: calc(var(--topbar-h) + 8px); }
+      .res-badge { font-size: 11px; padding: 4px 12px; margin-bottom: 6px; }
+      .gauge-box { width: 136px; height: 136px; margin: 0 auto 8px; }
       .gauge-box svg { width: 100%; height: 100%; }
-      .gauge-val { font-size: 27px; }
-      .gauge-sub { font-size: 11px; margin-top: 2px; }
-      #resHeadline { font-size: 17px !important; margin-bottom: 2px !important; }
-      #resSub { font-size: 11.2px !important; line-height: 1.32 !important; }
-      .mod-bars { margin: 9px 0; }
-      .mb-row { margin-bottom: 6px; }
-      .mb-lbl { font-size: 10.8px; margin-bottom: 3px; }
-      .mb-track { height: 6px; }
-      .email-note { font-size: 10.8px; padding: 7px 9px; margin: 8px 0; line-height: 1.35; }
-      #resActions { gap: 6px !important; }
-      #resActions .btn { padding: 9px 10px; font-size: 11.8px; border-radius: 8px; }
-
-      .review-card { padding: 14px 18px; }
-      .review-card h3 { font-size: 14.5px; margin-bottom: 9px; }
-      .rev-item { padding: 8px 12px; margin-bottom: 7px; font-size: 11.6px; line-height: 1.36; }
-      .rev-exp { font-size: 10.8px; margin-top: 3px; }
+      .gauge-val { font-size: 29px; }
+      #resHeadline { font-size: 18px !important; margin-bottom: 3px !important; }
+      #resSub { font-size: 11.8px !important; line-height: 1.35 !important; }
+      .mod-bars { margin: 11px 0; }
+      .mb-row { margin-bottom: 7px; }
+      .mb-lbl { font-size: 11.5px; }
+      .email-note { font-size: 11.2px; padding: 8px 10px; margin: 9px 0; }
+      #resActions { gap: 7px !important; }
+      #resActions .btn { padding: 10px 12px; font-size: 12.5px; }
+      .review-card { padding: 16px 20px; }
+      .review-card h3 { font-size: 15.5px; margin-bottom: 10px; }
+      .rev-item { padding: 10px 13px; margin-bottom: 8px; font-size: 12.2px; line-height: 1.38; }
+      .rev-exp { font-size: 11.4px; }
     }
 
-    @media (max-width: 1080px) {
-      .stepper { display: none; }
-    }
-    @media (max-width: 960px) {
-      .lobby-grid, .brief-grid, .exam-grid, .result-grid, .cia-pills, .kpi-mini-row, .do-dont, .flow-strip, .steps3-strip { grid-template-columns: 1fr; height: auto; }
-      .flow-arr, .s3-arr { display: none; }
-      #stage2.active { height: auto; overflow: visible; }
-      .brief-footer { flex-direction: column; align-items: stretch; }
-      .gate-center { width: 100%; max-width: none; }
-      .exam-rail, .exam-main { height: auto; overflow: visible; }
-      .q-wmark, .opt-num-hint, .kb-tip { display: none; }
-      .q-prompt { padding-right: 0; font-size: 17px; }
-      .site-foot { height: auto; line-height: 1.4; padding: 8px 12px; white-space: normal; }
-    }
-    @media print {
-      body { padding: 0; background: #fff; }
-      .topbar, .score-panel, .review-card, .site-foot, .modal-bg, .toast, .no-print { display: none !important; }
-      .app-shell { padding: 0; max-width: 100%; }
-      .result-grid { display: block; }
-      .cert-frame { box-shadow: none; border-width: 8px; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .sig-col img { height: 84px; max-width: 220px; margin-bottom: -10px; }
+    /* ================================================================
+       3) ULTRA-SHORT LAPTOPS ONLY (e.g. 1366x768) — never triggers on 1080p!
+    ================================================================ */
+    @media (max-height: 760px) {
+      #stage2.active, .lobby-grid, .exam-grid { height: calc(100vh - var(--topbar-h) - 38px); gap: 6px; }
+      .b-card { padding: 7px 11px; gap: 4px; }
+      .dd-col { font-size: 10.2px; line-height: 1.24; padding: 5px 8px; }
+      .dd-col ul { gap: 2px; }
+      .brief-banner { padding: 7px 14px; }
+      .brief-footer { padding: 6px 14px; }
+      .kpi-mini { padding: 3px 4px; }
+      .phish-body { padding: 4px 8px; line-height: 1.3; }
     }
   </style>
 </head>
@@ -1089,7 +1364,7 @@
       <span id="brandFallback" class="brand-fallback">PBL</span>
       <div class="brand-text">
         <strong>PBL Connect</strong>
-        <span>Policy Awareness &amp; Assessment &bull; JAN-2027</span>
+        <span>Compliance Awareness &amp; Assessment &bull; JAN-2027</span>
       </div>
     </div>
     <nav class="stepper" aria-label="Progress">
@@ -1114,7 +1389,7 @@
         <div class="lobby-hero">
           <div>
             <div class="hero-chip">ISO/IEC 27001:2022 Certified &bull; EU GDPR &bull; POSH &bull; JAN-2027</div>
-            <h1>Annual Policy Awareness &amp; Assessment Program 2027</h1>
+            <h1>Annual Compliance Awareness &amp; Assessment 2027</h1>
             <p class="lead">
               Mandatory compliance briefing and exam for all Noida HQ &amp; Dehradun Branch team members at
               <strong>Pan Business Lists Pvt. Ltd.</strong> Protecting European client invoices, financial data, and a safe workplace starts with every one of us.
@@ -1152,7 +1427,7 @@
           </div>
           <label class="field-label" for="empSearch">Search Your Name or PF Code</label>
           <div class="dropdown-wrap">
-            <input id="empSearch" type="text" class="text-input" placeholder="Loading Employee Database..." autocomplete="off" disabled>
+            <input id="empSearch" type="text" class="text-input" placeholder="Loading employee directory..." autocomplete="off" disabled>
             <div id="empDropdown" class="dropdown-list"></div>
           </div>
           <div id="candidateCard" class="candidate-card">
@@ -1166,7 +1441,7 @@
             <strong>Before you begin:</strong> Review the 4 policy cards in Step 2 (45 sec minimum read). Questions &amp; options are <strong>shuffled uniquely</strong> for every attempt. Do not refresh or close the tab during the 10-minute exam.
           </div>
           <button id="btnStartBrief" type="button" class="btn btn-primary btn-block" disabled onclick="goToBriefing()">
-            Continue to Policy Briefing &rarr;
+            Continue to Compliance Briefing &rarr;
           </button>
         </div>
       </div>
@@ -1177,7 +1452,7 @@
       <div class="brief-banner">
         <div class="banner-left">
           <div class="banner-kicker">ISO/IEC 27001:2022 Certified &bull; Euroglobal Certifications UK</div>
-          <h2>Step 2: Policy Briefing — JAN-2027</h2>
+          <h2>Step 2: Compliance Briefing — JAN-2027</h2>
           <p>Pan Business Lists Pvt. Ltd. &bull; <strong>4 Modules &bull; 20 Questions &bull; Pass: 15/20</strong></p>
         </div>
         <div class="cia-pills">
@@ -1225,7 +1500,12 @@
 
           <div class="hotkey-strip">
             <div class="hk-left">
-              <span class="keycap">⊞ Win</span>
+              <span class="keycap" style="gap:5px;">
+                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="#0078d4" aria-hidden="true" style="display:block;flex-shrink:0;">
+                  <path d="M2 3.5l9-1.3v9.1H2V3.5zm10-1.5l10-1.5v10.8H12V2zM2 12.5h9v9.2l-9-1.3v-7.9zm10 0h10v10.8l-10-1.5v-9.3z"/>
+                </svg>
+                Win
+              </span>
               <span class="hk-plus">+</span>
               <span class="keycap">L</span>
             </div>
@@ -1449,7 +1729,8 @@
     <!-- STAGE 3: GRAPHICALLY ENHANCED EXAM WORKSPACE -->
     <section id="stage3" class="stage">
       <div class="exam-grid">
-        <aside class="card exam-rail">
+        <aside id="examRail" class="card exam-rail">
+          <div class="rail-top-bar"></div>
           <div class="rail-inner">
             <div class="rail-top-group">
               <div class="rail-user-card">
@@ -1483,10 +1764,15 @@
               </div>
 
               <div class="legend">
-                <div class="lg-item"><i class="lg-dot" style="background:var(--branch-primary);"></i>Current</div>
+                <div class="lg-item"><i class="lg-dot" style="background:var(--q-accent);"></i>Current</div>
                 <div class="lg-item"><i class="lg-dot" style="background:var(--ok);"></i>Answered</div>
                 <div class="lg-item"><i class="lg-dot" style="background:var(--warn);"></i>Flagged</div>
                 <div class="lg-item"><i class="lg-dot" style="background:#fff;border:1.5px solid #94a3b8;"></i>Pending</div>
+              </div>
+
+              <div class="mod-tracker-card">
+                <div class="nav-section-lbl" style="margin-bottom:0;"><span>Modules (Live)</span><span>Click to Jump</span></div>
+                <div id="modTracker"></div>
               </div>
             </div>
 
@@ -1575,8 +1861,8 @@
               <div><span id="certName" class="cert-name">-</span></div>
               <div id="certPf" class="cert-pf">PF Code: -</div>
               <p class="cert-desc">
-                For successfully completing the annual mandatory training &amp; assessment on<br>
-                <strong>ISO/IEC 27001:2022 Information Security, Phishing Defense, EU GDPR, DLP &amp; POSH</strong><br>
+                For successfully completing the <strong>Annual Compliance Awareness &amp; Assessment 2027</strong> covering<br>
+                <strong>ISO/IEC 27001:2022 &bull; Phishing Defense &bull; EU GDPR &amp; DLP &bull; POSH</strong><br>
                 with a verified score of <strong id="certScoreLine" style="color:#059669;">-</strong>.
               </p>
               <div class="cert-id">CERTIFICATE ID: <strong id="certId">-</strong></div>
@@ -1651,7 +1937,7 @@
 
   <script>
     // ============================================================
-    // PBL POLICY AWARENESS & ASSESSMENT PORTAL — JAN-2027
+    // PBL COMPLIANCE AWARENESS & ASSESSMENT PORTAL — JAN-2027
     // Single-file Engine synced 1:1 with PBL Master Script v31.1
     // ============================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzS9ap4lNjf14O7rVPqKGIF6HeySpEfQUQ1UEG7qdP-BdIeouWaf5nyKHhB8jERTHlGtg/exec";
@@ -1772,7 +2058,7 @@
       const errBox = document.getElementById("dbErrorBox");
       errBox.classList.remove("show");
       search.disabled = true;
-      search.placeholder = "Connecting to live Google Sheet...";
+      search.placeholder = "Loading employee directory...";
       updateDbBadge("", "Connecting...");
 
       const ctrl = new AbortController();
@@ -1812,12 +2098,12 @@
       document.getElementById("locDdn").classList.toggle("active", loc === "Dehradun");
       selectedEmp = null;
       document.getElementById("empSearch").value = "";
-      document.getElementById("empSearch").placeholder = allEmployees.length ? `Type your Name or PF Code (${loc})...` : "Connecting to live Google Sheet...";
+      document.getElementById("empSearch").placeholder = allEmployees.length ? `Type your Name or PF Code (${loc})...` : "Loading employee directory...";
       document.getElementById("empDropdown").classList.remove("open");
       document.getElementById("candidateCard").classList.remove("show", "is-passed", "is-maxed");
       document.getElementById("ccPassedExtra").style.display = "none";
       document.getElementById("btnStartBrief").disabled = true;
-      document.getElementById("btnStartBrief").textContent = "Continue to Policy Briefing →";
+      document.getElementById("btnStartBrief").textContent = "Continue to Compliance Briefing →";
       showToast(`Switched to ${loc} Branch`);
     }
 
@@ -1898,7 +2184,7 @@
         tag.className = attempts > 0 ? "dd-tag retry" : "dd-tag ready";
         tag.textContent = attempts > 0 ? `Retry #${attempts + 1} of ${MAX_ATTEMPTS}` : `Attempt 1 of ${MAX_ATTEMPTS}`;
         btn.disabled = false;
-        btn.textContent = "Continue to Policy Briefing →";
+        btn.textContent = "Continue to Compliance Briefing →";
       }
     }
 
@@ -1957,7 +2243,7 @@
         btn.disabled = false;
         btn.classList.add("is-ready");
         btn.textContent = "Start Assessment Now →";
-        msg.textContent = "✅ Policy briefing reviewed — click Start whenever ready.";
+        msg.textContent = "✅ Compliance briefing reviewed — click Start whenever ready.";
         msg.classList.remove("is-fading");
         msg.classList.add("is-ready");
         return;
@@ -2056,8 +2342,15 @@
       box.innerHTML = "";
       shuffledQs.forEach((q, i) => {
         const b = document.createElement("button");
+        const qModCls = {
+          "IT Security": "m-it",
+          "Phishing & Browsing": "m-phish",
+          "GDPR & DLP": "m-dlp",
+          "POSH & Reporting": "m-posh"
+        }[q.module] || "m-it";
         b.type = "button";
-        b.className = "q-node";
+        b.className = "q-node " + qModCls;
+        b.title = `Q${i + 1} • ${q.module}`;
         if (answers[q.id]) b.classList.add("answered");
         if (flagged[q.id]) b.classList.add("flagged");
         if (i === currentQIdx) b.classList.add("current");
@@ -2075,6 +2368,54 @@
       document.getElementById("statDone").textContent = String(count);
       document.getElementById("statFlag").textContent = String(flagCnt);
       document.getElementById("statLeft").textContent = String(leftCnt);
+
+      // Update Live 4-Module Tracker Card
+      const mtBox = document.getElementById("modTracker");
+      if (mtBox) {
+        const modClsMap = {
+          "IT Security": "m-it",
+          "Phishing & Browsing": "m-phish",
+          "GDPR & DLP": "m-dlp",
+          "POSH & Reporting": "m-posh"
+        };
+        const activeMod = shuffledQs[currentQIdx] ? shuffledQs[currentQIdx].module : "";
+        mtBox.innerHTML = MODULES_ORDER.map(m => {
+          const qs = shuffledQs.map((q, i) => ({ q, i })).filter(x => x.q.module === m);
+          const done = qs.filter(x => answers[x.q.id]).length;
+          const tot = qs.length || 5;
+          const w = Math.round((done / tot) * 100);
+          const isAct = m === activeMod ? " active" : "";
+          return `<div class="mod-t-row ${modClsMap[m] || "m-it"}${isAct}" onclick="jumpToModule('${esc(m)}')">
+            <div class="mod-t-top">
+              <span class="mod-t-name"><i class="mod-t-dot"></i>${esc(m)}</span>
+              <span class="mod-t-cnt">${done}/${tot}</span>
+            </div>
+            <div class="mod-t-bar"><div class="mod-t-fill" style="width:${w}%;"></div></div>
+          </div>`;
+        }).join("");
+      }
+    }
+
+    function jumpToModule(modName) {
+      const idxs = shuffledQs
+        .map((q, i) => (q.module === modName ? i : -1))
+        .filter(i => i >= 0);
+      if (!idxs.length) return;
+
+      const pos = idxs.indexOf(currentQIdx);
+      let targetIdx;
+      if (pos >= 0) {
+        // Already inside this module → cycle to next question in this module (1→2→3→4→5→1)
+        targetIdx = idxs[(pos + 1) % idxs.length];
+      } else {
+        // Coming from another module → jump to first unanswered (or first) question
+        targetIdx = idxs.find(i => !answers[shuffledQs[i].id]);
+        if (targetIdx === undefined) targetIdx = idxs[0];
+      }
+
+      currentQIdx = targetIdx;
+      renderQuestion();
+      renderMatrix();
     }
 
     const MOD_VISUALS = {
@@ -2100,8 +2441,10 @@
       const q = shuffledQs[currentQIdx];
       const mv = MOD_VISUALS[q.module] || MOD_VISUALS["IT Security"];
 
-      // Dynamic module accent theme & top step progress bar
+      // Dynamic module accent theme synced on BOTH Left Sidebar & Right Card!
       document.getElementById("examMain").className = `card exam-main ${mv.cls}`;
+      const railEl = document.getElementById("examRail");
+      if (railEl) railEl.className = `card exam-rail ${mv.cls}`;
       document.getElementById("examStepFill").style.width = `${((currentQIdx + 1) / shuffledQs.length) * 100}%`;
       document.getElementById("qModIcon").innerHTML = mv.svg;
       document.getElementById("qModuleChip").textContent = `Question ${currentQIdx + 1} of ${shuffledQs.length} • ${q.module}`;
@@ -2400,7 +2743,7 @@
               <span>${esc(m.module)}</span>
               <span style="color:${col};font-weight:900;">${Number(m.correct) || 0} / ${Number(m.total) || 0} (${pct}%)</span>
             </div>
-            <div class="rev-exp" style="font-size:12px;">📘 ${esc(MODULE_GUIDE[m.module] || "Review this module in Step 2: Policy Briefing.")}</div>
+            <div class="rev-exp" style="font-size:12px;">📘 ${esc(MODULE_GUIDE[m.module] || "Review this module in Step 2: Compliance Briefing.")}</div>
           </div>`;
         }).join("");
         reviewList.innerHTML = lockNote + (cards || `<div class="rev-item ok"><div class="rev-q">Check your module scores on the left and review Step 2 before retrying.</div></div>`);
