@@ -44,57 +44,100 @@
     html { min-height: 100%; background: var(--bg); }
     body { min-height: 100vh; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; padding-top: var(--topbar-h); display: flex; flex-direction: column; }
 
-    /* TOP BAR */
+    /* TOP BAR — MODERN EXECUTIVE HEADER */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
-      background: #fff; border-bottom: 2px solid var(--branch-primary);
-      box-shadow: 0 4px 16px rgba(15, 37, 87, 0.08); z-index: 1000;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      box-shadow: 0 6px 24px -10px rgba(15, 37, 87, 0.16); z-index: 1000;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 18px; gap: 12px; overflow: hidden;
     }
-    .brand { display: flex; align-items: center; gap: 10px; flex: 0 1 auto; min-width: 0; }
+    .topbar::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: linear-gradient(90deg, #0b1f4b 0%, var(--branch-primary) 35%, var(--branch-secondary) 68%, #059669 100%);
+      pointer-events: none;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; flex: 0 1 auto; min-width: 0; }
     .brand img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .brand-divider { width: 1.5px; height: 28px; background: linear-gradient(180deg, transparent, #cbd5e1, transparent); flex-shrink: 0; }
     .brand-fallback {
-      width: 38px; height: 38px; border-radius: 9px; background: var(--branch-primary); color: #fff;
-      font-weight: 900; font-size: 13px; display: none; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, var(--branch-primary), var(--branch-secondary));
+      color: #fff; font-weight: 900; font-size: 12px; display: none; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand-text { min-width: 0; }
-    .brand-text strong { display: block; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.1; white-space: nowrap; }
-    .brand-text span { display: block; font-size: 11px; font-weight: 700; color: var(--branch-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .stepper { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; justify-content: center; min-width: 0; }
+    .brand-title-row { display: flex; align-items: center; gap: 7px; }
+    .brand-text strong { font-size: 15.5px; font-weight: 900; color: var(--navy); line-height: 1.1; white-space: nowrap; letter-spacing: -0.2px; }
+    .brand-cycle-pill {
+      font-size: 9px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+      background: var(--branch-soft); border: 1px solid var(--branch-border); color: var(--branch-primary);
+    }
+    .brand-text > span { display: block; font-size: 10.8px; font-weight: 700; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+    /* Sleek Pill-Track Stepper */
+    .stepper {
+      display: inline-flex; align-items: center; gap: 4px; flex: 0 1 auto; justify-content: center; min-width: 0;
+      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 99px;
+      padding: 3px 5px; box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
     .step-pill {
-      display: flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px;
-      font-size: 12px; font-weight: 700; color: var(--text-light); background: var(--surface-alt);
-      border: 1px solid var(--border); white-space: nowrap; transition: all 0.25s ease;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px;
+      font-size: 11.8px; font-weight: 800; color: var(--text-light); background: transparent;
+      border: 1px solid transparent; white-space: nowrap; transition: all 0.25s ease;
     }
     .step-pill .s-num {
       width: 19px; height: 19px; border-radius: 50%; background: #cbd5e1; color: #fff;
-      font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;
+      font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
     }
-    .step-pill.active { background: var(--branch-soft); border-color: var(--branch-secondary); color: var(--branch-primary); }
-    .step-pill.active .s-num { background: var(--branch-secondary); }
-    .step-pill.done { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
-    .step-pill.done .s-num { background: var(--ok); }
-    .step-arrow { color: #94a3b8; font-size: 12px; font-weight: 700; flex-shrink: 0; }
-    .topbar-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; flex: 0 0 auto; white-space: nowrap; }
+    .step-pill.active {
+      background: linear-gradient(135deg, var(--branch-primary), var(--branch-secondary));
+      color: #fff; box-shadow: 0 4px 12px -2px var(--branch-glow);
+    }
+    .step-pill.active .s-num { background: rgba(255,255,255,0.24); color: #fff; }
+    .step-pill.done { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .step-pill.done .s-num { background: var(--ok); color: #fff; }
+    .step-arrow { color: #cbd5e1; font-size: 13px; font-weight: 900; flex-shrink: 0; padding: 0 1px; }
+
+    /* Right Status Pills */
+    .topbar-right { display: flex; align-items: center; gap: 7px; justify-content: flex-end; flex: 0 0 auto; white-space: nowrap; }
     .db-badge {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
-      padding: 5px 10px; border-radius: 99px; background: var(--surface-alt);
+      display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800;
+      padding: 5px 11px; border-radius: 99px; background: var(--surface-alt);
       border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap;
     }
-    .db-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
-    .db-badge.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+    .db-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex-shrink: 0; }
+    .db-badge.ok { background: var(--ok-soft); border-color: var(--ok-border); color: #065f46; }
     .db-badge.ok .db-dot { background: var(--ok); }
+    .db-badge.ok .db-dot::after {
+      content: ""; position: absolute; inset: -3px; border-radius: 50%;
+      border: 2px solid var(--ok); opacity: 0.7;
+      animation: livePing 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes livePing {
+      0%   { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
     .db-badge.err { background: var(--bad-soft); border-color: var(--bad-border); color: var(--bad); }
     .db-badge.err .db-dot { background: var(--bad); }
+
+    .lock-pill-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 99px; font-size: 11px; font-weight: 800;
+      background: #fff; border: 1.5px solid #cbd5e1; color: var(--navy);
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .lock-pill-btn:hover { background: var(--branch-soft); border-color: var(--branch-secondary); color: var(--branch-primary); }
+    .lock-pill-btn svg { width: 12.5px; height: 12.5px; display: block; flex-shrink: 0; }
+
     .timer-pill {
-      display: none; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 99px;
-      background: var(--navy); color: #fff; font-family: Consolas, "Courier New", monospace;
-      font-size: 14px; font-weight: 800; letter-spacing: 0.8px;
+      display: none; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px;
+      background: linear-gradient(135deg, #0b1f4b, #1e293b); color: #fff;
+      font-family: Consolas, "Courier New", monospace; font-size: 13.5px; font-weight: 900; letter-spacing: 0.6px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
     }
     .timer-pill.show { display: inline-flex; }
-    .timer-pill.warn { background: var(--warn); }
-    .timer-pill.crit { background: var(--bad); animation: pulse 1s infinite; }
+    .timer-pill.warn { background: linear-gradient(135deg, #d97706, #b45309); }
+    .timer-pill.crit { background: linear-gradient(135deg, #dc2626, #991b1b); animation: pulse 1s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.86; transform: scale(1.03); } }
 
     /* MAIN SHELL (Full Edge-to-Edge on 1920x1080 & 1280x1024!) */
@@ -121,51 +164,211 @@
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
     .btn-block { width: 100%; }
 
-    /* STAGE 1: LOBBY */
-    .lobby-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 20px; height: calc(100vh - var(--topbar-h) - 56px); min-height: 0; align-items: stretch; }
+    /* STAGE 1: GRAPHICALLY ENHANCED LOBBY */
+    .lobby-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 18px; height: calc(100vh - var(--topbar-h) - 52px); min-height: 0; align-items: stretch; }
+
+    /* LEFT HERO */
     .lobby-hero {
-      background: linear-gradient(145deg, var(--branch-primary) 0%, #0f172a 100%);
-      color: #fff; border-radius: var(--radius); padding: 36px 38px;
+      background-color: #0b1938;
+      background-image:
+        radial-gradient(circle at 86% 16%, rgba(59, 130, 246, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 12% 92%, rgba(5, 150, 105, 0.24) 0%, transparent 44%),
+        linear-gradient(148deg, var(--branch-primary) 0%, #09142c 100%),
+        radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      color: #fff; border-radius: 16px; padding: 34px 38px;
       display: flex; flex-direction: column; justify-content: space-between;
-      position: relative; overflow: hidden; box-shadow: var(--shadow);
+      position: relative; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(15, 37, 87, 0.55);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    body.branch-ddn .lobby-hero {
+      background-image:
+        radial-gradient(circle at 86% 16%, rgba(16, 185, 129, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 12% 92%, rgba(245, 158, 11, 0.16) 0%, transparent 44%),
+        linear-gradient(148deg, #065f46 0%, #041f19 100%);
     }
     .lobby-hero::before {
-      content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%);
-      right: -100px; top: -100px; pointer-events: none;
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.12;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .lobby-hero::after {
+      content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+      border: 44px solid rgba(255,255,255,0.035); right: -120px; bottom: -140px; pointer-events: none;
+    }
+    .hero-top-content { position: relative; z-index: 1; }
+    .hero-header-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 18px;
     }
     .hero-chip {
-      display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28); color: #e0f2fe; padding: 6px 14px; border-radius: 99px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; width: fit-content; margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.13); border: 1px solid rgba(253, 230, 138, 0.45);
+      color: #fde68a; padding: 6px 14px; border-radius: 99px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.85px; text-transform: uppercase;
+      width: fit-content; margin-bottom: 16px;
     }
-    .lobby-hero h1 { font-size: 34px; font-weight: 900; line-height: 1.16; letter-spacing: -0.6px; margin-bottom: 12px; }
-    .lobby-hero p.lead { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.86); max-width: 560px; margin-bottom: 22px; }
-    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
-    .stat-tile { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 13px 12px; text-align: center; }
-    .stat-tile strong { display: block; font-size: 20px; font-weight: 900; line-height: 1.1; }
-    .stat-tile span { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.82; margin-top: 4px; }
-    .hero-modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 18px; }
-    .hm-item { display: flex; align-items: center; gap: 9px; background: rgba(255,255,255,0.08); padding: 10px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700; }
-    .hero-foot { font-size: 11.5px; color: rgba(255,255,255,0.72); border-top: 1px solid rgba(255,255,255,0.14); padding-top: 12px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .lobby-panel { padding: 32px 34px; display: flex; flex-direction: column; justify-content: center; }
-    .panel-title { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
-    .panel-sub { font-size: 13px; color: var(--text-light); margin-bottom: 20px; }
-    .loc-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface-alt); border: 1px solid var(--border); padding: 5px; border-radius: 12px; margin-bottom: 18px; }
-    .loc-btn { border: none; background: transparent; padding: 11px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 800; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease; }
-    .loc-btn.active.noida { background: #1e3a8a; color: #fff; box-shadow: 0 4px 12px rgba(30,58,138,0.28); }
-    .loc-btn.active.ddn { background: #059669; color: #fff; box-shadow: 0 4px 12px rgba(5,150,105,0.28); }
-    .field-label { display: block; font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 7px; }
+    .hero-seal {
+      flex-shrink: 0; width: 108px; height: 108px; border-radius: 50%;
+      background: linear-gradient(145deg, rgba(30,58,138,0.85), rgba(11,31,75,0.95));
+      border: 3px solid #f59e0b; outline: 2px solid rgba(255,255,255,0.28); outline-offset: -8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; box-shadow: 0 12px 26px rgba(0,0,0,0.35);
+    }
+    .hero-seal > .hs-k { font-size: 9px; font-weight: 800; color: #fde68a; letter-spacing: 1px; }
+    .hero-seal > .hs-v { font-size: 13.5px; font-weight: 900; color: #fff; line-height: 1.15; margin: 2px 0; }
+    .hero-seal > .hs-s { font-size: 8px; font-weight: 700; color: #bfdbfe; text-transform: uppercase; letter-spacing: 0.6px; }
+
+    .lobby-hero h1 { font-size: 36px; font-weight: 900; line-height: 1.13; letter-spacing: -0.6px; margin-bottom: 12px; }
+    .lobby-hero p.lead { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.86); max-width: 680px; margin-bottom: 22px; }
+
+    /* Color-Accented KPI Tiles */
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 20px; }
+    .stat-tile {
+      position: relative; overflow: hidden;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-bottom: 3px solid #60a5fa;
+      border-radius: 12px; padding: 14px 10px; text-align: center;
+      backdrop-filter: blur(6px);
+    }
+    .stat-tile.t2 { border-bottom-color: #a78bfa; }
+    .stat-tile.t3 { border-bottom-color: #34d399; }
+    .stat-tile.t4 { border-bottom-color: #fbbf24; }
+    .stat-tile strong { display: block; font-size: 23px; font-weight: 900; line-height: 1.1; color: #fff; }
+    .stat-tile > .st-l { display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.78); margin-top: 4px; }
+
+    /* 4 Module Vector Icon Cards (matches Stage 2 & 3 colors!) */
+    .hero-modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+    .hm-item {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      padding: 11px 14px; border-radius: 11px; font-size: 13px; font-weight: 700;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .hm-item:hover { background: rgba(255,255,255,0.13); transform: translateY(-1px); }
+    .hm-ico {
+      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; color: #fff;
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+    }
+    .hm-ico.m2 { background: linear-gradient(135deg, #8b5cf6, #5b21b6); }
+    .hm-ico.m3 { background: linear-gradient(135deg, #10b981, #047857); }
+    .hm-ico.m4 { background: linear-gradient(135deg, #ef4444, #991b1b); }
+    .hm-ico svg { width: 17px; height: 17px; display: block; }
+    .hm-txt > strong { display: block; font-size: 13px; color: #fff; line-height: 1.2; }
+    .hm-txt > span { display: block; font-size: 10.8px; color: rgba(255,255,255,0.72); font-weight: 600; margin-top: 1px; }
+
+    /* EU Clients Trust Strip (eliminates empty hero gap!) */
+    .eu-trust-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 11px; padding: 10px 14px; flex-wrap: wrap;
+    }
+    .eu-trust-lbl { font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.82); letter-spacing: 0.4px; }
+    .eu-flag-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .eu-mini {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 99px; padding: 3px 9px 3px 4px; font-size: 10.8px; font-weight: 800; color: #fff;
+    }
+    .eu-mini svg { width: 18px; height: 12px; border-radius: 2px; display: block; flex-shrink: 0; }
+
+    .hero-foot {
+      position: relative; z-index: 1; font-size: 11.8px; color: rgba(255,255,255,0.76);
+      border-top: 1px solid rgba(255,255,255,0.16); padding-top: 12px;
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* RIGHT FORM PANEL */
+    .lobby-panel {
+      position: relative; overflow: hidden; padding: 0;
+      display: flex; flex-direction: column;
+      border-radius: 16px; border: 1px solid var(--border);
+    }
+    .panel-top-bar {
+      height: 5px; width: 100%; flex-shrink: 0;
+      background: linear-gradient(90deg, var(--branch-primary), var(--branch-secondary), #059669);
+    }
+    .lobby-panel-inner {
+      position: relative; flex: 1; padding: 30px 36px 26px;
+      display: flex; flex-direction: column; justify-content: center;
+      background-color: #f3f7fe;
+      background-image:
+        radial-gradient(circle at 94% 6%, rgba(37, 99, 235, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 6% 96%, rgba(5, 150, 105, 0.11) 0%, transparent 42%),
+        radial-gradient(rgba(15, 37, 87, 0.065) 1px, transparent 1px),
+        linear-gradient(180deg, #eff5ff 0%, #f8fbff 52%, #edf3fc 100%);
+      background-size: 100% 100%, 100% 100%, 20px 20px, 100% 100%;
+      transition: background 0.28s ease;
+    }
+    body.branch-ddn .lobby-panel-inner {
+      background-color: #f0fbf6;
+      background-image:
+        radial-gradient(circle at 94% 6%, rgba(5, 150, 105, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 6% 96%, rgba(37, 99, 235, 0.08) 0%, transparent 42%),
+        radial-gradient(rgba(6, 95, 70, 0.07) 1px, transparent 1px),
+        linear-gradient(180deg, #ecfdf5 0%, #f7fcf9 52%, #e6f7ef 100%);
+      background-size: 100% 100%, 100% 100%, 20px 20px, 100% 100%;
+    }
+    .panel-head-row {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px; padding-bottom: 16px;
+      border-bottom: 1.5px dashed var(--branch-border);
+    }
+    .panel-ico {
+      width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; color: #fff;
+      background: linear-gradient(135deg, var(--branch-primary), var(--branch-secondary));
+      box-shadow: 0 8px 18px -6px var(--branch-glow);
+    }
+    .panel-ico svg { width: 22px; height: 22px; display: block; }
+    .panel-step-pill {
+      display: inline-block; font-size: 9.8px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--branch-primary); background: var(--branch-soft);
+      border: 1px solid var(--branch-border); border-radius: 99px; padding: 2px 8px; margin-bottom: 3px;
+    }
+    .panel-title { font-size: 24px; font-weight: 900; color: var(--navy); line-height: 1.15; margin: 0; }
+    .panel-sub { font-size: 13px; color: var(--text-light); margin: 3px 0 0; font-weight: 500; }
+
+    .loc-toggle {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: #ffffff; border: 1.5px solid var(--branch-border);
+      padding: 5px; border-radius: 13px; margin-bottom: 18px;
+      box-shadow: 0 6px 18px -12px rgba(15, 37, 87, 0.2);
+    }
+    .loc-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: none; background: transparent; padding: 12px 14px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 800; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;
+    }
+    .loc-btn svg { width: 16px; height: 16px; display: block; flex-shrink: 0; }
+    .loc-btn.active.noida { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; box-shadow: 0 5px 14px rgba(30,58,138,0.28); }
+    .loc-btn.active.ddn { background: linear-gradient(135deg, #065f46, #059669); color: #fff; box-shadow: 0 5px 14px rgba(5,150,105,0.28); }
+
+    .field-label { display: block; font-size: 11.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 7px; }
     .dropdown-wrap { position: relative; margin-bottom: 14px; }
+    .search-box { position: relative; }
+    .search-ico {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      width: 17px; height: 17px; color: #94a3b8; pointer-events: none;
+    }
+    .search-clear-btn {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 28px; height: 28px; border-radius: 50%; border: none;
+      background: #e2e8f0; color: #334155; font-size: 14px; font-weight: 900;
+      display: none; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .search-clear-btn.show { display: inline-flex; }
+    .search-clear-btn:hover { background: #dc2626; color: #fff; }
     .text-input {
-      width: 100%; padding: 13px 15px; border: 1.5px solid var(--border-strong); border-radius: 10px;
+      width: 100%; padding: 13px 44px 13px 42px; border: 1.5px solid var(--border-strong); border-radius: 11px;
       font-size: 14px; font-weight: 600; color: var(--text); background: #fff; outline: none; transition: border 0.2s, box-shadow 0.2s;
     }
-    .text-input:focus { border-color: var(--branch-secondary); box-shadow: 0 0 0 3px var(--branch-glow); }
+    .text-input:focus { border-color: var(--branch-secondary); box-shadow: 0 0 0 4px var(--branch-glow); }
     .text-input:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
     .dropdown-list {
       position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: #fff;
-      border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+      border: 1px solid var(--border-strong); border-radius: 11px; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
       max-height: 230px; overflow-y: auto; display: none; z-index: 200;
     }
     .dropdown-list.open { display: block; }
@@ -180,20 +383,199 @@
     .dd-tag.maxed { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-border); }
     .db-error-box { display: none; background: var(--bad-soft); border: 1px solid var(--bad-border); color: var(--bad); border-radius: 10px; padding: 11px 14px; font-size: 12.5px; font-weight: 600; margin-bottom: 14px; justify-content: space-between; align-items: center; gap: 10px; }
     .db-error-box.show { display: flex; }
-    .candidate-card { display: none; border: 1.5px solid var(--branch-secondary); background: var(--branch-soft); border-radius: 11px; padding: 13px 15px; margin-bottom: 16px; }
-    .candidate-card.show { display: block; }
+    .candidate-card { display: none; border: 1.5px solid var(--branch-secondary); background: var(--branch-soft); border-radius: 11px; padding: 12px 15px; margin-bottom: 14px; }
+    .candidate-card.show { display: block; animation: fadeIn 0.2s ease; }
     .candidate-card.is-passed { border-color: var(--ok); background: var(--ok-soft); }
     .candidate-card.is-maxed { border-color: var(--bad); background: var(--bad-soft); }
     .cc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .cc-name { font-size: 15px; font-weight: 800; color: var(--text); }
     .cc-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
-    .rules-mini { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 18px; font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+    .rules-mini {
+      background: #ffffff;
+      border: 1px solid var(--branch-border);
+      box-shadow: inset 4.5px 0 0 var(--branch-primary), 0 8px 20px -14px rgba(15, 37, 87, 0.18);
+      border-radius: 11px; padding: 13px 16px 13px 18px; margin-bottom: 16px;
+      font-size: 12.8px; color: var(--text-muted); line-height: 1.52;
+    }
     .rules-mini strong { color: var(--navy); }
+    #btnStartBrief:disabled {
+      background: linear-gradient(135deg, #64748b, #475569);
+      color: rgba(255,255,255,0.92);
+      border: 1px solid #475569;
+      box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.35);
+    }
 
-    /* STAGE 2: EXECUTIVE BRIEFING — FIXED ORBS, ZERO CLIPPING (1080p Browser, F11 & 1280x1024) */
+    /* Bold Color-Coded 3-Step Journey Cards below CTA */
+    .journey-mini {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px;
+      margin-top: 20px; padding-top: 18px;
+      border-top: 1.5px dashed var(--branch-border);
+    }
+    .jm-step {
+      --jm-c: #2563eb;
+      --jm-dark: #1e3a8a;
+      --jm-soft: #eff6ff;
+      --jm-bdr: #bfdbfe;
+      display: flex; align-items: center; gap: 11px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--jm-soft) 100%);
+      border: 1.5px solid var(--jm-bdr);
+      box-shadow: inset 0 3px 0 var(--jm-c), 0 8px 18px -12px rgba(15, 23, 42, 0.22);
+      border-radius: 13px; padding: 13px 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .jm-step:hover { transform: translateY(-2px); box-shadow: inset 0 3px 0 var(--jm-c), 0 12px 24px -12px rgba(15, 23, 42, 0.28); }
+    .jm-step:nth-child(2) { --jm-c: #7c3aed; --jm-dark: #4c1d95; --jm-soft: #f5f3ff; --jm-bdr: #d8b4fe; }
+    .jm-step:nth-child(3) { --jm-c: #059669; --jm-dark: #064e3b; --jm-soft: #ecfdf5; --jm-bdr: #a7f3d0; }
+    .jm-num {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 900; color: #ffffff;
+      background: linear-gradient(135deg, var(--jm-c), var(--jm-dark));
+      box-shadow: 0 5px 12px -4px rgba(15, 23, 42, 0.35);
+    }
+    .jm-step > div { min-width: 0; }
+    .jm-step > div strong { display: block; font-size: 14px; color: var(--navy); font-weight: 900; line-height: 1.18; }
+    .jm-step > div span { display: block; font-size: 11.4px; color: var(--jm-dark); font-weight: 700; margin-top: 2px; opacity: 0.85; }
+
+    /* ================= STAGE 2: CLEAN SINGLE-PAGE SUMMARY (20 SIMPLE RULES) ================= */
     #stage2.active {
       display: flex; flex-direction: column; gap: 10px;
-      height: calc(100vh - var(--topbar-h) - 52px); min-height: 0; overflow: hidden;
+      height: calc(100vh - var(--topbar-h) - 46px); min-height: 0; overflow: hidden;
+    }
+
+    .sc-header {
+      flex-shrink: 0; background: linear-gradient(120deg, #0b1f4b 0%, var(--branch-primary) 62%, #1d4ed8 100%);
+      color: #fff; border-radius: 13px; padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      box-shadow: 0 10px 24px -14px rgba(15, 37, 87, 0.45);
+    }
+    .sc-header h2 { font-size: 19px; font-weight: 900; line-height: 1.15; letter-spacing: -0.25px; }
+    .sc-header p { font-size: 12px; color: rgba(255,255,255,0.88); margin-top: 2px; font-weight: 500; }
+    .sc-head-badges { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+    .sc-hpill {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 99px; padding: 5px 12px; font-size: 11px; font-weight: 800; color: #fff; white-space: nowrap;
+    }
+    .sc-hpill.gold { background: rgba(245,158,11,0.24); border-color: #fde68a; color: #fde68a; }
+
+    /* Clean 2x2 Grid — ZERO nested boxes! */
+    .sc-grid {
+      flex: 1; min-height: 0; display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+    .sc-card {
+      --mc: #2563eb; --mdark: #1e3a8a; --msoft: #eff6ff; --mbdr: #bfdbfe;
+      background: #fff; border: 1.5px solid var(--mbdr); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; min-height: 0;
+      box-shadow: 0 10px 26px -16px rgba(15, 37, 87, 0.22);
+    }
+    .sc-card.m2 { --mc: #7c3aed; --mdark: #4c1d95; --msoft: #f5f3ff; --mbdr: #ddd6fe; }
+    .sc-card.m3 { --mc: #059669; --mdark: #064e3b; --msoft: #ecfdf5; --mbdr: #a7f3d0; }
+    .sc-card.m4 { --mc: #dc2626; --mdark: #7f1d1d; --msoft: #fef2f2; --mbdr: #fecaca; }
+
+    .sc-c-head {
+      flex-shrink: 0; padding: 9px 16px; color: #fff;
+      background: linear-gradient(120deg, var(--mdark) 0%, var(--mc) 100%);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .sc-ch-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .sc-ch-left svg { width: 19px; height: 19px; flex-shrink: 0; display: block; }
+    .sc-ch-left strong { font-size: 15.5px; font-weight: 900; letter-spacing: -0.15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sc-qtag {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 99px; padding: 3px 10px; font-size: 10.5px; font-weight: 900; white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* 5 Clean Easy-Read Rows per Module (= all 20 exam Qs!) */
+    .sc-list {
+      flex: 1; min-height: 0; padding: 8px 14px;
+      display: flex; flex-direction: column; justify-content: space-evenly; gap: 5px;
+      background: linear-gradient(180deg, var(--msoft) 0%, #ffffff 30%, #ffffff 100%);
+    }
+    .sc-row {
+      display: flex; align-items: center; gap: 11px;
+      padding: 5px 8px; border-radius: 9px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .sc-row:last-child { border-bottom: none; }
+    .sc-badge {
+      min-width: 48px; height: 28px; padding: 0 7px; border-radius: 7px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      font-size: 11px; font-weight: 900; font-family: Consolas, "Segoe UI", monospace;
+      background: var(--msoft); border: 1.5px solid var(--mbdr); color: var(--mdark);
+    }
+    .sc-badge.bad { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+    .sc-badge.ok  { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .sc-badge.warn { background: #fffbeb; border-color: #fcd34d; color: #b45309; }
+    .sc-txt { font-size: 13.4px; line-height: 1.28; color: var(--text); font-weight: 500; min-width: 0; }
+    .sc-txt strong { color: var(--navy); font-weight: 800; }
+    .sc-txt b.red { color: #b91c1c; font-weight: 800; }
+    .sc-txt b.ok  { color: #047857; font-weight: 800; }
+
+    /* Bottom Gate Footer Dock + SKIP Button */
+    .brief-footer {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px;
+      padding: 9px 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      box-shadow: 0 -2px 16px rgba(15, 37, 87, 0.06); flex-shrink: 0;
+    }
+    .gate-center { flex: 1; max-width: 600px; margin: 0 auto; text-align: center; }
+    .gate-top-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 5px; }
+    .gate-msg { font-size: 13px; font-weight: 800; color: var(--navy); transition: color 0.3s ease; }
+    .gate-msg.is-ready { color: var(--ok); }
+    .btn-skip {
+      border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+      padding: 3px 12px; border-radius: 99px; font-size: 11px; font-weight: 800;
+      cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+    }
+    .btn-skip:hover { border-color: var(--branch-primary); background: var(--branch-soft); color: var(--branch-primary); }
+    .btn-skip.hidden { display: none; }
+    .gate-track { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .gate-fill {
+      height: 100%; width: 0%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--branch-primary), #3b82f6, var(--ok));
+      transition: width 1s linear;
+    }
+    #btnStartExam { min-width: 215px; padding: 10px 18px; }
+    #btnBackToLobby { min-width: 170px; padding: 10px 16px; }
+    #btnStartExam.is-ready { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 8px 20px rgba(5,150,105,0.34); }
+
+    /* FULL HD BIGGER READABILITY */
+    @media (min-width: 1440px) {
+      .sc-header { padding: 12px 24px; }
+      .sc-header h2 { font-size: 22px; }
+      .sc-header p { font-size: 13px; }
+      .sc-c-head { padding: 11px 18px; }
+      .sc-ch-left strong { font-size: 17px; }
+      .sc-list { padding: 10px 18px; gap: 6px; }
+      .sc-row { padding: 6px 10px; gap: 13px; }
+      .sc-badge { min-width: 56px; height: 31px; font-size: 12px; }
+      .sc-txt { font-size: 15px; line-height: 1.3; }
+    }
+
+    /* 1280x1024 ZERO-SCROLL TUNE */
+    @media (max-width: 1380px) {
+      #stage2.active { gap: 8px; height: calc(100vh - var(--topbar-h) - 42px); }
+      .sc-header { padding: 8px 14px; }
+      .sc-header h2 { font-size: 16.5px; }
+      .sc-header p { font-size: 11px; }
+      .sc-hpill { font-size: 10px; padding: 4px 9px; }
+      .sc-grid { gap: 9px; }
+      .sc-c-head { padding: 7px 13px; }
+      .sc-ch-left strong { font-size: 13.8px; }
+      .sc-list { padding: 6px 11px; gap: 3px; }
+      .sc-row { padding: 4px 6px; gap: 9px; }
+      .sc-badge { min-width: 44px; height: 24px; font-size: 10px; padding: 0 5px; }
+      .sc-txt { font-size: 11.9px; line-height: 1.24; }
+      .brief-footer { padding: 7px 14px; }
+      #btnStartExam, #btnBackToLobby { padding: 9px 14px; font-size: 12.5px; min-width: 165px; }
+    }
+    @media (max-width: 960px) {
+      #stage2.active { height: auto; overflow: visible; }
+      .sc-grid { grid-template-columns: 1fr; }
+      .sc-header { flex-direction: column; align-items: flex-start; }
+      .brief-footer { flex-direction: column; align-items: stretch; }
     }
 
     /* Banner */
@@ -928,11 +1310,36 @@
     .star-btn:hover { transform: scale(1.15); }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px); background: #0f172a; color: #fff; padding: 11px 20px; border-radius: 99px; font-size: 13px; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,0.28); opacity: 0; transition: all 0.25s ease; z-index: 3000; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* FOOTER — MODERN 3-PART COMPLIANCE BAR (exact same compact height!) */
     .site-foot {
-      flex-shrink: 0; margin-top: auto; background: var(--bg);
-      text-align: center; font-size: 11px; color: var(--text-light); font-weight: 600;
-      height: 32px; line-height: 32px; padding: 0 16px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      position: relative; flex-shrink: 0; margin-top: auto;
+      background: linear-gradient(90deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
+      border-top: 1px solid #d8e0ea;
+      height: 30px; padding: 0 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 10.8px; color: var(--text-muted); font-weight: 700;
+      white-space: nowrap; overflow: hidden;
+    }
+    .site-foot::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--branch-secondary) 28%, #059669 72%, transparent 100%);
+      opacity: 0.55; pointer-events: none;
+    }
+    .foot-left, .foot-mid, .foot-right { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+    .foot-left svg { width: 13px; height: 13px; color: var(--branch-primary); flex-shrink: 0; }
+    .foot-iso {
+      background: var(--branch-soft); border: 1px solid var(--branch-border);
+      color: var(--branch-primary); font-size: 9.2px; font-weight: 900;
+      padding: 1.5px 7px; border-radius: 99px; letter-spacing: 0.4px;
+    }
+    .foot-tag {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      font-size: 9px; font-weight: 800; padding: 1.5px 6px; border-radius: 5px;
+    }
+    @media (max-width: 960px) {
+      .brand-divider, .brand-cycle-pill { display: none; }
+      .site-foot { height: auto; padding: 7px 12px; justify-content: center; flex-wrap: wrap; white-space: normal; text-align: center; }
+      .foot-mid, .foot-right { display: none; }
     }
 
     /* 1280x1024 (5:4 OFFICE MONITOR) */
@@ -1082,13 +1489,23 @@
       .hm-item { font-size: 16px; padding: 16px 18px; border-radius: 12px; }
       .hero-foot { font-size: 13.5px; padding-top: 16px; }
 
-      .lobby-panel { padding: 44px 52px; }
-      .panel-title { font-size: 30px; margin-bottom: 6px; }
-      .panel-sub { font-size: 15.5px; margin-bottom: 26px; }
-      .field-label { font-size: 13px; margin-bottom: 9px; }
-      .loc-toggle { padding: 6px; gap: 10px; margin-bottom: 22px; }
-      .loc-btn { font-size: 16px; padding: 15px 18px; }
-      .text-input { font-size: 17px; padding: 16px 18px; }
+      .lobby-panel { padding: 0; }
+      .lobby-panel-inner { padding: 38px 46px 32px; }
+      .panel-ico { width: 52px; height: 52px; }
+      .panel-title { font-size: 28px; margin-bottom: 0; }
+      .panel-sub { font-size: 14.5px; margin-bottom: 0; }
+      .field-label { font-size: 12.5px; margin-bottom: 8px; }
+      .loc-toggle { padding: 6px; gap: 10px; margin-bottom: 20px; }
+      .loc-btn { font-size: 15.5px; padding: 14px 18px; }
+      .text-input { font-size: 16.5px; padding: 15px 18px 15px 46px; }
+      .search-ico { left: 16px; width: 19px; height: 19px; }
+      .hero-seal { width: 124px; height: 124px; }
+      .hero-seal > .hs-v { font-size: 15.5px; }
+      .eu-trust-strip { padding: 12px 16px; }
+      .jm-step { padding: 15px 16px; gap: 13px; }
+      .jm-num { width: 40px; height: 40px; font-size: 16.5px; border-radius: 11px; }
+      .jm-step > div strong { font-size: 15.5px; }
+      .jm-step > div span { font-size: 12.2px; }
       .candidate-card { padding: 16px 18px; }
       .cc-name { font-size: 17px; }
       .cc-sub { font-size: 13.5px; }
@@ -1218,10 +1635,22 @@
       .lobby-hero p.lead { font-size: 14.5px; }
       .stat-tile strong { font-size: 22px; }
       .hm-item { font-size: 12.8px; padding: 10px 12px; }
-      .lobby-panel { padding: 26px 28px; }
-      .panel-title { font-size: 22px; }
-      .loc-btn { font-size: 13.5px; }
-      .text-input { font-size: 14.5px; padding: 12px 14px; }
+      .lobby-panel { padding: 0; }
+      .lobby-panel-inner { padding: 22px 24px 20px; }
+      .panel-ico { width: 40px; height: 40px; }
+      .panel-title { font-size: 21px; }
+      .panel-sub { font-size: 12px; }
+      .loc-btn { font-size: 13px; padding: 10px 12px; }
+      .text-input { font-size: 14px; padding: 11px 14px 11px 38px; }
+      .search-ico { left: 12px; width: 16px; height: 16px; }
+      .hero-seal { width: 92px; height: 92px; }
+      .hero-seal > .hs-v { font-size: 12px; }
+      .eu-trust-strip { padding: 8px 11px; }
+      .journey-mini { margin-top: 14px; padding-top: 13px; gap: 8px; }
+      .jm-step { padding: 10px 10px; gap: 8px; border-radius: 11px; }
+      .jm-num { width: 30px; height: 30px; font-size: 13px; border-radius: 8px; }
+      .jm-step > div strong { font-size: 12.5px; }
+      .jm-step > div span { font-size: 10.2px; }
 
       /* Stage 2: Policy Briefing — bumped ~20% larger for 100% zoom comfort! */
       #stage2.active { height: calc(100vh - var(--topbar-h) - 42px); gap: 8px; }
@@ -1346,6 +1775,7 @@
     ================================================================ */
     @media (max-height: 760px) {
       #stage2.active, .lobby-grid, .exam-grid { height: calc(100vh - var(--topbar-h) - 38px); gap: 6px; }
+	  .eu-trust-strip, .journey-mini, .hero-seal { display: none; }
       .b-card { padding: 7px 11px; gap: 4px; }
       .dd-col { font-size: 10.2px; line-height: 1.24; padding: 5px 8px; }
       .dd-col ul { gap: 2px; }
@@ -1561,9 +1991,13 @@
     <div class="brand">
       <img src="pbl-logo.png" alt="PBL Logo" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='inline-flex';">
       <span id="brandFallback" class="brand-fallback">PBL</span>
+      <span class="brand-divider"></span>
       <div class="brand-text">
-        <strong>PBL Connect</strong>
-        <span>Compliance Awareness &amp; Assessment &bull; JAN-2027</span>
+        <div class="brand-title-row">
+          <strong>PBL Connect</strong>
+          <span class="brand-cycle-pill">JAN-2027</span>
+        </div>
+        <span>Compliance Awareness &amp; Assessment</span>
       </div>
     </div>
     <nav class="stepper" aria-label="Progress">
@@ -1571,347 +2005,243 @@
       <span class="step-arrow">&rsaquo;</span>
       <div id="stepPill2" class="step-pill"><span class="s-num">2</span> Briefing</div>
       <span class="step-arrow">&rsaquo;</span>
-      <div id="stepPill3" class="step-pill"><span class="s-num">3</span> Exam (20 Qs)</div>
+      <div id="stepPill3" class="step-pill"><span class="s-num">3</span> Assessment</div>
       <span class="step-arrow">&rsaquo;</span>
       <div id="stepPill4" class="step-pill"><span class="s-num">4</span> Result</div>
     </nav>
     <div class="topbar-right">
       <div id="dbBadge" class="db-badge"><span class="db-dot"></span><span id="dbBadgeText">Connecting...</span></div>
-      <button id="btnLockPortal" type="button" class="btn btn-secondary btn-sm" title="Lock Portal (Re-enter PIN)" onclick="lockPortal()" style="padding:5px 10px;font-size:11px;border-radius:99px;">🔒 Lock</button>
-      <div id="timerPill" class="timer-pill">⏱ <span id="timerText">10:00</span></div>
+      <button id="btnLockPortal" type="button" class="lock-pill-btn" title="Lock Portal (Re-enter PIN)" onclick="lockPortal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        Lock
+      </button>
+      <div id="timerPill" class="timer-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <span id="timerText">10:00</span>
+      </div>
     </div>
   </header>
 
   <main class="app-shell">
-    <!-- STAGE 1: LOBBY -->
+    <!-- STAGE 1: GRAPHICALLY ENHANCED LOBBY -->
     <section id="stage1" class="stage active">
       <div class="lobby-grid">
         <div class="lobby-hero">
-          <div>
-            <div class="hero-chip">ISO/IEC 27001:2022 Certified &bull; EU GDPR &bull; POSH &bull; JAN-2027</div>
-            <h1>Annual Compliance Awareness &amp; Assessment 2027</h1>
-            <p class="lead">
-              Mandatory compliance briefing and exam for all Noida HQ &amp; Dehradun Branch team members at
-              <strong>Pan Business Lists Pvt. Ltd.</strong> Protecting European client invoices, financial data, and a safe workplace starts with every one of us.
-            </p>
-            <div class="stats-row">
-              <div class="stat-tile"><strong>20</strong><span>Questions</span></div>
-              <div class="stat-tile"><strong>10 Min</strong><span>Time Limit</span></div>
-              <div class="stat-tile"><strong>15 / 20</strong><span>Pass (75%)</span></div>
-              <div class="stat-tile"><strong>3 Max</strong><span>Attempts</span></div>
+          <div class="hero-top-content">
+            <div class="hero-header-row">
+              <div style="min-width:0;">
+                <div class="hero-chip">ISO/IEC 27001:2022 Certified &bull; EU GDPR &bull; POSH &bull; JAN-2027</div>
+                <h1>Annual Compliance Awareness &amp; Assessment 2027</h1>
+                <p class="lead">
+                  Mandatory compliance briefing and online assessment for Noida HQ &amp; Dehradun Branch at
+                  <strong>Pan Business Lists Pvt. Ltd.</strong> Protecting European client invoices, financial data, and a safe workplace starts with every one of us.
+                </p>
+              </div>
+              <div class="hero-seal">
+                <span class="hs-k">ISO/IEC</span>
+                <span class="hs-v">27001:2022</span>
+                <span class="hs-s">Euroglobal UK</span>
+              </div>
             </div>
+
+            <div class="stats-row">
+              <div class="stat-tile"><strong>20</strong><span class="st-l">Questions</span></div>
+              <div class="stat-tile t2"><strong>10 Min</strong><span class="st-l">Time Limit</span></div>
+              <div class="stat-tile t3"><strong>15 / 20</strong><span class="st-l">Pass (75%)</span></div>
+              <div class="stat-tile t4"><strong>3 Max</strong><span class="st-l">Attempts</span></div>
+            </div>
+
             <div class="hero-modules">
-              <div class="hm-item">🔐 Access, Passwords &amp; Auto-Lock</div>
-              <div class="hm-item">🎣 Phishing, Popups &amp; Safe Browsing</div>
-              <div class="hm-item">🛡️ EU GDPR, DLP &amp; Server P: Drive</div>
-              <div class="hm-item">🤝 POSH &amp; Incident Reporting</div>
+              <div class="hm-item">
+                <span class="hm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+                <div class="hm-txt"><strong>Access &amp; Passwords</strong><span>10+ Chars, 90d &amp; Win + L</span></div>
+              </div>
+              <div class="hm-item">
+                <span class="hm-ico m2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path><path d="m22 8-10 6L2 8"></path></svg></span>
+                <div class="hm-txt"><strong>Phishing &amp; Safe Edge</strong><span>Fake Emails, Popups &amp; Scripts</span></div>
+              </div>
+              <div class="hm-item">
+                <span class="hm-ico m3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+                <div class="hm-txt"><strong>EU GDPR &amp; DLP</strong><span>P: Drive Only &amp; Clean Desk</span></div>
+              </div>
+              <div class="hm-item">
+                <span class="hm-ico m4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg></span>
+                <div class="hm-txt"><strong>POSH &amp; Reporting</strong><span>IC/HR &amp; Fast IT Alerts</span></div>
+              </div>
+            </div>
+
+            <div class="eu-trust-strip">
+              <span class="eu-trust-lbl">Protecting Client Data Across:</span>
+              <div class="eu-flag-row">
+                <span class="eu-mini"><svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#000"/><rect y=".67" width="3" height=".67" fill="#DD0000"/><rect y="1.33" width="3" height=".67" fill="#FFCE00"/></svg>Germany</span>
+                <span class="eu-mini"><svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#ED2939"/><rect y=".67" width="3" height=".67" fill="#fff"/></svg>Austria</span>
+                <span class="eu-mini"><svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg>Italy</span>
+                <span class="eu-mini"><svg viewBox="0 0 3 2"><rect width="3" height=".67" fill="#fff"/><rect y=".67" width="3" height=".67" fill="#005DA4"/><rect y="1.33" width="3" height=".67" fill="#ED1C24"/></svg>Slovenia</span>
+              </div>
             </div>
           </div>
+
           <div class="hero-foot">
             <span>Pan Business Lists Pvt. Ltd. &bull; Noida HQ &amp; Dehradun</span>
-            <span>Optional Hinglish Hint included on every question 💡</span>
+            <span>Optional Hint included on every question 💡</span>
           </div>
         </div>
 
         <div class="card lobby-panel">
-          <h2 class="panel-title">Step 1: Identify Yourself</h2>
-          <p class="panel-sub">Select your branch and choose your name from the live Employee Master database.</p>
-          <div id="dbErrorBox" class="db-error-box">
-            <span id="dbErrorMsg">Unable to connect to database.</span>
-            <button id="btnRetryDb" type="button" class="btn btn-secondary btn-sm">Retry</button>
-          </div>
-          <label class="field-label">Select Office Branch</label>
-          <div class="loc-toggle">
-            <button id="locNoida" type="button" class="loc-btn active noida" onclick="setLocation('Noida')">🏢 Noida HQ</button>
-            <button id="locDdn" type="button" class="loc-btn ddn" onclick="setLocation('Dehradun')">📍 Dehradun Branch</button>
-          </div>
-          <label class="field-label" for="empSearch">Search Your Name or PF Code</label>
-          <div class="dropdown-wrap">
-            <input id="empSearch" type="text" class="text-input" placeholder="Loading employee directory..." autocomplete="off" disabled>
-            <div id="empDropdown" class="dropdown-list"></div>
-          </div>
-          <div id="candidateCard" class="candidate-card">
-            <div class="cc-top">
-              <div><div id="ccName" class="cc-name">-</div><div id="ccSub" class="cc-sub">-</div></div>
-              <span id="ccTag" class="dd-tag ready">Ready</span>
+          <div class="panel-top-bar"></div>
+          <div class="lobby-panel-inner">
+            <div class="panel-head-row">
+              <div class="panel-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </div>
+              <div>
+                <span class="panel-step-pill">Step 1 of 4</span>
+                <h2 class="panel-title">Identify Yourself</h2>
+                <p class="panel-sub">Select your branch and choose your name from the live directory.</p>
+              </div>
             </div>
-            <div id="ccPassedExtra" style="margin-top:10px;display:none;"></div>
+
+            <div id="dbErrorBox" class="db-error-box">
+              <span id="dbErrorMsg">Unable to connect to database.</span>
+              <button id="btnRetryDb" type="button" class="btn btn-secondary btn-sm">Retry</button>
+            </div>
+
+            <label class="field-label">Select Office Branch</label>
+            <div class="loc-toggle">
+              <button id="locNoida" type="button" class="loc-btn active noida" onclick="setLocation('Noida')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
+                Noida HQ
+              </button>
+              <button id="locDdn" type="button" class="loc-btn ddn" onclick="setLocation('Dehradun')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Dehradun Branch
+              </button>
+            </div>
+
+            <label class="field-label" for="empSearch">Search Your Name or PF Code</label>
+            <div class="dropdown-wrap">
+              <div class="search-box">
+                <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                <input id="empSearch" type="text" class="text-input" placeholder="Loading employee directory..." autocomplete="off" disabled>
+                <button id="btnClearSearch" type="button" class="search-clear-btn" title="Clear &amp; choose another name" onclick="clearCandidateSelection()" aria-label="Clear selection">✕</button>
+              </div>
+              <div id="empDropdown" class="dropdown-list"></div>
+            </div>
+
+            <div id="candidateCard" class="candidate-card">
+              <div class="cc-top">
+                <div><div id="ccName" class="cc-name">-</div><div id="ccSub" class="cc-sub">-</div></div>
+                <span id="ccTag" class="dd-tag ready">Ready</span>
+              </div>
+              <div id="ccPassedExtra" style="margin-top:10px;display:none;"></div>
+            </div>
+
+            <div class="rules-mini">
+              <strong>Before you begin:</strong> Review the 4 module cards in Step 2 (45 sec minimum read). Questions &amp; options are <strong>shuffled uniquely</strong> for every attempt. Do not refresh or close the tab during the 10-minute exam.
+            </div>
+
+            <button id="btnStartBrief" type="button" class="btn btn-primary btn-block" disabled onclick="goToBriefing()">
+              Continue to Compliance Briefing &rarr;
+            </button>
+
+            <div class="journey-mini">
+              <div class="jm-step"><span class="jm-num">2</span><div><strong>Briefing</strong><span>45s quick read</span></div></div>
+              <div class="jm-step"><span class="jm-num">3</span><div><strong>Assessment</strong><span>20 Qs &bull; 10 min</span></div></div>
+              <div class="jm-step"><span class="jm-num">4</span><div><strong>Result</strong><span>Score &amp; Certificate</span></div></div>
+            </div>
           </div>
-          <div class="rules-mini">
-            <strong>Before you begin:</strong> Review the 4 policy cards in Step 2 (45 sec minimum read). Questions &amp; options are <strong>shuffled uniquely</strong> for every attempt. Do not refresh or close the tab during the 10-minute exam.
-          </div>
-          <button id="btnStartBrief" type="button" class="btn btn-primary btn-block" disabled onclick="goToBriefing()">
-            Continue to Compliance Briefing &rarr;
-          </button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 2: GRAPHICALLY ENHANCED EXECUTIVE BRIEFING -->
+    <!-- STAGE 2: CLEAN SINGLE-PAGE SUMMARY (ALL 20 EXAM POINTS IN SIMPLE LANGUAGE) -->
     <section id="stage2" class="stage">
-      <div class="brief-banner">
-        <div class="banner-left">
-          <div class="banner-kicker">ISO/IEC 27001:2022 Certified &bull; Euroglobal Certifications UK</div>
-          <h2>Step 2: Compliance Briefing — JAN-2027</h2>
-          <p>Pan Business Lists Pvt. Ltd. &bull; <strong>4 Modules &bull; 20 Questions &bull; Pass: 15/20</strong></p>
+      <div class="sc-header">
+        <div>
+          <h2>Step 2: Key Workplace Policies &amp; Security Standards</h2>
+          <p>Please take a moment to refresh our core compliance standards before starting your assessment.</p>
         </div>
-        <div class="cia-pills">
-          <div class="cia-pill">
-            <span class="cia-orb">C</span>
-            <div><strong>Confidentiality</strong><span>Sirf authorized logon ko data</span></div>
-          </div>
-          <div class="cia-pill">
-            <span class="cia-orb i">I</span>
-            <div><strong>Integrity</strong><span>Data tamper ya leak na ho</span></div>
-          </div>
-          <div class="cia-pill">
-            <span class="cia-orb a">A</span>
-            <div><strong>Availability</strong><span>Systems &amp; P: Drive ready</span></div>
-          </div>
+        <div class="sc-head-badges">
+          <span class="sc-hpill gold">ISO/IEC 27001:2022</span>
+          <span class="sc-hpill">Noida HQ &amp; Dehradun</span>
         </div>
       </div>
 
-      <div class="brief-grid">
-        <!-- MODULE 1: ACCESS, PASSWORDS & SCREEN LOCK -->
-        <div class="b-card m1">
-          <div class="b-head">
-            <div class="b-head-left">
-              <div class="b-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-                  <circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"></circle>
-                </svg>
-              </div>
-              <div>
-                <div class="b-title">1. Access, Passwords &amp; Screen Lock</div>
-                <div class="b-sub">Active Directory Policy &bull; Annex A.5.17</div>
-              </div>
+      <div class="sc-grid">
+        <!-- MODULE 1: PASSWORDS & SCREEN LOCK -->
+        <div class="sc-card">
+          <div class="sc-c-head">
+            <div class="sc-ch-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              <strong>1. Passwords &amp; Screen Lock</strong>
             </div>
-            <span class="b-tag">5 Questions</span>
+            <span class="sc-qtag">Access Control</span>
           </div>
-
-          <div class="kpi-mini-row">
-            <div class="kpi-mini"><strong>10+</strong><span>Min Chars<br>(A-Z, a-z, 0-9, @#)</span></div>
-            <div class="kpi-mini"><strong>90 Days</strong><span>Password<br>Expiry Cycle</span></div>
-            <div class="kpi-mini warn-t"><strong>Last 10</strong><span>Password Reuse<br>Blocked</span></div>
-            <div class="kpi-mini bad-t"><strong>5 Tries</strong><span>= 15-Min<br>Auto Lockout</span></div>
-          </div>
-
-          <div class="hotkey-strip">
-            <div class="hk-left">
-              <span class="keycap" style="gap:5px;">
-                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="#0078d4" aria-hidden="true" style="display:block;flex-shrink:0;">
-                  <path d="M2 3.5l9-1.3v9.1H2V3.5zm10-1.5l10-1.5v10.8H12V2zM2 12.5h9v9.2l-9-1.3v-7.9zm10 0h10v10.8l-10-1.5v-9.3z"/>
-                </svg>
-                Win
+          <div class="sc-list">
+            <div class="sc-row"><span class="sc-badge">10+</span><div class="sc-txt"><strong>Strong Passwords:</strong> Minimum 10 characters combining uppercase, lowercase, numbers &amp; symbols.</div></div>
+            <div class="sc-row"><span class="sc-badge">90d</span><div class="sc-txt"><strong>Rotation &amp; History:</strong> Update every 90 days; your previous 10 passwords cannot be reused.</div></div>
+            <div class="sc-row"><span class="sc-badge bad">5×</span><div class="sc-txt"><strong>Account Lockout:</strong> Five consecutive wrong sign-ins trigger a temporary <b class="red">15-minute lockout</b>.</div></div>
+            <div class="sc-row">
+              <span class="sc-badge ok">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="#0078d4"><path d="M2 3.5l9-1.3v9.1H2V3.5zm10-1.5l10-1.5v10.8H12V2zM2 12.5h9v9.2l-9-1.3v-7.9zm10 0h10v10.8l-10-1.5v-9.3z"/></svg>+L
               </span>
-              <span class="hk-plus">+</span>
-              <span class="keycap">L</span>
+              <div class="sc-txt"><strong>Screen Locking:</strong> Lock your workstation when stepping away; idle screens auto-lock at <strong>3 minutes</strong>.</div>
             </div>
-            <div class="hk-text">Seat chhodte hi <strong>lock immediately</strong> (monitor off ≠ lock)</div>
-            <span class="hk-badge">⏱ 3 Min Auto-Lock</span>
-          </div>
-
-          <div class="do-dont">
-            <div class="dd-col do">
-              <strong>✓ DO (Follow Strictly)</strong>
-              <ul>
-                <li>Use strong phrase + number + symbol.</li>
-                <li>Press <strong>Win + L</strong> on every break.</li>
-                <li>Call <strong>Team IT / TL</strong> for urgent access help.</li>
-              </ul>
-            </div>
-            <div class="dd-col dont">
-              <strong>✕ DON'T (Violation)</strong>
-              <ul>
-                <li><strong>Never share</strong> password with anyone.</li>
-                <li><strong>No sticky notes</strong> on desk or monitor.</li>
-                <li>Never leave PC unlocked while away.</li>
-              </ul>
-            </div>
+            <div class="sc-row"><span class="sc-badge bad">ID</span><div class="sc-txt"><strong>Personal Ownership:</strong> Keep logins <b class="red">strictly private</b> — avoid sharing or writing credentials on notes.</div></div>
           </div>
         </div>
 
-        <!-- MODULE 2: PHISHING, POPUPS & SAFE BROWSING -->
-        <div class="b-card m2">
-          <div class="b-head">
-            <div class="b-head-left">
-              <div class="b-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path>
-                  <path d="m22 8-10 6L2 8"></path>
-                  <circle cx="19" cy="6" r="3" fill="#fde68a" stroke="#7c3aed" stroke-width="1.5"></circle>
-                </svg>
-              </div>
-              <div>
-                <div class="b-title">2. Phishing, Popups &amp; Safe Browsing</div>
-                <div class="b-sub">Email Safety &bull; Edge Hardening &amp; Malware Block</div>
-              </div>
+        <!-- MODULE 2: PHISHING & SAFE BROWSING -->
+        <div class="sc-card m2">
+          <div class="sc-c-head">
+            <div class="sc-ch-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path><path d="m22 8-10 6L2 8"></path></svg>
+              <strong>2. Phishing &amp; Safe Browsing</strong>
             </div>
-            <span class="b-tag">5 Questions</span>
+            <span class="sc-qtag">Email Safety</span>
           </div>
-
-          <div class="phish-demo">
-            <div class="phish-bar">
-              <span><span class="win-dots"><i></i><i></i><i></i></span>SPOT THE PHISHING CLUES</span>
-              <span>FAKE EMAIL</span>
-            </div>
-            <div class="phish-body">
-              <strong>From:</strong> IT Desk &lt;<span class="clue">support@panbusines-secure.com</span>&gt; &nbsp;
-              <strong>Sub:</strong> <span class="clue">URGENT: 1 hr left!</span><br>
-              "Click <span class="clue">http://verify-login-now.xyz</span> &amp; enter password immediately."
-            </div>
-          </div>
-
-          <div class="ext-strip">
-            <span>🚫 Blocked in Downloads / Desktop</span>
-            <div class="ext-pills">
-              <span class="ext-pill">.exe</span>
-              <span class="ext-pill">.msi</span>
-              <span class="ext-pill">.bat</span>
-              <span class="ext-pill">.cmd</span>
-              <span class="ext-pill">.vbs</span>
-            </div>
-          </div>
-
-          <div class="do-dont">
-            <div class="dd-col do">
-              <strong>✓ Safe Habits</strong>
-              <ul>
-                <li>Check sender spelling after <strong>@</strong>.</li>
-                <li><strong>Close tab</strong> on fake virus popups (FixNow.exe).</li>
-                <li>Report suspicious mail to <strong>Team IT</strong>.</li>
-              </ul>
-            </div>
-            <div class="dd-col dont">
-              <strong>✕ Edge Policy (OFF)</strong>
-              <ul>
-                <li><strong>No personal sign-in</strong> or cloud sync.</li>
-                <li><strong>No saving passwords</strong> in Edge.</li>
-                <li>Never call numbers in scareware popups.</li>
-              </ul>
-            </div>
+          <div class="sc-list">
+            <div class="sc-row"><span class="sc-badge bad">MAIL</span><div class="sc-txt"><strong>Credential Requests:</strong> Genuine IT support never asks for passwords via email — report suspicious mail.</div></div>
+            <div class="sc-row"><span class="sc-badge warn">@</span><div class="sc-txt"><strong>Verify Senders:</strong> Inspect the domain after <strong>@</strong> for subtle spelling tweaks and rushed urgency cues.</div></div>
+            <div class="sc-row"><span class="sc-badge bad">APPS</span><div class="sc-txt"><strong>Restricted Folders:</strong> Portable executables &amp; scripts (<strong>.exe, .msi, .bat, .cmd, .vbs</strong>) are blocked in user folders.</div></div>
+            <div class="sc-row"><span class="sc-badge warn">EDGE</span><div class="sc-txt"><strong>Hardened Browser:</strong> Personal sign-in, sync &amp; saved passwords remain <strong>OFF</strong> to isolate office data.</div></div>
+            <div class="sc-row"><span class="sc-badge bad">WEB</span><div class="sc-txt"><strong>Scareware Alerts:</strong> Unexpected "virus warning" web popups are scams — <b class="red">close the tab</b> &amp; alert IT if recurring.</div></div>
           </div>
         </div>
 
-        <!-- MODULE 3: EU GDPR, CLIENT DATA & DLP -->
-        <div class="b-card m3">
-          <div class="b-head">
-            <div class="b-head-left">
-              <div class="b-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
-              </div>
-              <div>
-                <div class="b-title">3. EU GDPR, Client Data &amp; DLP</div>
-                <div class="b-sub">European Invoices &amp; Forms &bull; Annex A.7.7</div>
-              </div>
+        <!-- MODULE 3: CLIENT DATA & EU GDPR -->
+        <div class="sc-card m3">
+          <div class="sc-c-head">
+            <div class="sc-ch-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              <strong>3. Client Data &amp; EU GDPR</strong>
             </div>
-            <span class="b-tag">5 Questions</span>
+            <span class="sc-qtag">Data Privacy</span>
           </div>
-
-          <div class="flow-strip">
-            <div class="flow-node">💻 Official Work Files</div>
-            <div class="flow-arr">→</div>
-            <div class="flow-node dest">🖥️ Company Server (P: Drive ONLY)</div>
-          </div>
-
-          <div class="gdpr-tags">
-            <span class="gdpr-lbl">EU GDPR Personal Data:</span>
-            <span class="gtag">Name</span>
-            <span class="gtag">Address</span>
-            <span class="gtag">Email</span>
-            <span class="gtag">Phone</span>
-            <span class="gtag">Bank / ID</span>
-          </div>
-
-          <div class="do-dont">
-            <div class="dd-col do">
-              <strong>✓ Approved &amp; Clean Desk</strong>
-              <ul>
-                <li>Save work on <strong>P: Drive / Production Share</strong>.</li>
-                <li>Use <strong>PBL Connect, Citrix, GDP-207</strong> only.</li>
-                <li>Secure printed papers on breaks &amp; shift end.</li>
-              </ul>
-            </div>
-            <div class="dd-col dont">
-              <strong>✕ Strictly Blocked (DLP Breach)</strong>
-              <div class="block-chips">
-                <span class="bchip">✕ OneDrive</span>
-                <span class="bchip">✕ Google Drive</span>
-                <span class="bchip">✕ Dropbox</span>
-                <span class="bchip">✕ WeTransfer</span>
-                <span class="bchip">✕ USB Drive</span>
-                <span class="bchip">✕ WhatsApp</span>
-                <span class="bchip">✕ Telegram</span>
-                <span class="bchip">✕ Mobile Photo</span>
-              </div>
-            </div>
+          <div class="sc-list">
+            <div class="sc-row"><span class="sc-badge warn">GDPR</span><div class="sc-txt"><strong>Personal Data:</strong> Any information identifying a living person — name, address, phone, email, or bank/ID details.</div></div>
+            <div class="sc-row"><span class="sc-badge ok">P:</span><div class="sc-txt"><strong>Approved Storage:</strong> Keep official work <b class="ok">on the Company Server (P: Drive)</b> and authorized work portals only.</div></div>
+            <div class="sc-row"><span class="sc-badge bad">DLP</span><div class="sc-txt"><strong>Blocked Channels:</strong> OneDrive, Google Drive, Dropbox, WeTransfer, USBs, WhatsApp &amp; personal email are restricted.</div></div>
+            <div class="sc-row"><span class="sc-badge ok">DESK</span><div class="sc-txt"><strong>Clean Desk Standard:</strong> Keep sensitive printed records secured &amp; screens locked during breaks and shift end.</div></div>
+            <div class="sc-row"><span class="sc-badge bad">CAM</span><div class="sc-txt"><strong>No Mobile Capture:</strong> <b class="red">Photographing screens or client documents</b> on personal devices is strictly prohibited.</div></div>
           </div>
         </div>
 
         <!-- MODULE 4: POSH & INCIDENT REPORTING -->
-        <div class="b-card m4">
-          <div class="b-head">
-            <div class="b-head-left">
-              <div class="b-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <div>
-                <div class="b-title">4. POSH &amp; Incident Reporting</div>
-                <div class="b-sub">Workplace Respect &amp; Event Reporting &bull; Annex A.6.8</div>
-              </div>
+        <div class="sc-card m4">
+          <div class="sc-c-head">
+            <div class="sc-ch-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+              <strong>4. POSH &amp; Incident Reporting</strong>
             </div>
-            <span class="b-tag">5 Questions</span>
+            <span class="sc-qtag">Culture &amp; Safety</span>
           </div>
-
-          <div class="steps3-strip">
-            <div class="s3-box s1">
-              <span class="s3-num">1</span>
-              <div><strong>STOP</strong><span>Bad link / leak</span></div>
-            </div>
-            <span class="s3-arr">→</span>
-            <div class="s3-box s2">
-              <span class="s3-num">2</span>
-              <div><strong>DON'T HIDE</strong><span>No fear / blame</span></div>
-            </div>
-            <span class="s3-arr">→</span>
-            <div class="s3-box s3">
-              <span class="s3-num">3</span>
-              <div><strong>REPORT IT</strong><span>Alert Team IT</span></div>
-            </div>
-          </div>
-
-          <div class="do-dont">
-            <div class="dd-col do">
-              <strong>✓ POSH &amp; Speak Up</strong>
-              <ul>
-                <li><strong>POSH:</strong> Prevention of Sexual Harassment.</li>
-                <li>Report confidentially to <strong>IC / HR</strong>.</li>
-                <li>Zero tolerance for disrespect or harassment.</li>
-              </ul>
-            </div>
-            <div class="dd-col dont">
-              <strong>✕ Never Do This</strong>
-              <ul>
-                <li>No unwelcome jokes, comments or touch.</li>
-                <li>No complaints on social media / gossip.</li>
-                <li>Never restart PC 5× to hide an incident.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="duty-bar">
-            <span>🛡️ ISO/IEC 27001:2022 ISMS:</span>
-            <strong>Security is EVERY employee's responsibility!</strong>
+          <div class="sc-list">
+            <div class="sc-row"><span class="sc-badge bad">POSH</span><div class="sc-txt"><strong>Zero Tolerance:</strong> PBL strictly upholds the <strong>Prevention of Sexual Harassment</strong> policy across all offices.</div></div>
+            <div class="sc-row"><span class="sc-badge bad">STOP</span><div class="sc-txt"><strong>Workplace Conduct:</strong> Unwelcome jokes, suggestive remarks, digital messages &amp; unwanted contact are prohibited.</div></div>
+            <div class="sc-row"><span class="sc-badge ok">IC</span><div class="sc-txt"><strong>Confidential Support:</strong> Report POSH concerns directly to the <strong>Internal Committee (IC / HR)</strong>, not public platforms.</div></div>
+            <div class="sc-row"><span class="sc-badge warn">IT</span><div class="sc-txt"><strong>Prompt Reporting:</strong> If you suspect malware, a data leak, or an accidental click, pause &amp; <strong>notify Team IT promptly</strong>.</div></div>
+            <div class="sc-row"><span class="sc-badge ok">ALL</span><div class="sc-txt"><strong>Shared Responsibility:</strong> Protecting client trust, data privacy &amp; workplace dignity is <b class="ok">everyone's duty at PBL</b>.</div></div>
           </div>
         </div>
       </div>
@@ -1919,10 +2249,13 @@
       <div class="brief-footer">
         <button id="btnBackToLobby" type="button" class="btn btn-secondary" onclick="backToLobby()">&larr; Change Candidate</button>
         <div class="gate-center">
-          <div id="gateMsg" class="gate-msg">Review all 4 modules — exam unlocks automatically</div>
+          <div class="gate-top-line">
+            <span id="gateMsg" class="gate-msg">Reading check active — 45s remaining</span>
+            <button id="btnSkipBrief" type="button" class="btn-skip" onclick="skipBriefingTimer()">Skip ▸</button>
+          </div>
           <div class="gate-track"><div id="gateFill" class="gate-fill"></div></div>
         </div>
-        <button id="btnStartExam" type="button" class="btn btn-primary" disabled onclick="startExam()">Start Exam (45s)</button>
+        <button id="btnStartExam" type="button" class="btn btn-primary" disabled onclick="startExam()">Start Assessment (45s)</button>
       </div>
     </section>
 
@@ -2132,7 +2465,19 @@
 
   <div id="toast" class="toast"></div>
   <footer class="site-foot">
-    &copy; 2027 Pan Business Lists Pvt. Ltd. (ISO/IEC 27001:2022 Certified by Euroglobal Certifications (UK) Limited) &bull; All assessments are logged for Annex A.6.3, EU GDPR &amp; POSH audit records.
+    <div class="foot-left">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      <span>&copy; 2027 <strong>Pan Business Lists Pvt. Ltd.</strong></span>
+    </div>
+    <div class="foot-mid">
+      <span class="foot-iso">ISO/IEC 27001:2022</span>
+      <span>Certified by Euroglobal Certifications (UK) Limited</span>
+    </div>
+    <div class="foot-right">
+      <span class="foot-tag">Annex A.6.3</span>
+      <span class="foot-tag">EU GDPR</span>
+      <span class="foot-tag">POSH</span>
+    </div>
   </footer>
 
   <script>
@@ -2330,6 +2675,7 @@
       document.getElementById("timerPill").classList.remove("show");
       document.getElementById("empSearch").value = "";
       document.getElementById("empSearch").disabled = true;
+      syncClearBtn();
       document.getElementById("empSearch").placeholder = "Enter Session PIN to unlock...";
       document.getElementById("candidateCard").classList.remove("show", "is-passed", "is-maxed");
       document.getElementById("btnStartBrief").disabled = true;
@@ -2471,6 +2817,7 @@
       document.getElementById("locDdn").classList.toggle("active", loc === "Dehradun");
       selectedEmp = null;
       document.getElementById("empSearch").value = "";
+      syncClearBtn();
       document.getElementById("empSearch").placeholder = allEmployees.length ? `Type your Name or PF Code (${loc})...` : "Loading employee directory...";
       document.getElementById("empDropdown").classList.remove("open");
       document.getElementById("candidateCard").classList.remove("show", "is-passed", "is-maxed");
@@ -2478,6 +2825,28 @@
       document.getElementById("btnStartBrief").disabled = true;
       document.getElementById("btnStartBrief").textContent = "Continue to Compliance Briefing →";
       showToast(`Switched to ${loc} Branch`);
+    }
+	
+	function syncClearBtn() {
+      const btn = document.getElementById("btnClearSearch");
+      const inp = document.getElementById("empSearch");
+      if (!btn || !inp) return;
+      btn.classList.toggle("show", Boolean(!inp.disabled && (inp.value.trim() || selectedEmp)));
+    }
+
+    function clearCandidateSelection() {
+      const inp = document.getElementById("empSearch");
+      selectedEmp = null;
+      inp.value = "";
+      document.getElementById("candidateCard").classList.remove("show", "is-passed", "is-maxed");
+      document.getElementById("ccPassedExtra").style.display = "none";
+      document.getElementById("ccPassedExtra").innerHTML = "";
+      const startBtn = document.getElementById("btnStartBrief");
+      startBtn.disabled = true;
+      startBtn.textContent = "Continue to Compliance Briefing →";
+      syncClearBtn();
+      inp.focus();
+      renderDropdown("");
     }
 
     function getBranchEmployees() {
@@ -2521,6 +2890,7 @@
       const attempts = Number(attemptCounts[pfKey] || 0);
       const isMaxed = !isPassed && attempts >= MAX_ATTEMPTS;
       document.getElementById("empSearch").value = emp.name;
+      syncClearBtn();
       document.getElementById("empDropdown").classList.remove("open");
 
       const card = document.getElementById("candidateCard");
@@ -2590,50 +2960,98 @@
       setActiveStage(4);
     }
 
-    // ---------- STAGE 2: BRIEFING GATE ----------
-    function goToBriefing() {
-      if (!selectedEmp) return;
-      setActiveStage(2);
+    // ---------- STAGE 2: INTERACTIVE 4-TAB BRIEFING + SKIP TIMER ----------
+    let currBriefTab = 1;
+    const visitedBriefTabs = new Set([1]);
+
+    function switchBriefTab(n) {
+      const target = Math.max(1, Math.min(4, Number(n) || 1));
+      currBriefTab = target;
+      visitedBriefTabs.add(target);
+
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById("bfPanel" + i);
+        if (panel) panel.classList.toggle("active", i === target);
+      }
+
+      document.querySelectorAll(".bf-tab").forEach(tab => {
+        const t = Number(tab.dataset.bftab);
+        tab.classList.toggle("active", t === target);
+        tab.classList.toggle("visited", t !== target && visitedBriefTabs.has(t));
+      });
+
+      document.querySelectorAll("#bfDots .bf-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i + 1 === target);
+      });
+
+      const prevBtn = document.getElementById("bfPrevBtn");
+      const nextBtn = document.getElementById("bfNextBtn");
+      if (prevBtn) prevBtn.disabled = target === 1;
+      if (nextBtn) {
+        if (target === 4) {
+          nextBtn.textContent = briefUnlocked ? "Start Assessment Now →" : "All 4 Modules Reviewed ✓";
+          nextBtn.onclick = () => {
+            if (briefUnlocked) startExam();
+            else skipBriefingTimer();
+          };
+        } else {
+          nextBtn.textContent = `Next Module (${target + 1}/4) →`;
+          nextBtn.onclick = () => switchBriefTab(target + 1);
+        }
+      }
+    }
+
+    // ---------- STAGE 2: SINGLE-PAGE BRIEFING + SKIP TIMER ----------
+    function unlockBriefingReady(customMsg) {
+      clearInterval(briefTimer);
+      briefUnlocked = true;
       const btn = document.getElementById("btnStartExam");
       const msg = document.getElementById("gateMsg");
       const fill = document.getElementById("gateFill");
+      const skipBtn = document.getElementById("btnSkipBrief");
+
+      if (fill) { fill.style.transition = "width 0.25s ease"; fill.style.width = "100%"; }
+      if (skipBtn) skipBtn.classList.add("hidden");
+      btn.disabled = false;
+      btn.classList.add("is-ready");
+      btn.textContent = "Start Assessment Now →";
+      msg.textContent = customMsg || "✅ Ready! Click Start Assessment to begin your 10-minute timer.";
+      msg.classList.add("is-ready");
+    }
+
+    function skipBriefingTimer() {
+      unlockBriefingReady("⚡ Timer skipped — click Start Assessment whenever ready!");
+      showToast("Briefing timer skipped!");
+    }
+
+    function goToBriefing() {
+      if (!selectedEmp) return;
+      setActiveStage(2);
+
+      const btn = document.getElementById("btnStartExam");
+      const msg = document.getElementById("gateMsg");
+      const fill = document.getElementById("gateFill");
+      const skipBtn = document.getElementById("btnSkipBrief");
       clearInterval(briefTimer);
 
-      const showReadyState = () => {
-        btn.disabled = false;
-        btn.classList.add("is-ready");
-        btn.textContent = "Start Assessment Now →";
-        msg.classList.add("is-fading");
-        setTimeout(() => {
-          msg.textContent = "✅ Ready! Click Start Assessment to begin your 10-minute timer.";
-          msg.classList.add("is-ready");
-          msg.classList.remove("is-fading");
-        }, 200);
-      };
-
       if (briefUnlocked) {
-        if (fill) { fill.style.transition = "none"; fill.style.width = "100%"; }
-        btn.disabled = false;
-        btn.classList.add("is-ready");
-        btn.textContent = "Start Assessment Now →";
-        msg.textContent = "✅ Compliance briefing reviewed — click Start whenever ready.";
-        msg.classList.remove("is-fading");
-        msg.classList.add("is-ready");
+        unlockBriefingReady("✅ Compliance briefing reviewed — click Start whenever ready.");
         return;
       }
 
       let left = BRIEF_WAIT_SEC;
+      if (skipBtn) skipBtn.classList.remove("hidden");
       btn.disabled = true;
       btn.classList.remove("is-ready");
-      btn.textContent = `Start Exam (${left}s)`;
-      msg.classList.remove("is-ready", "is-fading");
-      msg.textContent = `Reading check active — ${left}s remaining to unlock exam`;
+      btn.textContent = `Start Assessment (${left}s)`;
+      msg.classList.remove("is-ready");
+      msg.textContent = `Reading check active — ${left}s remaining`;
 
       if (fill) {
         fill.style.transition = "none";
         fill.style.width = "0%";
-        void fill.offsetWidth; // Force clean reflow before smooth fill
-        fill.style.transition = "width 1s linear, background-color 0.4s ease";
+        void fill.offsetWidth;
+        fill.style.transition = "width 1s linear";
       }
 
       briefTimer = setInterval(() => {
@@ -2641,12 +3059,10 @@
         const pct = Math.min(100, ((BRIEF_WAIT_SEC - left) / BRIEF_WAIT_SEC) * 100);
         if (fill) fill.style.width = pct + "%";
         if (left <= 0) {
-          clearInterval(briefTimer);
-          briefUnlocked = true;
-          setTimeout(showReadyState, 250);
+          unlockBriefingReady("✅ Ready! Click Start Assessment to begin your 10-minute timer.");
         } else {
-          btn.textContent = `Start Exam (${left}s)`;
-          msg.textContent = `Reading check active — ${left}s remaining to unlock exam`;
+          btn.textContent = `Start Assessment (${left}s)`;
+          msg.textContent = `Reading check active — ${left}s remaining`;
         }
       }, 1000);
     }
@@ -3138,7 +3554,17 @@
     // ---------- EVENT BINDINGS ----------
     document.getElementById("btnRetryDb").onclick = loadDatabase;
     document.getElementById("empSearch").addEventListener("focus", e => renderDropdown(e.target.value));
-    document.getElementById("empSearch").addEventListener("input", e => renderDropdown(e.target.value));
+    document.getElementById("empSearch").addEventListener("input", e => {
+      if (selectedEmp && e.target.value !== selectedEmp.name) {
+        selectedEmp = null;
+        document.getElementById("candidateCard").classList.remove("show", "is-passed", "is-maxed");
+        document.getElementById("ccPassedExtra").style.display = "none";
+        document.getElementById("btnStartBrief").disabled = true;
+        document.getElementById("btnStartBrief").textContent = "Continue to Compliance Briefing →";
+      }
+      syncClearBtn();
+      renderDropdown(e.target.value);
+    });
     document.getElementById("empSearch").addEventListener("keydown", e => {
       const items = document.querySelectorAll("#empDropdown .dd-item");
       if (!items.length) return;
