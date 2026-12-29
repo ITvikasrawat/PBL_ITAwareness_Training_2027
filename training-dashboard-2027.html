@@ -34,30 +34,51 @@
     html { min-height: 100%; background: var(--bg); }
     body { min-height: 100vh; background: var(--bg); color: var(--text); display: flex; flex-direction: column; }
 
-    /* TOP BAR */
+    /* TOP BAR — MODERN EXECUTIVE DASHBOARD HEADER */
     .topbar {
       position: sticky; top: 0; z-index: 100;
-      background: #fff; border-bottom: 2px solid var(--navy-2);
-      box-shadow: 0 4px 14px rgba(15, 37, 87, 0.08);
-      padding: 11px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      box-shadow: 0 6px 24px -10px rgba(15, 37, 87, 0.16);
+      padding: 11px 22px 13px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .topbar::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: linear-gradient(90deg, #0f2557 0%, #1e3a8a 40%, #2563eb 72%, #059669 100%);
+      pointer-events: none;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { height: 34px; width: auto; }
+    .brand img { height: 35px; width: auto; }
+    .brand-divider { width: 1.5px; height: 30px; background: linear-gradient(180deg, transparent, #cbd5e1, transparent); }
     .brand-fb {
-      width: 36px; height: 36px; border-radius: 9px; background: var(--navy-2); color: #fff;
-      font-weight: 900; font-size: 13px; display: none; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, var(--navy-2), var(--royal));
+      color: #fff; font-weight: 900; font-size: 13px; display: none; align-items: center; justify-content: center;
     }
-    .brand > div strong { display: block; font-size: 15.5px; color: var(--navy); font-weight: 900; line-height: 1.15; }
-    .brand > div span { display: block; font-size: 11px; color: var(--royal); font-weight: 700; }
+    .brand-title-row { display: flex; align-items: center; gap: 8px; }
+    .brand > div strong { font-size: 15.5px; color: var(--navy); font-weight: 900; line-height: 1.15; letter-spacing: -0.2px; }
+    .brand-pill {
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 99px;
+      background: var(--royal-soft); border: 1px solid var(--royal-bdr); color: var(--navy-2);
+    }
+    .brand > div > span { display: block; font-size: 11px; color: var(--soft); font-weight: 700; margin-top: 2px; }
 
     .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .status-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px;
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px;
       font-size: 11.5px; font-weight: 800; background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted);
     }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
-    .status-pill.ok { background: var(--ok-soft); border-color: var(--ok-bdr); color: var(--ok); }
+    .status-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .status-pill.ok { background: var(--ok-soft); border-color: var(--ok-bdr); color: #065f46; }
     .status-pill.ok .status-dot { background: var(--ok); }
+    .status-pill.ok .status-dot::after {
+      content: ""; position: absolute; inset: -3px; border-radius: 50%;
+      border: 2px solid var(--ok); opacity: 0.7;
+      animation: livePing 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes livePing {
+      0%   { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
     .status-pill.err { background: var(--bad-soft); border-color: var(--bad-bdr); color: var(--bad); }
     .status-pill.err .status-dot { background: var(--bad); }
 
@@ -196,17 +217,205 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .foot { text-align: center; font-size: 11px; color: var(--soft); font-weight: 600; padding: 10px 16px 16px; }
+    .foot {
+      position: relative; background: linear-gradient(90deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
+      border-top: 1px solid var(--border); padding: 10px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 11px; color: var(--muted); font-weight: 700;
+    }
+    .foot::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #2563eb 30%, #059669 70%, transparent 100%);
+      opacity: 0.5;
+    }
+    .foot-grp { display: inline-flex; align-items: center; gap: 7px; }
+    .foot-iso {
+      background: var(--royal-soft); border: 1px solid var(--royal-bdr); color: var(--navy-2);
+      font-size: 9.5px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
+    }
+    .foot-tag {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+    }
 
     @media (max-width: 1360px) {
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .mod-grid { grid-template-columns: repeat(2, 1fr); }
       .shell { padding: 12px 14px 20px; }
     }
-    @media (max-width: 900px) {
-      .branch-grid, .kpi-grid, .mod-grid { grid-template-columns: 1fr; }
-      .wq-row { grid-template-columns: 1fr; gap: 6px; }
+    /* ================================================================
+       1) FULL HD (1920x1080 @ 100% ZOOM) — BOLD "125% FEEL" & FULL WIDTH!
+          Does NOT affect 961px–1439px desktops (incl. 1280x1024).
+    ================================================================ */
+    @media (min-width: 1440px) {
+      .shell { max-width: none; padding: 20px 26px 28px; gap: 18px; }
+
+      .topbar { padding: 13px 26px 15px; gap: 16px; }
+      .brand img { height: 40px; }
+      .brand > div strong { font-size: 18px; }
+      .brand-pill { font-size: 10.5px; padding: 3px 9px; }
+      .brand > div > span { font-size: 12.2px; }
+      .status-pill { font-size: 12.5px; padding: 7px 14px; }
+      .btn { font-size: 13.5px; padding: 8px 15px; }
+      .btn-sm { font-size: 12.5px; padding: 6px 12px; }
+
+      .kpi-grid { gap: 15px; }
+      .kpi { padding: 18px 20px; border-radius: 14px; }
+      .kpi span { font-size: 12.5px; letter-spacing: 0.7px; }
+      .kpi strong { font-size: 36px; margin: 6px 0 3px; }
+      .kpi small { font-size: 12.5px; }
+
+      .branch-grid { gap: 18px; }
+      .branch-card { padding: 20px 24px; }
+      .br-title { font-size: 19px; }
+      .br-pct { font-size: 30px; }
+      .bar-track { height: 13px; margin-bottom: 12px; }
+      .br-stats { font-size: 13.8px; gap: 18px; }
+
+      .toolbar { padding: 14px 20px; gap: 14px; }
+      .tab-btn { font-size: 14px; padding: 9px 16px; }
+      .tab-count { font-size: 12px; padding: 2px 7px; }
+      .ctrl { font-size: 14px; padding: 9px 13px; }
+      .ctrl.search { min-width: 260px; }
+
+      .tab-panel { padding: 20px 22px; }
+      .panel-head h2 { font-size: 19px; }
+      .panel-head p { font-size: 13.5px; }
+
+      table { font-size: 14.2px; }
+      thead th { font-size: 12px; padding: 12px 14px; }
+      tbody td { padding: 11px 14px; }
+      .mono { font-size: 13px; }
+      .pill { font-size: 11.8px; padding: 4px 10px; }
+
+      .mod-grid { gap: 15px; margin-bottom: 18px; }
+      .mod-card { padding: 16px 18px; }
+      .mod-card strong { font-size: 15px; }
+      .mod-big { font-size: 32px; }
+      .wq-row { grid-template-columns: 64px 1fr 220px 140px; gap: 16px; padding: 12px 16px; }
+      .wq-id { font-size: 13px; padding: 5px 9px; }
+      .wq-q { font-size: 14px; }
+      .wq-q small { font-size: 12px; }
+      .wq-stat { font-size: 13.5px; }
+
+      .foot { font-size: 12.2px; padding: 12px 26px; }
+      .foot-iso, .foot-tag { font-size: 10.5px; }
+    }
+
+    /* ================================================================
+       2) TABLET & MOBILE (<= 960px) — DESKTOP 100% UNTOUCHED!
+    ================================================================ */
+    @media (max-width: 960px) {
+      html, body { overflow-x: hidden; }
+      .shell { padding: 12px 12px 20px; gap: 12px; }
+
+      .topbar { padding: 10px 14px 12px; gap: 10px; }
+      .brand-divider { display: none; }
+      .branch-grid { grid-template-columns: 1fr; gap: 11px; }
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .mod-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+      /* Lock card & toolbar strictly inside phone screen width */
+      .shell, .card, .toolbar { min-width: 0; max-width: 100%; }
+      .toolbar { padding: 11px 12px; flex-direction: column; align-items: stretch; gap: 10px; overflow: hidden; }
+
+      /* Clean scrollable tabs clipped neatly inside card */
+      .tabs {
+        width: 100%; max-width: 100%; min-width: 0;
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      .tabs::-webkit-scrollbar { height: 3px; }
+      .tabs::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+      .tab-btn { flex-shrink: 0; white-space: nowrap; font-size: 12px; padding: 7px 12px; }
+
+      /* minmax(0, 1fr) + width: 100% stops selects from ever overflowing card! */
+      .filters {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px; width: 100%; min-width: 0;
+      }
+      .ctrl { width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+      .ctrl.search { grid-column: 1 / -1; min-width: 0; width: 100%; }
+
+      .tab-panel { padding: 13px 12px; }
+      .panel-head { flex-direction: column; align-items: stretch; gap: 8px; }
+      .tbl-wrap { -webkit-overflow-scrolling: touch; }
+      .tbl-wrap table { min-width: 720px; }
+
+      .wq-row { grid-template-columns: 1fr; gap: 7px; padding: 11px 12px; }
+      .wq-id { width: fit-content; }
       .wq-stat { text-align: left; }
+
+      .foot { justify-content: center; text-align: center; padding: 10px 14px; }
+    }
+
+    /* ================================================================
+       3) MOBILE PHONES (<= 600px) — CLEAN APP-LIKE LAYOUT
+    ================================================================ */
+    @media (max-width: 600px) {
+      .topbar { padding: 9px 11px 11px; flex-direction: column; align-items: stretch; gap: 8px; }
+      .brand { gap: 9px; }
+      .brand img { height: 28px; }
+      .brand > div strong { font-size: 14px; }
+      .brand-pill { font-size: 8.8px; padding: 2px 6px; }
+      .brand > div > span { display: none; }
+
+      .top-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; }
+      .top-actions .status-pill { grid-column: 1 / -1; justify-content: center; padding: 5px 10px; font-size: 11px; }
+      .top-actions .btn { justify-content: center; padding: 7px 8px; font-size: 11.5px; }
+
+      /* Clean 2x3 KPI Grid instead of 6 tall stacked blocks */
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .kpi { padding: 11px 12px; border-radius: 11px; }
+      .kpi span { font-size: 9.8px; letter-spacing: 0.4px; }
+      .kpi strong { font-size: 24px; margin: 3px 0 1px; }
+      .kpi small { font-size: 10.2px; }
+
+      .branch-card { padding: 13px 14px; }
+      .br-title { font-size: 14.5px; }
+      .br-pct { font-size: 21px; }
+      .bar-track { height: 9px; margin-bottom: 8px; }
+      .br-stats { font-size: 11.2px; gap: 6px 12px; }
+
+      /* Clean 2x2 tab grid on phones — ZERO cut-off tabs! */
+      .tabs {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px; overflow: visible; padding-bottom: 0;
+      }
+      .tab-btn {
+        width: 100%; min-width: 0; flex-shrink: 1; white-space: normal;
+        display: flex; align-items: center; justify-content: center; gap: 4px;
+        text-align: center; font-size: 11px; line-height: 1.2; padding: 8px 6px;
+      }
+      .tab-count { margin-left: 2px; font-size: 10px; padding: 1px 5px; flex-shrink: 0; }
+
+      /* Zero-overflow filter controls strictly inside card */
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; }
+      #fStatus { grid-column: 1 / -1; }
+      .ctrl { width: 100%; min-width: 0; max-width: 100%; font-size: 13.5px; padding: 9px 10px; }
+      .ctrl.search, .auth-input { font-size: 16px; } /* prevents iOS auto-zoom on text inputs */
+
+      .panel-head h2 { font-size: 15px; }
+      .panel-head p { font-size: 11.5px; }
+      .panel-head .btn { flex: 1; justify-content: center; }
+
+      table { font-size: 12px; }
+      thead th { font-size: 10px; padding: 8px 9px; }
+      tbody td { padding: 8px 9px; }
+
+      .mod-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .mod-card { padding: 11px 11px; }
+      .mod-card strong { font-size: 11.5px; }
+      .mod-big { font-size: 22px; }
+
+      .auth-card { padding: 24px 18px; border-radius: 15px; }
+      .auth-card h2 { font-size: 18px; }
+
+      .err-box { flex-direction: column; align-items: stretch; font-size: 12px; }
+      .toast { max-width: calc(100vw - 24px); white-space: normal; text-align: center; font-size: 12px; padding: 9px 14px; }
+
+      .foot .foot-grp:nth-child(2),
+      .foot .foot-grp:nth-child(3) { display: none; }
     }
     /* ADMIN AUTH LOCK OVERLAY */
     .auth-overlay {
@@ -247,7 +456,133 @@
     .auth-submit { width: 100%; justify-content: center; padding: 12px 16px; font-size: 13.5px; }
     .auth-foot { margin-top: 14px; font-size: 11px; color: var(--soft); font-weight: 600; }
 
-    @media print {
+
+/* Desktop keeps exact original inline pipe text; mobile turns these into colored chips */
+    .mob-score-line { white-space: nowrap; }
+    .mod-chips { display: inline; }
+    .mod-chip { display: inline; }
+    .mod-chip + .mod-chip::before { content: " | "; }
+
+    /* ================================================================
+       MOBILE NATIVE CARD VIEW FOR ALL TABLES (<= 680px)
+       Desktop tables (> 680px) remain 100% UNTOUCHED!
+    ================================================================ */
+    /* ================================================================
+       MOBILE NATIVE CARD VIEW (<= 680px) — ALIGNED & GRAPHICAL!
+       Desktop tables (> 680px) remain 100% UNTOUCHED.
+    ================================================================ */
+    @media (max-width: 680px) {
+      .tbl-wrap { border: none; background: transparent; overflow: visible; }
+      .tbl-wrap table { min-width: 0 !important; width: 100%; display: block; border-collapse: separate; }
+      .tbl-wrap thead { display: none; }
+      .tbl-wrap tbody { display: flex; flex-direction: column; gap: 11px; }
+
+      .tbl-wrap tbody tr {
+        --card-ac: var(--navy-2);
+        display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 9px 10px; align-items: start; overflow: hidden;
+        background: #fff; border: 1px solid #d5deea;
+        box-shadow: inset 4.5px 0 0 var(--card-ac), 0 8px 20px -14px rgba(15, 37, 87, 0.28);
+        border-radius: 13px; padding: 13px 14px 13px 17px;
+      }
+      .tbl-wrap tbody tr:hover { background: #fff; }
+      .tbl-wrap tbody tr:has(.pill.ddn)   { --card-ac: var(--ok); }
+      .tbl-wrap tbody tr:has(.pill.pass)  { --card-ac: var(--ok); }
+      .tbl-wrap tbody tr:has(.pill.retry) { --card-ac: var(--warn); }
+      .tbl-wrap tbody tr:has(.pill.fail)  { --card-ac: var(--bad); }
+
+      /* Default half-width field (3 of 6 cols = exact 50%) */
+      .tbl-wrap tbody td {
+        grid-column: span 3;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+        padding: 0; border: none; font-size: 12.6px; line-height: 1.3;
+        color: var(--text); min-width: 0; word-break: break-word;
+      }
+      .tbl-wrap tbody td::before {
+        content: attr(data-label);
+        font-size: 9px; font-weight: 800; color: #94a3b8;
+        text-transform: uppercase; letter-spacing: 0.55px; line-height: 1.1;
+      }
+
+      /* Fix pill stretching — always crisp compact pill! */
+      .tbl-wrap tbody td .pill {
+        width: fit-content !important; align-self: flex-start;
+        padding: 3px 9px; font-size: 10.5px; line-height: 1.2;
+      }
+
+      /* Top Header Row: Employee Name (left) + Status/Branch Pill (right) */
+      .tbl-wrap tbody td.mob-title {
+        grid-column: span 4; order: -3;
+        font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.2;
+        padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1;
+        align-self: stretch; justify-content: center;
+      }
+      .tbl-wrap tbody td.mob-title::before { display: none; }
+
+      .tbl-wrap tbody td.mob-status {
+        grid-column: span 2; order: -2;
+        align-items: flex-end; justify-content: center;
+        padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1;
+        align-self: stretch;
+      }
+      .tbl-wrap tbody td.mob-status::before { display: none; }
+      .tbl-wrap tbody td.mob-status .pill { align-self: flex-end; }
+
+      /* Clean soft highlight box for Score */
+      .tbl-wrap tbody td.mob-score {
+        background: #f8fafc; border: 1px solid #e2e8f0;
+        border-radius: 8px; padding: 6px 9px;
+      }
+      .mob-score-line { white-space: nowrap; font-size: 13px; }
+      .mob-score-line strong { font-size: 13.5px; color: var(--navy); }
+
+      /* Subtle full-width boxes (Modules, Cert ID, Record ID) */
+      .tbl-wrap tbody td.mob-full { grid-column: 1 / -1; }
+      .tbl-wrap tbody td.mob-cert {
+        grid-column: 1 / -1;
+        background: #f8fafc; border: 1px dashed #cbd5e1;
+        border-radius: 8px; padding: 7px 10px;
+      }
+      .tbl-wrap tbody td.mob-cert .mono-val {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 11.5px; font-weight: 800; color: var(--navy);
+        word-break: break-all;
+      }
+
+      /* Colored Module Chips (IT=Blue, Phish=Purple, DLP=Green, POSH=Red) */
+      .mod-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; width: 100%; }
+      .mod-chip {
+        display: inline-flex; align-items: center;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 10.5px; font-weight: 800; padding: 3px 8px;
+        border-radius: 6px; border: 1px solid #bfdbfe;
+        background: #eff6ff; color: #1e3a8a;
+      }
+      .mod-chip + .mod-chip::before { content: none; }
+      .mod-chip.phish { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
+      .mod-chip.dlp   { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+      .mod-chip.posh  { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+      /* Muted secondary metadata row */
+      .tbl-wrap tbody td.mob-muted { font-size: 11.2px; color: var(--muted); }
+
+      /* Full-width sleek Paper Button (no redundant label above!) */
+      .tbl-wrap tbody td.mob-action { grid-column: 1 / -1; margin-top: 2px; }
+      .tbl-wrap tbody td.mob-action::before { display: none; }
+      .tbl-wrap tbody td.mob-action .btn-sm {
+        width: 100%; justify-content: center; padding: 9px 12px; font-size: 12.5px;
+        background: var(--royal-soft); border: 1.5px solid var(--royal-bdr); color: var(--navy-2);
+        border-radius: 9px;
+      }
+
+      .tbl-wrap tbody td.mob-hide { display: none; }
+      .tbl-wrap tbody td.empty {
+        grid-column: 1 / -1; display: block; text-align: center; padding: 22px 10px;
+      }
+      .tbl-wrap tbody td.empty::before { display: none; }
+    }
+	
+	@media print {
       .topbar .top-actions, .toolbar .filters, .no-print, .toast, .auth-overlay { display: none !important; }
       .topbar { position: static; box-shadow: none; }
       body { background: #fff; }
@@ -276,8 +611,12 @@
     <div class="brand">
       <img src="pbl-logo.png" alt="PBL Logo" onerror="this.style.display='none';document.getElementById('brandFb').style.display='inline-flex';">
       <span id="brandFb" class="brand-fb">PBL</span>
+      <span class="brand-divider"></span>
       <div>
-        <strong>Compliance Awareness &amp; Assessment &bull; JAN-2027</strong>
+        <div class="brand-title-row">
+          <strong>Compliance Awareness &amp; Assessment</strong>
+          <span class="brand-pill">JAN-2027</span>
+        </div>
         <span>Pan Business Lists Pvt. Ltd. &bull; ISO/IEC 27001:2022 (Annex A.6.3 &bull; Euroglobal Certifications UK)</span>
       </div>
     </div>
@@ -287,7 +626,10 @@
       <button type="button" class="btn btn-primary" onclick="loadDashboard()">↻ Refresh</button>
       <a class="btn" href="index.html" target="_blank">🎓 Exam Portal</a>
       <button type="button" class="btn" onclick="window.print()">🖨 Print</button>
-      <button type="button" class="btn" onclick="lockDashboard()">🔒 Lock</button>
+      <button type="button" class="btn" onclick="lockDashboard()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        Lock
+      </button>
     </div>
   </header>
 
@@ -447,7 +789,19 @@
 
   <div id="toast" class="toast"></div>
   <footer class="foot">
-    &copy; 2027 Pan Business Lists Pvt. Ltd. &bull; ISO/IEC 27001:2022 Certified by Euroglobal Certifications (UK) Limited &bull; Live Data via PBL Master Script v31.1
+    <div class="foot-grp">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      <span>&copy; 2027 <strong>Pan Business Lists Pvt. Ltd.</strong></span>
+    </div>
+    <div class="foot-grp">
+      <span class="foot-iso">ISO/IEC 27001:2022</span>
+      <span>Euroglobal Certifications (UK) Limited</span>
+    </div>
+    <div class="foot-grp">
+      <span class="foot-tag">Annex A.6.3</span>
+      <span class="foot-tag">EU GDPR</span>
+      <span class="foot-tag">POSH</span>
+    </div>
   </footer>
   
   <script>
@@ -810,7 +1164,21 @@
       });
     }
 
-    function renderPendingTable(f) {
+    function renderModChips(catScores) {
+      const raw = String(catScores || "").trim();
+      if (!raw || raw === "-") return "-";
+      const items = raw.split("|").map(s => s.trim()).filter(Boolean);
+      return `<span class="mod-chips">` + items.map(txt => {
+        const low = txt.toLowerCase();
+        let cls = "";
+        if (low.startsWith("phish")) cls = " phish";
+        else if (low.startsWith("dlp")) cls = " dlp";
+        else if (low.startsWith("posh")) cls = " posh";
+        return `<span class="mod-chip${cls}">${esc(txt)}</span>`;
+      }).join("") + `</span>`;
+    }
+	
+	function renderPendingTable(f) {
       const list = getFilteredPending(f);
       document.getElementById("cntPending").textContent = list.length;
       const tb = document.getElementById("tbPending");
@@ -824,15 +1192,15 @@
         if (e.state === "RETRY") stHtml = `<span class="pill retry">RETRYING</span>`;
         if (e.state === "MAXED") stHtml = `<span class="pill fail">MAXED (${e.attempts}/${maxAttempts})</span>`;
         return `<tr>
-          <td>${i + 1}</td>
-          <td><span class="pill ${bCls}">${esc(e.location)}</span></td>
-          <td><strong>${esc(e.fullName)}</strong></td>
-          <td class="mono">${esc(e.pfCode)}</td>
-          <td>${esc(e.department)}</td>
-          <td>${e.hasEmail ? "✅ Yes" : "⚠️ Missing"}</td>
-          <td>${e.attempts} / ${maxAttempts}</td>
-          <td>${stHtml}</td>
-          <td class="mono">${e.latest ? esc(e.latest.score) + " (" + esc(e.latest.percentage) + ")" : "-"}</td>
+          <td class="mob-hide" data-label="#">${i + 1}</td>
+          <td data-label="Branch"><span class="pill ${bCls}">${esc(e.location)}</span></td>
+          <td class="mob-title" data-label="Employee"><strong>${esc(e.fullName)}</strong></td>
+          <td class="mono" data-label="PF Code">${esc(e.pfCode)}</td>
+          <td data-label="Department">${esc(e.department)}</td>
+          <td data-label="Email">${e.hasEmail ? "✅ Yes" : "⚠️ Missing"}</td>
+          <td data-label="Attempts">${e.attempts} / ${maxAttempts}</td>
+          <td class="mob-status" data-label="Status">${stHtml}</td>
+          <td class="mono mob-score" data-label="Last Score"><span class="mob-score-line">${e.latest ? esc(e.latest.score) + " (" + esc(e.latest.percentage) + ")" : "-"}</span></td>
         </tr>`;
       }).join("");
     }
@@ -850,19 +1218,19 @@
         const bCls = r.location === "Dehradun" ? "ddn" : "noida";
         const swStyle = r.tabSwitches > 0 ? "color:var(--warn);font-weight:900;" : "color:var(--soft);";
         return `<tr>
-          <td class="mono">${esc(r.recordId)}</td>
-          <td class="mono" style="white-space:nowrap;">${esc(r.timestamp)}</td>
-          <td><span class="pill ${bCls}">${esc(r.location)}</span></td>
-          <td><strong>${esc(r.employeeName)}</strong></td>
-          <td class="mono">${esc(r.pfCode)}</td>
-          <td>#${r.attemptNo}</td>
-          <td class="mono">${esc(r.timeTaken)}</td>
-          <td class="mono"><strong>${esc(r.score)}</strong> (${esc(r.percentage)})</td>
-          <td><span class="pill ${isPass ? "pass" : "fail"}">${esc(r.status)}</span></td>
-          <td class="mono" style="white-space:nowrap;">${esc(r.categoryScores)}</td>
-          <td style="${swStyle}">${r.tabSwitches}</td>
-          <td class="mono">${esc(r.certificateId)}</td>
-          <td><a class="btn btn-sm" href="${esc(r.viewPaperUrl)}" target="_blank">🔍 Paper</a></td>
+          <td class="mono mob-muted" data-label="Record ID">${esc(r.recordId)}</td>
+          <td class="mono mob-muted" data-label="Timestamp" style="white-space:nowrap;">${esc(r.timestamp)}</td>
+          <td data-label="Branch"><span class="pill ${bCls}">${esc(r.location)}</span></td>
+          <td class="mob-title" data-label="Employee"><strong>${esc(r.employeeName)}</strong></td>
+          <td class="mono" data-label="PF Code">${esc(r.pfCode)}</td>
+          <td data-label="Attempt">#${r.attemptNo}</td>
+          <td class="mono" data-label="Time Taken">${esc(r.timeTaken)}</td>
+          <td class="mono mob-score" data-label="Score"><span class="mob-score-line"><strong>${esc(r.score)}</strong> (${esc(r.percentage)})</span></td>
+          <td class="mob-status" data-label="Status"><span class="pill ${isPass ? "pass" : "fail"}">${esc(r.status)}</span></td>
+          <td class="mob-full" data-label="Modules">${renderModChips(r.categoryScores)}</td>
+          <td data-label="Tab Switches" style="${swStyle}">${r.tabSwitches}</td>
+          <td class="mono mob-cert" data-label="Certificate ID"><span class="mono-val">${esc(r.certificateId)}</span></td>
+          <td class="mob-action" data-label="Audit Paper"><a class="btn btn-sm" href="${esc(r.viewPaperUrl)}" target="_blank">🔍 View Audit Paper</a></td>
         </tr>`;
       }).join("");
     }
@@ -943,16 +1311,16 @@
         const r = e.passRec;
         const bCls = e.location === "Dehradun" ? "ddn" : "noida";
         return `<tr>
-          <td>${i + 1}</td>
-          <td><span class="pill ${bCls}">${esc(e.location)}</span></td>
-          <td><strong>${esc(e.fullName)}</strong></td>
-          <td class="mono">${esc(e.pfCode)}</td>
-          <td>${esc(e.department)}</td>
-          <td class="mono" style="white-space:nowrap;">${esc(r.timestamp)}</td>
-          <td>#${r.attemptNo}</td>
-          <td class="mono"><strong>${esc(r.score)}</strong> (${esc(r.percentage)})</td>
-          <td class="mono">${esc(r.certificateId)}</td>
-          <td><a class="btn btn-sm" href="${esc(r.viewPaperUrl)}" target="_blank">🔍 Paper</a></td>
+          <td class="mob-hide" data-label="#">${i + 1}</td>
+          <td class="mob-status" data-label="Branch"><span class="pill ${bCls}">${esc(e.location)}</span></td>
+          <td class="mob-title" data-label="Employee"><strong>${esc(e.fullName)}</strong></td>
+          <td class="mono" data-label="PF Code">${esc(e.pfCode)}</td>
+          <td data-label="Department">${esc(e.department)}</td>
+          <td class="mono mob-muted" data-label="Passed On" style="white-space:nowrap;">${esc(r.timestamp)}</td>
+          <td data-label="Attempt">#${r.attemptNo}</td>
+          <td class="mono mob-score" data-label="Score"><span class="mob-score-line"><strong>${esc(r.score)}</strong> (${esc(r.percentage)})</span></td>
+          <td class="mono mob-cert" data-label="Certificate ID"><span class="mono-val">${esc(r.certificateId)}</span></td>
+          <td class="mob-action" data-label="Audit Paper"><a class="btn btn-sm" href="${esc(r.viewPaperUrl)}" target="_blank">🔍 View Audit Paper</a></td>
         </tr>`;
       }).join("");
     }
