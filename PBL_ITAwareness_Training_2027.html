@@ -49,32 +49,34 @@
       position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
       background: #fff; border-bottom: 2px solid var(--branch-primary);
       box-shadow: 0 4px 16px rgba(15, 37, 87, 0.08); z-index: 1000;
-      display: flex; align-items: center; justify-content: space-between; padding: 0 22px; gap: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 18px; gap: 12px; overflow: hidden;
     }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 240px; }
-    .brand img { height: 36px; width: auto; object-fit: contain; }
+    .brand { display: flex; align-items: center; gap: 10px; flex: 0 1 auto; min-width: 0; }
+    .brand img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; }
     .brand-fallback {
       width: 38px; height: 38px; border-radius: 9px; background: var(--branch-primary); color: #fff;
-      font-weight: 900; font-size: 13px; display: none; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; display: none; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-text strong { display: block; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.1; }
-    .brand-text span { display: block; font-size: 11px; font-weight: 700; color: var(--branch-secondary); }
-    .stepper { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: center; }
+    .brand-text { min-width: 0; }
+    .brand-text strong { display: block; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.1; white-space: nowrap; }
+    .brand-text span { display: block; font-size: 11px; font-weight: 700; color: var(--branch-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stepper { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; justify-content: center; min-width: 0; }
     .step-pill {
-      display: flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px;
+      display: flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px;
       font-size: 12px; font-weight: 700; color: var(--text-light); background: var(--surface-alt);
       border: 1px solid var(--border); white-space: nowrap; transition: all 0.25s ease;
     }
     .step-pill .s-num {
       width: 19px; height: 19px; border-radius: 50%; background: #cbd5e1; color: #fff;
-      font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800;
+      font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;
     }
     .step-pill.active { background: var(--branch-soft); border-color: var(--branch-secondary); color: var(--branch-primary); }
     .step-pill.active .s-num { background: var(--branch-secondary); }
     .step-pill.done { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
     .step-pill.done .s-num { background: var(--ok); }
-    .step-arrow { color: #94a3b8; font-size: 12px; font-weight: 700; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; justify-content: flex-end; min-width: 240px; }
+    .step-arrow { color: #94a3b8; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; flex: 0 0 auto; white-space: nowrap; }
     .db-badge {
       display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
       padding: 5px 10px; border-radius: 99px; background: var(--surface-alt);
@@ -188,164 +190,559 @@
     .rules-mini { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 18px; font-size: 12px; color: var(--text-muted); line-height: 1.55; }
     .rules-mini strong { color: var(--navy); }
 
-    /* STAGE 2: EXECUTIVE FULL-VIEWPORT BRIEFING */
+    /* STAGE 2: EXECUTIVE BRIEFING — FIXED ORBS, ZERO CLIPPING (1080p Browser, F11 & 1280x1024) */
     #stage2.active {
-      display: flex; flex-direction: column; gap: 12px;
-      height: calc(100vh - var(--topbar-h) - 56px); min-height: 0; overflow: hidden;
+      display: flex; flex-direction: column; gap: 10px;
+      height: calc(100vh - var(--topbar-h) - 52px); min-height: 0; overflow: hidden;
     }
-    .brief-banner {
-      background: linear-gradient(125deg, #0f2557 0%, var(--branch-primary) 65%, #1e40af 100%);
-      color: #fff; border-radius: 14px; padding: 16px 24px;
-      display: flex; justify-content: space-between; align-items: center; gap: 18px;
-      box-shadow: 0 10px 24px -10px rgba(15, 37, 87, 0.35);
-      flex-wrap: wrap;
-    }
-    .brief-banner h2 { font-size: 21px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.2; }
-    .brief-banner p { font-size: 13px; color: rgba(255,255,255,0.82); margin-top: 3px; font-weight: 500; }
-    .cia-pills { display: grid; grid-template-columns: repeat(3, minmax(175px, 230px)); gap: 10px; }
-    .cia-pill {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 10px; padding: 9px 12px; backdrop-filter: blur(6px);
-    }
-    .cia-pill strong { display: block; font-size: 11px; font-weight: 800; color: #fde68a; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px; }
-    .cia-pill span { display: block; font-size: 11.5px; color: rgba(255,255,255,0.9); line-height: 1.3; font-weight: 500; }
 
+    /* Banner */
+    .brief-banner {
+      position: relative; overflow: hidden; flex-shrink: 0;
+      background: linear-gradient(122deg, #0b1f4b 0%, var(--branch-primary) 58%, #1d4ed8 100%);
+      color: #fff; border-radius: 14px; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      box-shadow: 0 12px 26px -14px rgba(15, 37, 87, 0.42);
+    }
+    .brief-banner::before {
+      content: ""; position: absolute; right: -70px; top: -80px;
+      width: 240px; height: 240px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .brief-banner::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.07;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .banner-left { position: relative; z-index: 1; min-width: 0; }
+    .banner-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 99px; padding: 2px 9px; margin-bottom: 4px;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: #fde68a;
+    }
+    .brief-banner h2 { font-size: 20px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.15; }
+    .brief-banner p { font-size: 12px; color: rgba(255,255,255,0.88); margin-top: 2px; font-weight: 500; }
+
+    .cia-pills {
+      position: relative; z-index: 1; flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(3, minmax(168px, 210px)); gap: 8px;
+    }
+    .cia-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 10px; padding: 7px 10px; backdrop-filter: blur(6px);
+    }
+    /* HIGH SPECIFICITY — prevents text-span rules from overriding the badge! */
+    .cia-pill .cia-orb {
+      display: inline-flex !important; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      font-size: 15px; font-weight: 900; line-height: 1; color: #0f172a;
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+    }
+    .cia-pill .cia-orb.i { background: linear-gradient(135deg, #6ee7b7, #059669); color: #ffffff; }
+    .cia-pill .cia-orb.a { background: linear-gradient(135deg, #93c5fd, #2563eb); color: #ffffff; }
+    .cia-pill > div { min-width: 0; }
+    .cia-pill > div strong { display: block; font-size: 10.5px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.15; }
+    .cia-pill > div span { display: block; font-size: 10.5px; color: rgba(255,255,255,0.88); line-height: 1.2; font-weight: 500; margin-top: 1px; }
+
+    /* 2x2 Module Grid */
     .brief-grid {
       flex: 1; min-height: 0; display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 12px; align-items: stretch;
-    }
-    .b-card {
-      background: #fff; border: 1px solid #d5deea; border-radius: 14px;
-      padding: 15px 18px; box-shadow: 0 8px 24px -12px rgba(15, 37, 87, 0.14);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-      min-height: 0; overflow: hidden;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .b-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(15, 37, 87, 0.2); }
-    .b-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .b-head-left { display: flex; align-items: center; gap: 11px; }
-    .b-icon {
-      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 19px;
-      background: #eff6ff; border: 1px solid #bfdbfe;
-    }
-    .b-card.m2 .b-icon { background: #f5f3ff; border-color: #ddd6fe; }
-    .b-card.m3 .b-icon { background: #ecfdf5; border-color: #a7f3d0; }
-    .b-card.m4 .b-icon { background: #fef2f2; border-color: #fecaca; }
-    .b-title { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.2; }
-    .b-sub { font-size: 11.5px; color: var(--text-light); font-weight: 600; margin-top: 2px; }
-    .b-tag {
-      font-size: 10.5px; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
-      background: var(--surface-alt); border: 1px solid var(--border-strong); color: var(--navy); font-weight: 800;
+      gap: 10px; align-items: stretch;
     }
 
-    .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; align-items: stretch; }
-    .dd-col {
-      border-radius: 10px; padding: 13px 15px; display: flex; flex-direction: column;
-      font-size: 13.5px; line-height: 1.5;
+    .b-card {
+      --mod-c: #2563eb;
+      --mod-dark: #1e3a8a;
+      --mod-soft: #eff6ff;
+      --mod-bdr: #bfdbfe;
+      background: #fff;
+      border: 1px solid #d7e0ec; border-top: 4px solid var(--mod-c);
+      border-radius: 14px; padding: 11px 15px;
+      box-shadow: 0 8px 22px -14px rgba(15, 37, 87, 0.16);
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 8px;
+      min-height: 0; overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .dd-col.do { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; color: #14532d; }
-    .dd-col.dont { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; color: #7f1d1d; }
-    .dd-col > strong { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; opacity: 0.9; }
-    .dd-col ul { padding-left: 17px; display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 7px; }
+    .b-card.m2 { --mod-c: #7c3aed; --mod-dark: #4c1d95; --mod-soft: #f5f3ff; --mod-bdr: #ddd6fe; }
+    .b-card.m3 { --mod-c: #059669; --mod-dark: #064e3b; --mod-soft: #ecfdf5; --mod-bdr: #a7f3d0; }
+    .b-card.m4 { --mod-c: #dc2626; --mod-dark: #7f1d1d; --mod-soft: #fef2f2; --mod-bdr: #fecaca; }
+    .b-card:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -14px rgba(15, 37, 87, 0.22); }
+
+    /* Card Header */
+    .b-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-shrink: 0; }
+    .b-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .b-icon {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; color: #fff;
+      background: linear-gradient(135deg, var(--mod-c), var(--mod-dark));
+      box-shadow: 0 5px 12px -4px rgba(15, 23, 42, 0.28);
+    }
+    .b-icon svg { width: 19px; height: 19px; display: block; }
+    .b-title { font-size: 15.5px; font-weight: 900; color: var(--navy); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b-sub { font-size: 10.8px; color: var(--text-light); font-weight: 700; margin-top: 1px; }
+    .b-tag {
+      font-size: 10px; padding: 3px 9px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+      background: var(--mod-soft); border: 1px solid var(--mod-bdr); color: var(--mod-dark); font-weight: 900;
+    }
+
+    /* MODULE 1: Clean Unified Stat Tiles + Win+L Keycaps */
+    .kpi-mini-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; flex-shrink: 0; }
+    .kpi-mini {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 3px solid var(--mod-c);
+      border-radius: 8px; padding: 6px 6px; text-align: center;
+    }
+    .kpi-mini strong { display: block; font-size: 14.5px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+    .kpi-mini.warn-t { border-left-color: #d97706; background: #fffbeb; border-color: #fde68a; }
+    .kpi-mini.warn-t strong { color: #b45309; }
+    .kpi-mini.bad-t { border-left-color: #dc2626; background: #fef2f2; border-color: #fecaca; }
+    .kpi-mini.bad-t strong { color: #b91c1c; }
+    .kpi-mini span { display: block; font-size: 9.5px; font-weight: 700; color: var(--text-muted); margin-top: 2px; line-height: 1.18; }
+
+    .hotkey-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(90deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe; border-radius: 9px; padding: 5px 11px; flex-shrink: 0;
+    }
+    .hk-left { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .keycap {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, #fff 0%, #e2e8f0 100%);
+      color: #0f172a; border: 1px solid #94a3b8; border-bottom-width: 3px;
+      border-radius: 6px; padding: 2px 9px; font-size: 11.5px; font-weight: 900;
+      font-family: Consolas, "Segoe UI", monospace;
+    }
+    .hk-plus { font-size: 12px; font-weight: 900; color: var(--royal); }
+    .hk-text { font-size: 11.5px; color: var(--navy); font-weight: 700; line-height: 1.2; }
+    .hk-badge {
+      background: #059669; color: #fff; font-size: 9.8px; font-weight: 900;
+      padding: 3px 9px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* MODULE 2: Sleek Mini Email Mock + Blocked Extension Chips */
+    .phish-demo {
+      background: #fffbeb; border: 1px solid #f59e0b; border-radius: 9px;
+      overflow: hidden; font-size: 11.2px; flex-shrink: 0;
+    }
+    .phish-bar {
+      background: #1e293b; color: #fde68a; padding: 4px 10px;
+      font-weight: 800; font-size: 9.5px; letter-spacing: 0.5px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .win-dots { display: inline-flex; gap: 4px; align-items: center; margin-right: 6px; }
+    .win-dots i { width: 6.5px; height: 6.5px; border-radius: 50%; background: #ef4444; display: inline-block; }
+    .win-dots i:nth-child(2) { background: #f59e0b; }
+    .win-dots i:nth-child(3) { background: #10b981; }
+    .phish-body { padding: 5px 10px; line-height: 1.42; color: #1e293b; font-weight: 600; background: #fffdf5; }
+    .clue {
+      background: #fee2e2; color: #991b1b; font-weight: 800;
+      padding: 0 5px; border-radius: 4px; border: 1px solid #fca5a5;
+      border-bottom: 1.5px solid #dc2626; white-space: nowrap;
+    }
+
+    .ext-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px;
+      padding: 4px 10px; flex-shrink: 0; flex-wrap: wrap;
+    }
+    .ext-strip > span { font-size: 10px; font-weight: 900; color: #991b1b; text-transform: uppercase; letter-spacing: 0.4px; }
+    .ext-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .ext-pill {
+      background: #dc2626; color: #fff; font-family: Consolas, monospace;
+      font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 4px;
+    }
+
+    /* MODULE 3: Visual Storage Flow + GDPR Tags + Blocked App Chips */
+    .flow-strip {
+      display: grid; grid-template-columns: 1fr auto 1.35fr; align-items: center; gap: 8px;
+      background: #f0fdf4; border: 1px solid #86efac; border-radius: 9px;
+      padding: 6px 10px; flex-shrink: 0;
+    }
+    .flow-node {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: #fff; border: 1px solid #bbf7d0; border-radius: 7px;
+      padding: 5px 8px; font-size: 11.2px; font-weight: 800; color: #14532d;
+    }
+    .flow-node.dest { background: #059669; border-color: #047857; color: #fff; }
+    .flow-arr { font-size: 16px; font-weight: 900; color: #059669; text-align: center; }
+
+    .gdpr-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
+    .gdpr-lbl { font-size: 9.8px; font-weight: 900; color: #065f46; text-transform: uppercase; letter-spacing: 0.4px; margin-right: 2px; }
+    .gtag {
+      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+      font-size: 9.8px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+    }
+    .block-chips { display: flex; gap: 4px; flex-wrap: wrap; align-content: center; flex: 1; }
+    .bchip {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #fff; border: 1px solid #fca5a5; color: #991b1b;
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+    }
+
+    /* MODULE 4: 3-Step Horizontal Incident Flow (FIXED .s3-num!) */
+    .steps3-strip {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 6px; flex-shrink: 0;
+    }
+    .s3-box {
+      display: flex; align-items: center; gap: 8px;
+      border-radius: 9px; padding: 6px 10px; border: 1px solid transparent;
+    }
+    .s3-box.s1 { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .s3-box.s2 { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .s3-box.s3 { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    /* HIGH SPECIFICITY — guarantees crisp centered circle numbers 1, 2, 3! */
+    .s3-box .s3-num {
+      display: inline-flex !important; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      font-size: 12px; font-weight: 900; line-height: 1; color: #ffffff;
+    }
+    .s3-box.s1 .s3-num { background: #dc2626; }
+    .s3-box.s2 .s3-num { background: #d97706; }
+    .s3-box.s3 .s3-num { background: #059669; }
+    .s3-box > div { min-width: 0; }
+    .s3-box > div strong { display: block; font-size: 11px; font-weight: 900; line-height: 1.1; }
+    .s3-box > div span { display: block; font-size: 9.8px; font-weight: 600; opacity: 0.9; line-height: 1.2; margin-top: 1px; }
+    .s3-arr { font-size: 14px; font-weight: 900; color: #94a3b8; }
+
+    .duty-bar {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      background: linear-gradient(90deg, #0f2557, #1e3a8a); color: #fff;
+      border-radius: 8px; padding: 6px 12px; font-size: 11.2px; font-weight: 700; flex-shrink: 0;
+    }
+    .duty-bar strong { color: #fde68a; }
+
+    /* Compact Split DO / DON'T Lists (Guaranteed Fit — Zero Bottom Clipping) */
+    .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; min-height: 0; align-items: stretch; }
+    .dd-col {
+      border-radius: 9px; padding: 7px 11px; display: flex; flex-direction: column;
+      font-size: 11.8px; line-height: 1.32; min-height: 0;
+    }
+    .dd-col.do { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 3.5px solid #16a34a; color: #14532d; }
+    .dd-col.dont { background: #fef2f2; border: 1px solid #fecaca; border-left: 3.5px solid #dc2626; color: #7f1d1d; }
+    .dd-col > strong {
+      display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+      font-size: 9.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.55px;
+      margin-bottom: 4px; padding-bottom: 3px; border-bottom: 1px dashed rgba(0,0,0,0.1);
+    }
+    .dd-col ul { padding-left: 14px; display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 4px; }
     .dd-col li { font-weight: 500; }
     .dd-col li strong { display: inline; font-weight: 800; font-size: inherit; text-transform: none; letter-spacing: 0; }
 
-    .phish-demo {
-      background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 10px;
-      overflow: hidden; font-size: 12.5px;
-    }
-    .phish-bar {
-      background: #fef3c7; color: #92400e; padding: 5px 12px;
-      font-weight: 800; font-size: 10.5px; letter-spacing: 0.5px;
-      border-bottom: 1px solid #fde68a; display: flex; justify-content: space-between;
-    }
-    .phish-body { padding: 8px 12px; line-height: 1.52; color: #1e293b; font-weight: 500; }
-    .clue {
-      background: #fee2e2; color: #991b1b; font-weight: 800;
-      padding: 1px 5px; border-radius: 4px; border-bottom: 1.5px solid #dc2626;
-    }
-
+    /* Bottom Gate Footer Dock */
     .brief-footer {
-      background: #fff; border: 1px solid #d5deea; border-radius: 14px;
-      padding: 11px 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
-      box-shadow: 0 8px 24px -12px rgba(15, 37, 87, 0.14); flex-shrink: 0;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 13px;
+      padding: 8px 18px; display: flex; justify-content: space-between; align-items: center; gap: 18px;
+      box-shadow: 0 -2px 16px rgba(15, 37, 87, 0.06); flex-shrink: 0;
     }
-    .gate-center { flex: 1; max-width: 560px; margin: 0 auto; text-align: center; }
+    .gate-center { flex: 1; max-width: 580px; margin: 0 auto; text-align: center; }
     .gate-msg {
-      font-size: 12.5px; font-weight: 700; color: var(--navy);
-      height: 22px; line-height: 22px; margin-bottom: 6px;
+      font-size: 12px; font-weight: 800; color: var(--navy);
+      height: 19px; line-height: 19px; margin-bottom: 5px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       transition: opacity 0.22s ease, color 0.35s ease;
     }
     .gate-msg.is-fading { opacity: 0; }
     .gate-msg.is-ready { color: var(--ok); }
-    .gate-track { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .gate-track { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
     .gate-fill {
       height: 100%; width: 0%; border-radius: 99px;
-      background: linear-gradient(90deg, var(--branch-primary), var(--ok));
+      background: linear-gradient(90deg, var(--branch-primary) 0%, #3b82f6 55%, var(--ok) 100%);
       transition: width 1s linear, background-color 0.4s ease;
       will-change: width;
     }
-    #btnStartExam { min-width: 225px; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease; }
-    #btnBackToLobby { min-width: 185px; }
-    #btnStartExam.is-ready { background: var(--ok); box-shadow: 0 6px 18px rgba(5, 150, 105, 0.32); }
+    #btnStartExam { min-width: 215px; padding: 10px 18px; transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease; }
+    #btnBackToLobby { min-width: 175px; padding: 10px 16px; }
+    #btnStartExam.is-ready { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 8px 20px rgba(5, 150, 105, 0.36); }
+    #btnStartExam.is-ready:hover { transform: translateY(-1px); }
 
-    /* STAGE 3: EXAM WORKSPACE */
+    /* TRUE FULLSCREEN 1080p ONLY (activates only when BOTH wide AND tall!) */
+    @media (min-width: 1650px) and (min-height: 980px) {
+      .brief-banner { padding: 16px 26px; }
+      .brief-banner h2 { font-size: 23px; }
+      .b-card { padding: 15px 19px; gap: 11px; }
+      .b-icon { width: 42px; height: 42px; }
+      .b-title { font-size: 17px; }
+      .kpi-mini { padding: 9px 8px; }
+      .kpi-mini strong { font-size: 17px; }
+      .dd-col { font-size: 13px; line-height: 1.42; padding: 10px 13px; }
+      .dd-col ul { gap: 6px; }
+      .phish-demo { font-size: 12.2px; }
+      .phish-body { padding: 7px 12px; }
+      .flow-node { font-size: 12.2px; padding: 7px 10px; }
+      .s3-box { padding: 9px 11px; }
+      .duty-bar { font-size: 12px; padding: 8px 14px; }
+    }
+
+    /* STAGE 3: GRAPHICALLY ENHANCED EXAM WORKSPACE (1080p Browser, F11 & 1280x1024) */
     .exam-grid {
-      display: grid; grid-template-columns: 280px 1fr; gap: 16px;
-      height: calc(100vh - var(--topbar-h) - 56px); min-height: 0; align-items: stretch;
+      display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 16px;
+      height: calc(100vh - var(--topbar-h) - 52px); min-height: 0; align-items: stretch;
     }
+
+    /* LEFT CANDIDATE COCKPIT RAIL */
     .exam-rail {
-      padding: 20px 18px; height: 100%; min-height: 0;
-      display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
+      position: relative; overflow-y: auto; height: 100%; min-height: 0;
+      padding: 0; display: flex; flex-direction: column;
+      border-top: 4px solid var(--branch-primary);
     }
-    .rail-user { border-bottom: 1px dashed var(--border-strong); padding-bottom: 12px; margin-bottom: 12px; }
-    .rail-user strong { display: block; font-size: 14px; color: var(--navy); }
-    .rail-user span { display: block; font-size: 11.5px; color: var(--text-light); font-weight: 600; margin-top: 2px; }
-    .progress-wrap { margin-bottom: 13px; }
-    .progress-lbl { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
-    .progress-bar { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--branch-secondary); width: 0%; transition: width 0.25s ease; }
-    .q-matrix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+    .rail-inner {
+      padding: 16px 16px 15px; display: flex; flex-direction: column;
+      justify-content: space-between; flex: 1; gap: 12px; min-height: 0;
+    }
+    .rail-top-group { display: flex; flex-direction: column; gap: 12px; }
+
+    .rail-user-card {
+      display: flex; align-items: center; gap: 11px;
+      background: linear-gradient(135deg, var(--branch-soft) 0%, #f8fafc 100%);
+      border: 1px solid var(--branch-border); border-radius: 12px; padding: 11px 12px;
+    }
+    .rail-avatar {
+      width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 900; color: #fff; letter-spacing: 0.4px;
+      background: linear-gradient(135deg, var(--branch-primary), var(--branch-secondary));
+      box-shadow: 0 5px 12px var(--branch-glow);
+    }
+    .rail-user-info { min-width: 0; flex: 1; }
+    .rail-user-name { display: block; font-size: 13.5px; font-weight: 900; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+    .rail-user-pf { display: block; font-size: 10.8px; color: var(--text-muted); font-weight: 700; font-family: Consolas, "Segoe UI", monospace; margin-top: 2px; }
+    .rail-badges { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+    .rail-pill {
+      display: inline-flex; align-items: center; font-size: 9.8px; font-weight: 800;
+      padding: 2px 7px; border-radius: 99px; background: #fff;
+      border: 1px solid var(--branch-border); color: var(--branch-primary); line-height: 1.3;
+    }
+    .rail-pill.att { background: var(--branch-primary); border-color: var(--branch-primary); color: #fff; }
+
+    /* Progress & Live Counters */
+    .progress-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+    }
+    .progress-lbl {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;
+    }
+    .progress-pct { color: var(--branch-primary); font-weight: 900; font-size: 12px; }
+    .progress-bar { height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 9px; }
+    .progress-fill {
+      height: 100%; width: 0%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--branch-primary), var(--branch-secondary), var(--ok));
+      transition: width 0.3s ease;
+    }
+    .rail-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .rail-stat {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 4px; text-align: center;
+    }
+    .rail-stat-v { display: block; font-size: 15px; font-weight: 900; line-height: 1.1; color: var(--navy); }
+    .rail-stat.ok .rail-stat-v { color: var(--ok); }
+    .rail-stat.flag .rail-stat-v { color: var(--warn); }
+    .rail-stat-l { display: block; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-light); margin-top: 2px; }
+
+    /* Question Navigator Grid */
+    .nav-section-lbl {
+      font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.7px;
+      color: var(--text-light); margin-bottom: 7px; display: flex; justify-content: space-between;
+    }
+    .q-matrix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .q-node {
-      height: 34px; border-radius: 8px; border: 1.5px solid var(--border-strong); background: #fff;
-      color: var(--text-muted); font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.15s ease;
+      position: relative; height: 35px; border-radius: 9px;
+      border: 1.5px solid var(--border-strong); border-bottom-width: 2.5px;
+      background: #fff; color: var(--text-muted); font-size: 12px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s ease;
     }
-    .q-node:hover { border-color: var(--branch-secondary); }
-    .q-node.answered { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .q-node:hover { border-color: var(--branch-secondary); color: var(--branch-primary); transform: translateY(-1px); }
+    .q-node.answered { background: var(--ok-soft); border-color: #34d399; color: #065f46; }
     .q-node.flagged { background: var(--warn-soft); border-color: var(--warn); color: #92400e; }
-    .q-node.current { background: var(--branch-primary); border-color: var(--branch-primary); color: #fff; box-shadow: 0 3px 10px var(--branch-glow); }
-    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 10.5px; color: var(--text-light); font-weight: 700; margin-bottom: 12px; }
-    .lg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
-    .switch-warn { display: none; background: var(--warn-soft); border: 1px solid var(--warn-border); color: #92400e; font-size: 11px; font-weight: 700; padding: 7px 9px; border-radius: 8px; margin-bottom: 10px; }
-    .switch-warn.show { display: block; }
-    .exam-main {
-      padding: 24px 34px; height: 100%; min-height: 0; overflow-y: auto;
-      display: flex; flex-direction: column; justify-content: space-between;
+    .q-node.answered.flagged::after {
+      content: ""; position: absolute; top: 3px; right: 3px;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--ok);
     }
-    .exam-main > div:first-child { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-    .q-meta-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed var(--border-strong); margin-bottom: 16px; flex-wrap: wrap; flex-shrink: 0; }
-    .q-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; padding: 6px 13px; border-radius: 99px; background: var(--branch-soft); color: var(--branch-primary); border: 1px solid var(--branch-border); }
+    .q-node.current {
+      background: linear-gradient(135deg, var(--branch-primary), var(--branch-secondary));
+      border-color: var(--branch-primary); color: #fff;
+      box-shadow: 0 4px 12px var(--branch-glow);
+    }
+
+    .legend {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px;
+      background: #f8fafc; border: 1px dashed var(--border-strong); border-radius: 10px;
+      padding: 8px 10px; font-size: 10.5px; color: var(--text-muted); font-weight: 700;
+    }
+    .lg-item { display: flex; align-items: center; gap: 5px; }
+    .lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    .rail-bottom-group { display: flex; flex-direction: column; gap: 8px; }
+    .switch-warn {
+      display: none; background: var(--warn-soft); border: 1px solid var(--warn-border);
+      border-left: 3.5px solid var(--warn); color: #92400e; font-size: 11px; font-weight: 700;
+      padding: 7px 10px; border-radius: 8px;
+    }
+    .switch-warn.show { display: block; }
+    .rail-submit-btn {
+      background: linear-gradient(135deg, #059669, #047857);
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.28);
+      padding: 13px 16px; font-size: 13.5px;
+    }
+    .rail-submit-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+    /* RIGHT MODULE-THEMED QUESTION STAGE */
+    .exam-main {
+      --q-accent: #2563eb;
+      --q-dark: #1e3a8a;
+      --q-soft: #eff6ff;
+      --q-bdr: #bfdbfe;
+      --q-glow: rgba(37, 99, 235, 0.16);
+      position: relative; padding: 0; height: 100%; min-height: 0; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-top: 4px solid var(--q-accent);
+      transition: border-top-color 0.25s ease;
+    }
+    .exam-main.mod-phish { --q-accent: #7c3aed; --q-dark: #4c1d95; --q-soft: #f5f3ff; --q-bdr: #ddd6fe; --q-glow: rgba(124, 58, 237, 0.16); }
+    .exam-main.mod-dlp   { --q-accent: #059669; --q-dark: #064e3b; --q-soft: #ecfdf5; --q-bdr: #a7f3d0; --q-glow: rgba(5, 150, 105, 0.16); }
+    .exam-main.mod-posh  { --q-accent: #dc2626; --q-dark: #7f1d1d; --q-soft: #fef2f2; --q-bdr: #fecaca; --q-glow: rgba(220, 38, 38, 0.16); }
+
+    /* Subtle top question position bar */
+    .exam-step-track { height: 4px; background: #f1f5f9; width: 100%; flex-shrink: 0; }
+    .exam-step-fill { height: 100%; width: 5%; background: linear-gradient(90deg, var(--q-dark), var(--q-accent)); transition: width 0.3s ease, background 0.25s ease; }
+
+    .exam-main-body {
+      flex: 1; min-height: 0; overflow-y: auto;
+      padding: 20px 30px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .q-meta-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px dashed var(--border-strong);
+      flex-wrap: wrap; flex-shrink: 0;
+    }
+    .q-chip-wrap { display: flex; align-items: center; gap: 10px; }
+    .q-mod-ico {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; color: #fff;
+      background: linear-gradient(135deg, var(--q-accent), var(--q-dark));
+      box-shadow: 0 5px 12px -3px var(--q-glow);
+    }
+    .q-mod-ico svg { width: 18px; height: 18px; display: block; }
+    .q-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.65px;
+      padding: 6px 13px; border-radius: 99px;
+      background: var(--q-soft); color: var(--q-dark); border: 1px solid var(--q-bdr);
+    }
     .q-tools { display: flex; gap: 8px; align-items: center; }
-    .tool-btn { border: 1.5px solid var(--border-strong); background: #fff; color: var(--text-muted); padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: all 0.15s ease; }
-    .tool-btn:hover { background: var(--surface-alt); }
+    .tool-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1.5px solid var(--border-strong); background: #fff; color: var(--text-muted);
+      padding: 7px 13px; border-radius: 9px; font-size: 12px; font-weight: 800;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tool-btn:hover { background: var(--surface-alt); border-color: #94a3b8; }
     .tool-btn.hint-on { background: #fef9c3; border-color: #eab308; color: #854d0e; }
     .tool-btn.flag-on { background: var(--warn-soft); border-color: var(--warn); color: #92400e; }
-    .q-prompt { font-size: 23px; font-weight: 800; line-height: 1.38; color: var(--navy); margin: auto 0 18px; }
-    .hint-box { display: none; background: #fefce8; border: 1.5px solid #fde047; border-left: 5px solid #eab308; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 13.5px; font-weight: 600; color: #713f12; line-height: 1.45; }
+
+    /* Framed Question Prompt Card with Watermark */
+    .q-content-wrap { display: flex; flex-direction: column; flex: 1; justify-content: center; gap: 13px; min-height: 0; }
+    .q-hero-box {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #f8fafc 0%, var(--q-soft) 100%);
+      border: 1px solid var(--q-bdr); border-left: 5px solid var(--q-accent);
+      border-radius: 14px; padding: 18px 24px;
+    }
+    .q-wmark {
+      position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+      font-size: 62px; font-weight: 900; line-height: 1; color: var(--q-accent);
+      opacity: 0.09; pointer-events: none; user-select: none; letter-spacing: -2px;
+    }
+    .q-prompt {
+      position: relative; z-index: 1;
+      font-size: 20.5px; font-weight: 800; line-height: 1.38; color: var(--navy);
+      padding-right: 52px; margin: 0;
+    }
+
+    /* Warm Hinglish Hint Box */
+    .hint-box {
+      display: none; background: linear-gradient(90deg, #fefce8 0%, #fffbeb 100%);
+      border: 1px solid #fde047; border-left: 4px solid #eab308;
+      border-radius: 11px; padding: 10px 15px; font-size: 13px; font-weight: 600;
+      color: #713f12; line-height: 1.42;
+    }
     .hint-box.show { display: block; animation: fadeIn 0.2s ease; }
-    .options-list { display: grid; grid-template-columns: 1fr; gap: 13px; margin-bottom: auto; }
-    .opt-card { display: flex; align-items: center; gap: 16px; padding: 17px 20px; border: 2px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer; transition: all 0.15s ease; }
-    .opt-card:hover { border-color: var(--branch-secondary); background: var(--surface-alt); transform: translateX(3px); }
-    .opt-card.selected { border-color: var(--branch-primary); background: var(--branch-soft); box-shadow: 0 6px 16px var(--branch-glow); }
-    .opt-key { width: 36px; height: 36px; border-radius: 9px; background: #e2e8f0; color: #334155; font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .opt-card.selected .opt-key { background: var(--branch-primary); color: #fff; }
-    .opt-text { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.4; }
-    .exam-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-    .kb-tip { font-size: 11px; color: var(--text-light); font-weight: 600; }
+
+    /* Tactile Option Cards */
+    .options-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .opt-card {
+      position: relative; display: flex; align-items: center; gap: 14px;
+      padding: 13px 18px; border: 1.5px solid #cbd5e1; border-bottom-width: 2.5px;
+      border-radius: 12px; background: #fff; cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+    .opt-card:hover {
+      border-color: var(--q-accent); background: var(--q-soft);
+      transform: translateX(3px); box-shadow: 0 5px 14px -6px var(--q-glow);
+    }
+    .opt-card.selected {
+      border-color: var(--q-accent); background: var(--q-soft);
+      box-shadow: 0 8px 20px -8px var(--q-glow), inset 0 0 0 1px var(--q-accent);
+    }
+    .opt-key {
+      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-bottom-width: 2.5px;
+      color: #334155; font-size: 13.5px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .opt-card:hover .opt-key { border-color: var(--q-accent); color: var(--q-dark); }
+    .opt-card.selected .opt-key {
+      background: linear-gradient(135deg, var(--q-accent), var(--q-dark));
+      border-color: var(--q-dark); color: #fff;
+    }
+    .opt-text { flex: 1; font-size: 15.2px; font-weight: 600; color: var(--text); line-height: 1.38; }
+    .opt-card.selected .opt-text { color: var(--navy); font-weight: 700; }
+    .opt-right {
+      display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+    }
+    .opt-num-hint { display: none; }
+    .opt-radio {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid #cbd5e1; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 11px; font-weight: 900; transition: all 0.15s ease;
+    }
+    .opt-card.selected .opt-radio {
+      background: var(--q-accent); border-color: var(--q-accent);
+      box-shadow: 0 2px 6px var(--q-glow);
+    }
+
+    /* Footer Dock */
+    .exam-footer {
+      flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 30px; background: #f8fafc; border-top: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .kb-tip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-light); font-weight: 600; flex-wrap: wrap; }
+    .kb-key {
+      display: inline-block; font-family: Consolas, monospace; font-size: 10.5px; font-weight: 800;
+      color: var(--navy); background: #fff; border: 1px solid #cbd5e1; border-bottom-width: 2px;
+      border-radius: 5px; padding: 1px 6px; line-height: 1.3;
+    }
+
+    /* TRUE FULLSCREEN 1080p ONLY (activates only when BOTH wide AND tall!) */
+    @media (min-width: 1650px) and (min-height: 980px) {
+      .exam-grid { grid-template-columns: 316px minmax(0, 1fr); gap: 18px; }
+      .exam-main-body { padding: 26px 38px 18px; }
+      .q-hero-box { padding: 24px 28px; }
+      .q-prompt { font-size: 23.5px; }
+      .q-wmark { font-size: 74px; }
+      .options-list { gap: 13px; }
+      .opt-card { padding: 16px 22px; }
+      .opt-text { font-size: 16.5px; }
+      .opt-key { width: 38px; height: 38px; font-size: 14.5px; }
+      .exam-footer { padding: 14px 38px; }
+    }
 
     /* STAGE 4: RESULT & CERTIFICATE */
     .result-grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
@@ -426,69 +823,253 @@
     /* 1280x1024 (5:4 OFFICE MONITOR) */
     @media (max-width: 1360px) {
       :root { --topbar-h: 54px; }
-      .topbar { padding: 0 14px; gap: 10px; }
-      .brand { min-width: 195px; }
+      .topbar { padding: 0 12px; gap: 8px; }
+      .brand { min-width: 0; }
       .brand img { height: 30px; }
       .brand-text strong { font-size: 13.5px; }
-      .step-pill { padding: 5px 9px; font-size: 11px; gap: 5px; }
-      .topbar-right { min-width: 190px; }
+      .brand-text span { font-size: 10px; }
+      .step-pill { padding: 4px 8px; font-size: 11px; gap: 4px; }
+      .topbar-right { flex: 0 0 auto; gap: 6px; }
+      .db-badge { font-size: 10.5px; padding: 4px 8px; }
       .app-shell { padding: 12px 14px 14px; }
       .lobby-hero { padding: 24px; }
       .lobby-hero h1 { font-size: 27px; }
       .lobby-panel { padding: 22px 24px; }
-      .brief-banner { padding: 12px 16px; }
-      .brief-banner h2 { font-size: 18px; }
-      .cia-pills { grid-template-columns: repeat(3, 1fr); gap: 7px; }
-      .cia-pill { padding: 7px 9px; }
-      .cia-pill span { font-size: 10.5px; }
-      .brief-grid { gap: 11px; }
-      .b-card { padding: 13px 15px; gap: 9px; }
-      .b-icon { width: 34px; height: 34px; font-size: 16px; }
-      .b-title { font-size: 14.5px; }
-      .dd-col { font-size: 12px; line-height: 1.4; padding: 10px 11px; }
-      .dd-col ul { gap: 5px; }
-      .phish-demo { font-size: 11.5px; }
-      .brief-footer { padding: 10px 16px; }
+      .brief-banner { padding: 10px 15px; gap: 12px; }
+      .brief-banner h2 { font-size: 17.5px; }
+      .brief-banner p { font-size: 11.2px; }
+      .banner-kicker { font-size: 9px; padding: 1px 8px; margin-bottom: 3px; }
+      .cia-pills { grid-template-columns: repeat(3, minmax(135px, 165px)); gap: 6px; }
+      .cia-pill { padding: 6px 8px; gap: 6px; }
+      .cia-orb { width: 25px; height: 25px; font-size: 12px; border-radius: 7px; }
+      .cia-pill strong { font-size: 9.5px; }
+      .cia-pill span { font-size: 9.5px; }
+      .brief-grid { gap: 9px; }
+      .b-card { padding: 10px 12px; gap: 7px; border-radius: 12px; }
+      .b-icon { width: 32px; height: 32px; border-radius: 9px; }
+      .b-icon svg { width: 17px; height: 17px; }
+      .b-title { font-size: 14px; }
+      .b-sub { font-size: 10px; }
+      .b-tag { font-size: 9.5px; padding: 3px 8px; }
+      .kpi-mini-row { gap: 5px; }
+      .kpi-mini { padding: 5px 5px; border-radius: 8px; }
+      .kpi-mini strong { font-size: 13px; }
+      .kpi-mini span { font-size: 8.8px; }
+      .hotkey-strip { padding: 5px 9px; gap: 7px; }
+      .keycap { font-size: 11px; padding: 2px 7px; border-bottom-width: 2.5px; }
+      .hk-text { font-size: 10.5px; }
+      .hk-badge { font-size: 9px; padding: 3px 7px; }
+      .phish-demo { font-size: 10.8px; }
+      .phish-bar { padding: 4px 9px; font-size: 9px; }
+      .phish-body { padding: 6px 9px; line-height: 1.45; }
+      .ext-strip { padding: 4px 8px; }
+      .ext-strip > span { font-size: 9.2px; }
+      .ext-pill { font-size: 9.5px; padding: 1px 5px; }
+      .flow-strip { padding: 6px 8px; gap: 5px; }
+      .flow-node { font-size: 10.2px; padding: 4px 7px; }
+      .gdpr-lbl, .gtag, .bchip { font-size: 9px; }
+      .steps3-strip { gap: 4px; }
+      .s3-box { padding: 6px 7px; gap: 5px; }
+      .s3-num { width: 20px; height: 20px; font-size: 10.5px; }
+      .s3-box strong { font-size: 9.8px; }
+      .s3-box span { font-size: 8.8px; }
+      .duty-bar { font-size: 10.5px; padding: 5px 9px; }
+      .dd-col { font-size: 10.8px; line-height: 1.32; padding: 7px 9px; }
+      .dd-col > strong { font-size: 9px; margin-bottom: 4px; padding-bottom: 3px; }
+      .dd-col ul { gap: 3.5px; padding-left: 13px; }
+      .brief-footer { padding: 8px 14px; }
+      #btnStartExam { min-width: 195px; padding: 10px 16px; font-size: 12.5px; }
+      #btnBackToLobby { min-width: 155px; padding: 10px 14px; font-size: 12.5px; }
       .app-shell { padding: 10px 14px 8px; }
       .lobby-grid, .exam-grid { height: calc(100vh - var(--topbar-h) - 52px); }
       #stage2.active { height: calc(100vh - var(--topbar-h) - 52px); gap: 9px; }
       .site-foot { height: 28px; line-height: 28px; font-size: 10px; }
-      .exam-grid { grid-template-columns: 230px 1fr; gap: 12px; }
-      .exam-rail { padding: 14px 12px; }
-      .q-node { height: 31px; font-size: 11.5px; }
-      .exam-main { padding: 18px 24px; }
-      .q-prompt { font-size: 19px; margin: auto 0 14px; }
-      .options-list { gap: 10px; }
-      .opt-card { padding: 13px 15px; gap: 12px; }
-      .opt-key { width: 31px; height: 31px; font-size: 13px; }
-      .opt-text { font-size: 14px; }
+      .exam-grid { grid-template-columns: 256px minmax(0, 1fr); gap: 12px; }
+      .rail-inner { padding: 12px 12px 12px; gap: 9px; }
+      .rail-top-group { gap: 9px; }
+      .rail-avatar { width: 36px; height: 36px; font-size: 13px; }
+      .rail-user-card { padding: 9px 10px; gap: 9px; }
+      .rail-user-name { font-size: 12.5px; }
+      .q-node { height: 31px; font-size: 11.5px; border-radius: 8px; }
+      .exam-main-body { padding: 14px 20px 10px; gap: 10px; }
+      .q-meta-bar { padding-bottom: 9px; }
+      .q-hero-box { padding: 13px 18px; }
+      .q-prompt { font-size: 17.5px; padding-right: 40px; }
+      .q-wmark { font-size: 48px; }
+      .options-list { gap: 8px; }
+      .opt-card { padding: 11px 14px; gap: 11px; }
+      .opt-key { width: 30px; height: 30px; font-size: 12.5px; }
+      .opt-text { font-size: 13.8px; }
+      .exam-footer { padding: 10px 20px; }
+      .opt-num-hint { display: none; }
       .result-grid { grid-template-columns: 310px 1fr; gap: 12px; }
       .cert-inner { padding: 20px 24px; }
       .cert-title { font-size: 25px; }
       .cert-name { font-size: 26px; }
     }
     @media (max-height: 860px) {
-      #stage2.active, .lobby-grid, .exam-grid { height: calc(100vh - var(--topbar-h) - 50px); gap: 9px; }
-      .app-shell { padding: 9px 16px 8px; }
-      .site-foot { height: 28px; line-height: 28px; font-size: 10.5px; }
-      .brief-banner { padding: 10px 18px; }
-      .brief-banner h2 { font-size: 18px; }
-      .cia-pill { padding: 6px 10px; }
-      .brief-grid { gap: 10px; }
-      .b-card { padding: 11px 14px; gap: 7px; }
-      .b-icon { width: 32px; height: 32px; font-size: 15px; }
-      .b-title { font-size: 14px; }
-      .dd-col { padding: 8px 10px; font-size: 11.8px; line-height: 1.34; }
-      .dd-col ul { gap: 4px; }
-      .phish-demo { font-size: 11.2px; }
-      .phish-body { padding: 5px 10px; line-height: 1.38; }
-      .brief-footer { padding: 8px 16px; }
+      #stage2.active, .lobby-grid, .exam-grid { height: calc(100vh - var(--topbar-h) - 46px); gap: 8px; }
+      .app-shell { padding: 8px 14px 6px; }
+      .site-foot { height: 26px; line-height: 26px; font-size: 10px; }
+      .brief-banner { padding: 9px 16px; }
+      .brief-banner h2 { font-size: 17.5px; }
+      .banner-kicker { margin-bottom: 2px; }
+      .cia-pill { padding: 5px 8px; }
+      .cia-orb { width: 24px; height: 24px; font-size: 12px; }
+      .brief-grid { gap: 8px; }
+      .b-card { padding: 9px 12px; gap: 6px; }
+      .b-icon { width: 30px; height: 30px; }
+      .b-icon svg { width: 16px; height: 16px; }
+      .b-title { font-size: 13.8px; }
+      .kpi-mini { padding: 4px 5px; }
+      .kpi-mini strong { font-size: 12.8px; }
+      .hotkey-strip { padding: 4px 9px; }
+      .phish-body { padding: 5px 9px; line-height: 1.36; }
+      .ext-strip { padding: 4px 8px; }
+      .flow-strip { padding: 5px 8px; }
+      .s3-box { padding: 5px 7px; }
+      .duty-bar { padding: 4px 9px; font-size: 10.5px; }
+      .dd-col { padding: 6px 9px; font-size: 10.8px; line-height: 1.28; }
+      .dd-col ul { gap: 3px; }
+      .brief-footer { padding: 7px 14px; }
+    }
+    /* ================================================================
+       1280x1024 & SHORT-VIEWPORT SINGLE-PAGE FIT (ZERO CLIPPING!)
+       Placed last before mobile rules so nothing overrides it.
+    ================================================================ */
+    @media (max-width: 1380px), (max-height: 920px) {
+      :root { --topbar-h: 50px; }
+      .app-shell { padding: 7px 12px 5px; }
+      .site-foot { height: 24px; line-height: 24px; font-size: 9.8px; }
+
+      /* -------- STAGE 2: POLICY BRIEFING (ALL 4 CARDS FIT 100%) -------- */
+      #stage2.active {
+        height: calc(100vh - var(--topbar-h) - 38px);
+        gap: 7px;
+      }
+
+      .brief-banner { padding: 8px 14px; gap: 12px; border-radius: 12px; }
+      .banner-kicker { font-size: 8.5px; padding: 1px 7px; margin-bottom: 2px; }
+      .brief-banner h2 { font-size: 16.5px; line-height: 1.1; }
+      .brief-banner p { font-size: 10.5px; margin-top: 1px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+
+      .cia-pills { grid-template-columns: repeat(3, minmax(132px, 165px)); gap: 6px; }
+      .cia-pill { padding: 5px 7px; gap: 6px; border-radius: 8px; }
+      .cia-pill .cia-orb { width: 24px; height: 24px; font-size: 12px; border-radius: 6px; }
+      .cia-pill > div strong { font-size: 9px; }
+      .cia-pill > div span { font-size: 9px; line-height: 1.15; }
+
+      .brief-grid { gap: 8px; }
+      .b-card {
+        padding: 8px 11px; gap: 5px;
+        border-radius: 12px; border-top-width: 3px;
+        justify-content: flex-start;
+        overflow: hidden;
+      }
+
+      .b-head { gap: 8px; }
+      .b-head-left { gap: 8px; }
+      .b-icon { width: 30px; height: 30px; border-radius: 8px; }
+      .b-icon svg { width: 16px; height: 16px; }
+      .b-title { font-size: 13.5px; }
+      .b-sub { font-size: 9.5px; margin-top: 0; }
+      .b-tag { font-size: 9px; padding: 2px 7px; }
+
+      /* Card 1 */
+      .kpi-mini-row { gap: 5px; }
+      .kpi-mini { padding: 4px 4px; border-radius: 7px; }
+      .kpi-mini strong { font-size: 12.5px; }
+      .kpi-mini span { font-size: 8.4px; margin-top: 1px; line-height: 1.12; }
+      .hotkey-strip { padding: 4px 8px; gap: 6px; border-radius: 8px; }
+      .hk-left { gap: 4px; }
+      .keycap { font-size: 10px; padding: 1px 6px; border-bottom-width: 2px; border-radius: 5px; }
+      .hk-plus { font-size: 10px; }
+      .hk-text { font-size: 9.8px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hk-badge { font-size: 8.6px; padding: 2px 6px; }
+
+      /* Card 2 */
+      .phish-demo { font-size: 10px; border-radius: 8px; }
+      .phish-bar { padding: 3px 8px; font-size: 8.5px; }
+      .win-dots i { width: 5.5px; height: 5.5px; }
+      .phish-body { padding: 4px 8px; line-height: 1.32; }
+      .clue { padding: 0 4px; }
+      .ext-strip { padding: 3px 8px; gap: 5px; border-radius: 7px; }
+      .ext-strip > span { font-size: 8.6px; }
+      .ext-pill { font-size: 8.8px; padding: 1px 5px; }
+
+      /* Card 3 */
+      .flow-strip { padding: 4px 7px; gap: 5px; border-radius: 8px; }
+      .flow-node { font-size: 9.8px; padding: 3px 6px; }
+      .flow-arr { font-size: 14px; }
+      .gdpr-tags { gap: 4px; }
+      .gdpr-lbl { font-size: 8.8px; }
+      .gtag { font-size: 8.8px; padding: 1px 6px; }
+      .block-chips { gap: 3px; }
+      .bchip { font-size: 8.8px; padding: 1.5px 5px; border-radius: 4px; }
+
+      /* Card 4 */
+      .steps3-strip { gap: 4px; }
+      .s3-box { padding: 4px 7px; gap: 5px; border-radius: 7px; }
+      .s3-box .s3-num { width: 19px; height: 19px; font-size: 10px; }
+      .s3-box > div strong { font-size: 9.4px; }
+      .s3-box > div span { font-size: 8.3px; margin-top: 0; }
+      .s3-arr { font-size: 12px; }
+      .duty-bar { padding: 4px 9px; font-size: 9.8px; border-radius: 7px; margin-top: auto; }
+
+      /* All 4 Cards DO/DON'T — compact & zero clipping */
+      .do-dont { gap: 6px; flex: 1; min-height: 0; }
+      .dd-col {
+        padding: 5px 8px; border-radius: 8px;
+        font-size: 10.2px; line-height: 1.24;
+      }
+      .dd-col > strong {
+        font-size: 8.5px; margin-bottom: 3px; padding-bottom: 2px; letter-spacing: 0.4px;
+      }
+      .dd-col ul { padding-left: 12px; gap: 2.5px; justify-content: flex-start; }
+
+      /* Bottom Countdown Footer */
+      .brief-footer { padding: 6px 14px; gap: 14px; border-radius: 11px; }
+      .gate-msg { font-size: 11px; height: 16px; line-height: 16px; margin-bottom: 4px; }
+      .gate-track { height: 6px; }
+      #btnStartExam { min-width: 175px; padding: 8px 14px; font-size: 12px; }
+      #btnBackToLobby { min-width: 145px; padding: 8px 12px; font-size: 12px; }
+
+      /* -------- STAGE 4: RESULT / FAIL (FITS 100% ON 1 SINGLE PAGE) -------- */
+      .result-grid { grid-template-columns: 285px minmax(0, 1fr); gap: 12px; align-items: start; }
+      .score-panel { padding: 14px 15px; top: calc(var(--topbar-h) + 8px); }
+      .res-badge { font-size: 10.5px; padding: 4px 12px; margin-bottom: 6px; }
+      .gauge-box { width: 126px; height: 126px; margin: 0 auto 6px; }
+      .gauge-box svg { width: 100%; height: 100%; }
+      .gauge-val { font-size: 27px; }
+      .gauge-sub { font-size: 11px; margin-top: 2px; }
+      #resHeadline { font-size: 17px !important; margin-bottom: 2px !important; }
+      #resSub { font-size: 11.2px !important; line-height: 1.32 !important; }
+      .mod-bars { margin: 9px 0; }
+      .mb-row { margin-bottom: 6px; }
+      .mb-lbl { font-size: 10.8px; margin-bottom: 3px; }
+      .mb-track { height: 6px; }
+      .email-note { font-size: 10.8px; padding: 7px 9px; margin: 8px 0; line-height: 1.35; }
+      #resActions { gap: 6px !important; }
+      #resActions .btn { padding: 9px 10px; font-size: 11.8px; border-radius: 8px; }
+
+      .review-card { padding: 14px 18px; }
+      .review-card h3 { font-size: 14.5px; margin-bottom: 9px; }
+      .rev-item { padding: 8px 12px; margin-bottom: 7px; font-size: 11.6px; line-height: 1.36; }
+      .rev-exp { font-size: 10.8px; margin-top: 3px; }
+    }
+
+    @media (max-width: 1080px) {
+      .stepper { display: none; }
     }
     @media (max-width: 960px) {
-      .lobby-grid, .brief-grid, .exam-grid, .result-grid, .cia-pills { grid-template-columns: 1fr; height: auto; }
+      .lobby-grid, .brief-grid, .exam-grid, .result-grid, .cia-pills, .kpi-mini-row, .do-dont, .flow-strip, .steps3-strip { grid-template-columns: 1fr; height: auto; }
+      .flow-arr, .s3-arr { display: none; }
       #stage2.active { height: auto; overflow: visible; }
-      .stepper { display: none; }
-      .exam-rail, .exam-main { height: auto; }
+      .brief-footer { flex-direction: column; align-items: stretch; }
+      .gate-center { width: 100%; max-width: none; }
+      .exam-rail, .exam-main { height: auto; overflow: visible; }
+      .q-wmark, .opt-num-hint, .kb-tip { display: none; }
+      .q-prompt { padding-right: 0; font-size: 17px; }
       .site-foot { height: auto; line-height: 1.4; padding: 8px 12px; white-space: normal; }
     }
     @media print {
@@ -591,26 +1172,42 @@
       </div>
     </section>
 
-    <!-- STAGE 2: BRIEFING -->
-    <!-- STAGE 2: EXECUTIVE FULL-VIEWPORT BRIEFING -->
+    <!-- STAGE 2: GRAPHICALLY ENHANCED EXECUTIVE BRIEFING -->
     <section id="stage2" class="stage">
       <div class="brief-banner">
-        <div>
+        <div class="banner-left">
+          <div class="banner-kicker">ISO/IEC 27001:2022 Certified &bull; Euroglobal Certifications UK</div>
           <h2>Step 2: Policy Briefing — JAN-2027</h2>
-          <p>Pan Business Lists Pvt. Ltd. &bull; <strong>ISO/IEC 27001:2022 Certified</strong> (Euroglobal Certifications UK) &bull; All 20 questions are based on these 4 modules.</p>
+          <p>Pan Business Lists Pvt. Ltd. &bull; <strong>4 Modules &bull; 20 Questions &bull; Pass: 15/20</strong></p>
         </div>
         <div class="cia-pills">
-          <div class="cia-pill"><strong>C &bull; Confidentiality</strong><span>Data sirf authorized logon ko dikhe</span></div>
-          <div class="cia-pill"><strong>I &bull; Integrity</strong><span>Data tamper ya share na ho</span></div>
-          <div class="cia-pill"><strong>A &bull; Availability</strong><span>Systems &amp; P: Drive ready rahein</span></div>
+          <div class="cia-pill">
+            <span class="cia-orb">C</span>
+            <div><strong>Confidentiality</strong><span>Sirf authorized logon ko data</span></div>
+          </div>
+          <div class="cia-pill">
+            <span class="cia-orb i">I</span>
+            <div><strong>Integrity</strong><span>Data tamper ya leak na ho</span></div>
+          </div>
+          <div class="cia-pill">
+            <span class="cia-orb a">A</span>
+            <div><strong>Availability</strong><span>Systems &amp; P: Drive ready</span></div>
+          </div>
         </div>
       </div>
 
       <div class="brief-grid">
-        <div class="b-card">
+        <!-- MODULE 1: ACCESS, PASSWORDS & SCREEN LOCK -->
+        <div class="b-card m1">
           <div class="b-head">
             <div class="b-head-left">
-              <div class="b-icon">🔐</div>
+              <div class="b-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                  <circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </div>
               <div>
                 <div class="b-title">1. Access, Passwords &amp; Screen Lock</div>
                 <div class="b-sub">Active Directory Policy &bull; Annex A.5.17</div>
@@ -618,32 +1215,55 @@
             </div>
             <span class="b-tag">5 Questions</span>
           </div>
+
+          <div class="kpi-mini-row">
+            <div class="kpi-mini"><strong>10+</strong><span>Min Chars<br>(A-Z, a-z, 0-9, @#)</span></div>
+            <div class="kpi-mini"><strong>90 Days</strong><span>Password<br>Expiry Cycle</span></div>
+            <div class="kpi-mini warn-t"><strong>Last 10</strong><span>Password Reuse<br>Blocked</span></div>
+            <div class="kpi-mini bad-t"><strong>5 Tries</strong><span>= 15-Min<br>Auto Lockout</span></div>
+          </div>
+
+          <div class="hotkey-strip">
+            <div class="hk-left">
+              <span class="keycap">⊞ Win</span>
+              <span class="hk-plus">+</span>
+              <span class="keycap">L</span>
+            </div>
+            <div class="hk-text">Seat chhodte hi <strong>lock immediately</strong> (monitor off ≠ lock)</div>
+            <span class="hk-badge">⏱ 3 Min Auto-Lock</span>
+          </div>
+
           <div class="do-dont">
             <div class="dd-col do">
-              <strong>✅ DO (Follow Strictly)</strong>
+              <strong>✓ DO (Follow Strictly)</strong>
               <ul>
-                <li>Use <strong>10+ chars</strong> (A-Z, a-z, 0-9, symbol).</li>
-                <li>Change password every <strong>90 days</strong>.</li>
-                <li>Press <strong>Win + L</strong> every time you leave your seat.</li>
-                <li>Auto-lock triggers after <strong>3 minutes</strong> idle.</li>
+                <li>Use strong phrase + number + symbol.</li>
+                <li>Press <strong>Win + L</strong> on every break.</li>
+                <li>Call <strong>Team IT / TL</strong> for urgent access help.</li>
               </ul>
             </div>
             <div class="dd-col dont">
-              <strong>❌ DON'T (Violation)</strong>
+              <strong>✕ DON'T (Violation)</strong>
               <ul>
-                <li>Never reuse your last <strong>10 passwords</strong>.</li>
-                <li><strong>5 wrong tries</strong> = 15-minute lockout.</li>
-                <li>Never share password with anyone (even urgent work).</li>
-                <li>Never write passwords on sticky notes.</li>
+                <li><strong>Never share</strong> password with anyone.</li>
+                <li><strong>No sticky notes</strong> on desk or monitor.</li>
+                <li>Never leave PC unlocked while away.</li>
               </ul>
             </div>
           </div>
         </div>
 
+        <!-- MODULE 2: PHISHING, POPUPS & SAFE BROWSING -->
         <div class="b-card m2">
           <div class="b-head">
             <div class="b-head-left">
-              <div class="b-icon">🎣</div>
+              <div class="b-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path>
+                  <path d="m22 8-10 6L2 8"></path>
+                  <circle cx="19" cy="6" r="3" fill="#fde68a" stroke="#7c3aed" stroke-width="1.5"></circle>
+                </svg>
+              </div>
               <div>
                 <div class="b-title">2. Phishing, Popups &amp; Safe Browsing</div>
                 <div class="b-sub">Email Safety &bull; Edge Hardening &amp; Malware Block</div>
@@ -651,36 +1271,60 @@
             </div>
             <span class="b-tag">5 Questions</span>
           </div>
+
           <div class="phish-demo">
-            <div class="phish-bar"><span>⚠️ SPOT THE PHISHING CLUES</span><span>FAKE EMAIL EXAMPLE</span></div>
+            <div class="phish-bar">
+              <span><span class="win-dots"><i></i><i></i><i></i></span>SPOT THE PHISHING CLUES</span>
+              <span>FAKE EMAIL</span>
+            </div>
             <div class="phish-body">
-              <strong>From:</strong> IT Desk &lt;<span class="clue">support@panbusines-secure.com</span>&gt; &nbsp;|&nbsp;
-              <strong>Subject:</strong> <span class="clue">URGENT: Mailbox closes in 1 hr!</span><br>
-              "Click <span class="clue">http://verify-login-now.xyz</span> and enter your password immediately."
+              <strong>From:</strong> IT Desk &lt;<span class="clue">support@panbusines-secure.com</span>&gt; &nbsp;
+              <strong>Sub:</strong> <span class="clue">URGENT: 1 hr left!</span><br>
+              "Click <span class="clue">http://verify-login-now.xyz</span> &amp; enter password immediately."
             </div>
           </div>
+
+          <div class="ext-strip">
+            <span>🚫 Blocked in Downloads / Desktop</span>
+            <div class="ext-pills">
+              <span class="ext-pill">.exe</span>
+              <span class="ext-pill">.msi</span>
+              <span class="ext-pill">.bat</span>
+              <span class="ext-pill">.cmd</span>
+              <span class="ext-pill">.vbs</span>
+            </div>
+          </div>
+
           <div class="do-dont">
             <div class="dd-col do">
-              <strong>✅ Safe Habits</strong>
+              <strong>✓ Safe Habits</strong>
               <ul>
-                <li>Check sender domain spelling after <strong>@</strong>.</li>
-                <li>Close fake virus / scareware popups immediately.</li>
+                <li>Check sender spelling after <strong>@</strong>.</li>
+                <li><strong>Close tab</strong> on fake virus popups (FixNow.exe).</li>
+                <li>Report suspicious mail to <strong>Team IT</strong>.</li>
               </ul>
             </div>
             <div class="dd-col dont">
-              <strong>❌ Blocked by PBL Policy</strong>
+              <strong>✕ Edge Policy (OFF)</strong>
               <ul>
-                <li>No <strong>.exe / .msi / .bat / .cmd / .vbs</strong> from Downloads.</li>
-                <li>No personal Edge sign-in, sync or saved passwords.</li>
+                <li><strong>No personal sign-in</strong> or cloud sync.</li>
+                <li><strong>No saving passwords</strong> in Edge.</li>
+                <li>Never call numbers in scareware popups.</li>
               </ul>
             </div>
           </div>
         </div>
 
+        <!-- MODULE 3: EU GDPR, CLIENT DATA & DLP -->
         <div class="b-card m3">
           <div class="b-head">
             <div class="b-head-left">
-              <div class="b-icon">🛡️</div>
+              <div class="b-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
               <div>
                 <div class="b-title">3. EU GDPR, Client Data &amp; DLP</div>
                 <div class="b-sub">European Invoices &amp; Forms &bull; Annex A.7.7</div>
@@ -688,32 +1332,59 @@
             </div>
             <span class="b-tag">5 Questions</span>
           </div>
+
+          <div class="flow-strip">
+            <div class="flow-node">💻 Official Work Files</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node dest">🖥️ Company Server (P: Drive ONLY)</div>
+          </div>
+
+          <div class="gdpr-tags">
+            <span class="gdpr-lbl">EU GDPR Personal Data:</span>
+            <span class="gtag">Name</span>
+            <span class="gtag">Address</span>
+            <span class="gtag">Email</span>
+            <span class="gtag">Phone</span>
+            <span class="gtag">Bank / ID</span>
+          </div>
+
           <div class="do-dont">
             <div class="dd-col do">
-              <strong>✅ Approved &amp; Safe</strong>
+              <strong>✓ Approved &amp; Clean Desk</strong>
               <ul>
-                <li>Save work files ONLY on <strong>Company Server (P: Drive)</strong>.</li>
-                <li>Use approved portals (PBL Connect, Citrix, GDP-207).</li>
-                <li><strong>EU GDPR:</strong> Name, address, email, phone &amp; bank details are <strong>Personal Data</strong>.</li>
-                <li>Follow <strong>Clean Desk &amp; Clean Screen</strong>.</li>
+                <li>Save work on <strong>P: Drive / Production Share</strong>.</li>
+                <li>Use <strong>PBL Connect, Citrix, GDP-207</strong> only.</li>
+                <li>Secure printed papers on breaks &amp; shift end.</li>
               </ul>
             </div>
             <div class="dd-col dont">
-              <strong>❌ Strictly Blocked / Breach</strong>
-              <ul>
-                <li><strong>NO OneDrive, Google Drive, Dropbox, WeTransfer.</strong></li>
-                <li><strong>NO USB pen drives</strong> or removable storage.</li>
-                <li><strong>NO WhatsApp Web / Telegram</strong> for client data.</li>
-                <li><strong>NO mobile photos</strong> of screen or client paper.</li>
-              </ul>
+              <strong>✕ Strictly Blocked (DLP Breach)</strong>
+              <div class="block-chips">
+                <span class="bchip">✕ OneDrive</span>
+                <span class="bchip">✕ Google Drive</span>
+                <span class="bchip">✕ Dropbox</span>
+                <span class="bchip">✕ WeTransfer</span>
+                <span class="bchip">✕ USB Drive</span>
+                <span class="bchip">✕ WhatsApp</span>
+                <span class="bchip">✕ Telegram</span>
+                <span class="bchip">✕ Mobile Photo</span>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- MODULE 4: POSH & INCIDENT REPORTING -->
         <div class="b-card m4">
           <div class="b-head">
             <div class="b-head-left">
-              <div class="b-icon">🤝</div>
+              <div class="b-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
               <div>
                 <div class="b-title">4. POSH &amp; Incident Reporting</div>
                 <div class="b-sub">Workplace Respect &amp; Event Reporting &bull; Annex A.6.8</div>
@@ -721,25 +1392,46 @@
             </div>
             <span class="b-tag">5 Questions</span>
           </div>
+
+          <div class="steps3-strip">
+            <div class="s3-box s1">
+              <span class="s3-num">1</span>
+              <div><strong>STOP</strong><span>Bad link / leak</span></div>
+            </div>
+            <span class="s3-arr">→</span>
+            <div class="s3-box s2">
+              <span class="s3-num">2</span>
+              <div><strong>DON'T HIDE</strong><span>No fear / blame</span></div>
+            </div>
+            <span class="s3-arr">→</span>
+            <div class="s3-box s3">
+              <span class="s3-num">3</span>
+              <div><strong>REPORT IT</strong><span>Alert Team IT</span></div>
+            </div>
+          </div>
+
           <div class="do-dont">
             <div class="dd-col do">
-              <strong>✅ Speak Up &amp; Respect</strong>
+              <strong>✓ POSH &amp; Speak Up</strong>
               <ul>
-                <li><strong>POSH:</strong> Prevention of Sexual Harassment — zero tolerance.</li>
-                <li>Report POSH confidentially to <strong>IC / HR</strong>.</li>
-                <li>Clicked bad link or suspect leak? Report to <strong>Team IT</strong>.</li>
-                <li>Security is <strong>every employee's</strong> duty.</li>
+                <li><strong>POSH:</strong> Prevention of Sexual Harassment.</li>
+                <li>Report confidentially to <strong>IC / HR</strong>.</li>
+                <li>Zero tolerance for disrespect or harassment.</li>
               </ul>
             </div>
             <div class="dd-col dont">
-              <strong>❌ Never Do This</strong>
+              <strong>✕ Never Do This</strong>
               <ul>
-                <li>No unwelcome jokes, comments, messages or contact.</li>
-                <li>Never post workplace complaints on social media.</li>
-                <li>Never hide a mistake or restart PC hoping it goes away.</li>
-                <li>Never leave incidents unreported.</li>
+                <li>No unwelcome jokes, comments or touch.</li>
+                <li>No complaints on social media / gossip.</li>
+                <li>Never restart PC 5× to hide an incident.</li>
               </ul>
             </div>
+          </div>
+
+          <div class="duty-bar">
+            <span>🛡️ ISO/IEC 27001:2022 ISMS:</span>
+            <strong>Security is EVERY employee's responsibility!</strong>
           </div>
         </div>
       </div>
@@ -754,46 +1446,91 @@
       </div>
     </section>
 
-    <!-- STAGE 3: EXAM SPLIT WORKSPACE -->
+    <!-- STAGE 3: GRAPHICALLY ENHANCED EXAM WORKSPACE -->
     <section id="stage3" class="stage">
       <div class="exam-grid">
         <aside class="card exam-rail">
-          <div class="rail-user">
-            <strong id="railName">-</strong>
-            <span id="railMeta">-</span>
-            <span id="railAttempt" style="color:var(--branch-secondary);font-weight:800;margin-top:4px;">Attempt 1 of 3</span>
+          <div class="rail-inner">
+            <div class="rail-top-group">
+              <div class="rail-user-card">
+                <div id="railAvatar" class="rail-avatar">PB</div>
+                <div class="rail-user-info">
+                  <span id="railName" class="rail-user-name">-</span>
+                  <span id="railMeta" class="rail-user-pf">-</span>
+                  <div class="rail-badges">
+                    <span id="railBranch" class="rail-pill">Noida</span>
+                    <span id="railAttempt" class="rail-pill att">Attempt 1 of 3</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="progress-card">
+                <div class="progress-lbl">
+                  <span>Progress (<span id="ansCountText">0 / 20</span>)</span>
+                  <span id="progressPct" class="progress-pct">0%</span>
+                </div>
+                <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+                <div class="rail-stats">
+                  <div class="rail-stat ok"><span id="statDone" class="rail-stat-v">0</span><span class="rail-stat-l">Done</span></div>
+                  <div class="rail-stat flag"><span id="statFlag" class="rail-stat-v">0</span><span class="rail-stat-l">Flagged</span></div>
+                  <div class="rail-stat"><span id="statLeft" class="rail-stat-v">20</span><span class="rail-stat-l">Left</span></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="nav-section-lbl"><span>Question Navigator</span><span>Jump Any</span></div>
+                <div id="qMatrix" class="q-matrix"></div>
+              </div>
+
+              <div class="legend">
+                <div class="lg-item"><i class="lg-dot" style="background:var(--branch-primary);"></i>Current</div>
+                <div class="lg-item"><i class="lg-dot" style="background:var(--ok);"></i>Answered</div>
+                <div class="lg-item"><i class="lg-dot" style="background:var(--warn);"></i>Flagged</div>
+                <div class="lg-item"><i class="lg-dot" style="background:#fff;border:1.5px solid #94a3b8;"></i>Pending</div>
+              </div>
+            </div>
+
+            <div class="rail-bottom-group">
+              <div id="switchWarn" class="switch-warn">⚠️ Window switch logged: <strong id="switchCount">0</strong></div>
+              <button id="btnOpenSubmitRail" type="button" class="btn btn-success btn-block rail-submit-btn" onclick="openSubmitModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>
+                Review &amp; Submit
+              </button>
+            </div>
           </div>
-          <div class="progress-wrap">
-            <div class="progress-lbl"><span>Answered</span><span id="ansCountText">0 / 20</span></div>
-            <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
-          </div>
-          <div id="qMatrix" class="q-matrix"></div>
-          <div class="legend">
-            <span><i class="lg-dot" style="background:var(--branch-primary);"></i>Current</span>
-            <span><i class="lg-dot" style="background:var(--ok);"></i>Answered</span>
-            <span><i class="lg-dot" style="background:var(--warn);"></i>Flagged</span>
-            <span><i class="lg-dot" style="background:#fff;border:1px solid #94a3b8;"></i>Pending</span>
-          </div>
-          <div id="switchWarn" class="switch-warn">⚠️ Window switch logged: <strong id="switchCount">0</strong></div>
-          <button id="btnOpenSubmitRail" type="button" class="btn btn-success btn-block" onclick="openSubmitModal()">Review &amp; Submit</button>
         </aside>
 
-        <div class="card exam-main">
-          <div>
+        <div id="examMain" class="card exam-main">
+          <div class="exam-step-track"><div id="examStepFill" class="exam-step-fill"></div></div>
+          <div class="exam-main-body">
             <div class="q-meta-bar">
-              <div id="qModuleChip" class="q-chip">Question 1 of 20</div>
+              <div class="q-chip-wrap">
+                <div id="qModIcon" class="q-mod-ico"></div>
+                <div id="qModuleChip" class="q-chip">Question 1 of 20</div>
+              </div>
               <div class="q-tools">
                 <button id="btnToggleHint" type="button" class="tool-btn" onclick="toggleHint()">💡 Hint (Hinglish)</button>
                 <button id="btnToggleFlag" type="button" class="tool-btn" onclick="toggleFlag()">🚩 Flag for Review</button>
               </div>
             </div>
-            <div id="qPrompt" class="q-prompt">Loading question...</div>
-            <div id="hintBox" class="hint-box"></div>
-            <div id="optionsList" class="options-list"></div>
+
+            <div class="q-content-wrap">
+              <div class="q-hero-box">
+                <div id="qWaterNum" class="q-wmark">Q1</div>
+                <div id="qPrompt" class="q-prompt">Loading question...</div>
+              </div>
+              <div id="hintBox" class="hint-box"></div>
+              <div id="optionsList" class="options-list"></div>
+            </div>
           </div>
           <div class="exam-footer">
             <button id="btnPrevQ" type="button" class="btn btn-secondary" onclick="navigateQ(-1)">&larr; Previous</button>
-            <span class="kb-tip">Shortcuts: Keys <strong>1–4</strong> pick option &bull; <strong>H</strong> Hint &bull; <strong>&larr;/&rarr;</strong> Move</span>
+            <span class="kb-tip">
+              Shortcuts:
+              <span class="kb-key">1</span>–<span class="kb-key">4</span> Select
+              &bull; <span class="kb-key">H</span> Hint
+              &bull; <span class="kb-key">&larr;</span> <span class="kb-key">&rarr;</span> Move
+            </span>
             <button id="btnNextQ" type="button" class="btn btn-primary" onclick="navigateQ(1)">Next &rarr;</button>
           </div>
         </div>
@@ -924,27 +1661,28 @@
     const EXAM_DURATION_SEC = 10 * 60;
     const BRIEF_WAIT_SEC = 45;
 
+    // Security: Correct answers & explanations live ONLY on the Apps Script server.
     const QUESTION_BANK = [
-      { id: "Q1", module: "IT Security", q: "What is the mandatory minimum password length and complexity requirement for domain accounts at PBL?", opt: { A: "6 characters, only lowercase letters", B: "8 characters, letters and numbers only", C: "10 characters with uppercase, lowercase, numbers & symbols", D: "12 characters using your name and birth year" }, ans: "C", hint: "PBL ki AD policy mein 8 nahi, usse zyada length aur 4 types ke characters (A-Z, a-z, 0-9, symbol) zaroori hain.", explain: "Default Domain Policy enforces minimum 10 characters with complexity enabled." },
-      { id: "Q2", module: "IT Security", q: "How often must standard employee passwords be changed, and how many previous passwords cannot be reused?", opt: { A: "Every 90 days; last 10 passwords cannot be reused", B: "Every 30 days; last 2 passwords cannot be reused", C: "Once a year; any old password can be reused", D: "Never expires; only change if forgotten" }, ans: "A", hint: "Teen mahine (90 din) mein change karna padta hai aur pichle das password repeat nahi kar sakte.", explain: "Standard domain policy enforces 90-day max password age and remembers the last 10 passwords." },
-      { id: "Q3", module: "IT Security", q: "What happens if someone enters the wrong password 5 times in a row on a PBL workstation?", opt: { A: "The computer permanently deletes user files", B: "Nothing happens; unlimited tries are allowed", C: "The account is locked for 24 hours", D: "The account locks out automatically for 15 minutes" }, ans: "D", hint: "5 galat tries ke baad pandrah minute (15 min) ka auto lockout lagta hai.", explain: "Domain lockout threshold is 5 failed attempts with a 15-minute lockout duration." },
-      { id: "Q4", module: "IT Security", q: "What should you do every time you step away from your desk, and after how much idle time does the PBL corporate screensaver auto-lock?", opt: { A: "Only turn off the monitor; auto-lock is 30 minutes", B: "Press Win + L immediately; auto-lock triggers after 3 minutes", C: "Close Edge browser; no auto-lock is configured", D: "Ask the person next to you to keep watching; auto-lock is 1 hour" }, ans: "B", hint: "Seat chhodte hi manual lock key dabao — system khud bhi sirf teen minute idle rehne par lock ho jata hai.", explain: "Manual Win + L is mandatory; GPO also enforces a password-protected screensaver after 180 seconds (3 min)." },
-      { id: "Q5", module: "IT Security", q: "Under ISO/IEC 27001:2022, a teammate says their PC is slow and asks for your login password to finish an urgent German client batch. What should you do?", opt: { A: "Share it on WhatsApp and delete the message later", B: "Write it on a sticky note and give it only for one hour", C: "Politely refuse — never share passwords; ask them to contact IT/TL", D: "Let them use your ID after office hours" }, ans: "C", hint: "Password kisi ko bhi dena mana hai, chahe kitna bhi urgent kaam ya dost hi kyun na ho.", explain: "Shared credentials break accountability and violate ISO/IEC 27001:2022 (Annex A.5.17 — Authentication Information)." },
-      { id: "Q6", module: "Phishing & Browsing", q: "You receive an email claiming to be from 'IT Support' saying 'Your mailbox will close in 1 hour — click here and enter your password.' What is the right action?", opt: { A: "Enter your password quickly so work does not stop", B: "Do not click or reply — report it immediately to Team IT", C: "Forward it to all production colleagues to warn them", D: "Reply asking for their employee ID and password first" }, ans: "B", hint: "Jaldi aur darr dikhane wale password-maangne wale emails phishing hote hain — click mat karo, IT ko batao.", explain: "Urgent credential requests are classic phishing; always report to Team IT without clicking links." },
-      { id: "Q7", module: "Phishing & Browsing", q: "Which clue best helps you spot a phishing email pretending to be from a genuine company or client?", opt: { A: "Professional company logo in the footer", B: "Correct greeting with your first name", C: "Email sent during normal office hours", D: "Misspelled sender domain (e.g., panbusines-secure.com) and urgent pressure link" }, ans: "D", hint: "Asli logo fake ho sakta hai — hamesha sender ke '@' ke baad wale domain ki spelling check karo!", explain: "Attackers spoof logos, but misspelled sender domains and urgent links expose phishing attempts." },
-      { id: "Q8", module: "Phishing & Browsing", q: "You download a helper .exe or .bat file to Desktop or Downloads and try to run it, but Windows blocks it. Why?", opt: { A: "PBL security policy blocks portable executables/scripts from user folders to stop malware", B: "Your mouse or keyboard needs replacement", C: "Only files larger than 1 GB can run from Downloads", D: "Windows only allows .bat files on Sundays" }, ans: "A", hint: "Desktop/Downloads se .exe/.msi/.bat chalana malware rokne ke liye GPO se band kiya gaya hai.", explain: "Software Restriction Policy blocks .exe, .msi, .bat, .cmd, and .vbs in Desktop, Downloads, and Documents." },
-      { id: "Q9", module: "Phishing & Browsing", q: "Why are personal browser sign-in, sync, and saving passwords disabled in Microsoft Edge on PBL production PCs?", opt: { A: "Because Microsoft Edge cannot open websites when signed in", B: "To make the monitor brightness lower", C: "To prevent company/client credentials and data from syncing to personal cloud accounts", D: "To save electricity on the server room AC" }, ans: "C", hint: "Agar Edge mein personal account login ya password save hoga toh office data personal cloud mein chala jayega.", explain: "Edge hardening blocks personal sign-in, sync, and password manager saving to prevent credential/data leakage." },
-      { id: "Q10", module: "Phishing & Browsing", q: "While browsing for work, a website suddenly shows a popup saying 'Your PC is infected! Call this number or download FixNow.exe immediately.' What should you do?", opt: { A: "Call the phone number shown on the popup immediately", B: "Close the browser tab without clicking or downloading, and inform Team IT if it keeps appearing", C: "Download and run FixNow.exe to clean the computer", D: "Enter your Windows login password to verify your identity" }, ans: "B", hint: "Aise fake virus warning popup sirf darane aur malware download karwane ke liye aate hain — tab band karo, click mat karo!", explain: "Scareware popups trick users into installing malware or calling scammers; close the tab and alert Team IT if persistent." },
-      { id: "Q11", module: "GDPR & DLP", q: "While processing invoices or handwritten forms for European clients (Germany, Austria, Italy, Slovenia), which of the following counts as Personal Data under EU GDPR?", opt: { A: "Only a person's full name (not email or phone)", B: "Only government passport numbers", C: "Public holiday calendars and weather reports", D: "Any information that can identify a living person (name, address, email, phone, bank/ID details)" }, ans: "D", hint: "Aisi koi bhi jankari jisse kisi insaan ki pehchan ho sake (naam, pata, phone, email, bank) GDPR mein Personal Data hai.", explain: "EU GDPR protects any direct or indirect identifier tied to a natural person." },
-      { id: "Q12", module: "GDPR & DLP", q: "Where MUST you store official work files on PBL workstations?", opt: { A: "Only on the authorized Company Server (P: Drive / Production Share)", B: "Personal OneDrive or Google Drive for easy backup", C: "Local Desktop folder so you can find it fast", D: "Your personal USB pen drive" }, ans: "A", hint: "OneDrive, Google Drive aur USB sab blocked hain — office ka data sirf Company Server (P: Drive) par hi rakho!", explain: "Only the Company Server (P: Drive / Production Share) is approved; OneDrive, cloud drives, and USB storage are blocked." },
-      { id: "Q13", module: "GDPR & DLP", q: "Which of these actions is a strict DLP (Data Loss Prevention) violation at PBL?", opt: { A: "Opening PBL Connect (pblconnect.local) in Edge", B: "Accessing authorized Citrix / GDP-207 work portals", C: "Sending client invoice data via WhatsApp Web, WeTransfer, personal email, or USB drive", D: "Reporting a hardware issue to Team IT" }, ans: "C", hint: "Client ka data WhatsApp, personal email, cloud upload ya USB se bahar bhejna sabse bada violation hai.", explain: "Removable storage, WhatsApp Web, Telegram Web, WeTransfer, and personal cloud drives are blocked under DLP controls." },
-      { id: "Q14", module: "GDPR & DLP", q: "What does PBL's ISO/IEC 27001:2022 Clean Desk & Clean Screen policy require during breaks and at shift end?", opt: { A: "Wipe dust off the desk daily and keep a plant", B: "Lock the screen and secure/remove any printed or sensitive client documents from open view", C: "Leave handwritten forms open so the next shift can read them immediately", D: "Never drink water inside the office" }, ans: "B", hint: "Desk par koi sensitive paper khula na chhodo aur screen lock karke utho.", explain: "ISO/IEC 27001:2022 (Annex A.7.7 — Clear Desk and Clear Screen) prevents unauthorized viewing or loss of client data." },
-      { id: "Q15", module: "GDPR & DLP", q: "If an operator takes a photo of a client invoice or computer screen on their personal mobile phone to remember a German word or format, that is:", opt: { A: "Completely fine if deleted the next day", B: "Allowed during night shift only", C: "Allowed as long as the phone is on silent mode", D: "Strictly prohibited — it is a serious GDPR/security breach" }, ans: "D", hint: "Client ka screen ya paper personal phone se click karna (chahe baad mein delete kar do) data leak maana jata hai!", explain: "Capturing client data on personal devices bypasses all DLP controls and is a serious compliance violation." },
-      { id: "Q16", module: "POSH & Reporting", q: "What does POSH stand for under workplace compliance law in India?", opt: { A: "Prevention of Sexual Harassment", B: "Policy of Office Safety & Hygiene", C: "Protection of Server Hardware", D: "Polite Office Social Habits" }, ans: "A", hint: "Workplace par harassment rokne ke liye bane law ka poora naam.", explain: "POSH stands for Prevention of Sexual Harassment (of Women at Workplace Act)." },
-      { id: "Q17", module: "POSH & Reporting", q: "Which of the following is considered inappropriate workplace behavior under the POSH policy?", opt: { A: "Giving polite feedback about task accuracy", B: "Wishing colleagues good morning professionally", C: "Unwelcome jokes, suggestive comments, messages, or unwanted physical contact", D: "Inviting the full team to an official project meeting" }, ans: "C", hint: "Koi bhi mazaak, comment, message ya touch jo saamne wale ko uncomfortable kare, galat hai.", explain: "Zero tolerance applies to any unwelcome verbal, non-verbal, digital, or physical conduct." },
-      { id: "Q18", module: "POSH & Reporting", q: "If you experience or witness a POSH incident at the workplace, who should you report it to?", opt: { A: "Internal Committee (IC) / HR Department confidentially", B: "Post about it on Facebook or Instagram", C: "Ignore it and stay silent forever", D: "Discuss it only as gossip with outside friends" }, ans: "A", hint: "POSH mamla confidential tarike se seedha Internal Committee (IC) ya HR ko hi report karna chahiye.", explain: "Formal, confidential reporting to the IC or HR ensures fair investigation and protection." },
-      { id: "Q19", module: "POSH & Reporting", q: "You accidentally click a suspicious link, see an unusual popup, or suspect a data leak / malware on your PC. What must you do FIRST?", opt: { A: "Stay quiet and hope nobody notices", B: "Stop using it, do not try to hide it, and report immediately to Team IT", C: "Restart the PC five times and go home", D: "Post a screenshot in a personal WhatsApp group asking friends" }, ans: "B", hint: "Galti chhupane se risk badhta hai — turant kaam rok ke Team IT ko alert karo!", explain: "ISO/IEC 27001:2022 (Annex A.6.8 — Event Reporting) requires fast reporting to Team IT to contain damage early." },
-      { id: "Q20", module: "POSH & Reporting", q: "At Pan Business Lists Pvt. Ltd. (an ISO/IEC 27001:2022 certified company), who is responsible for IT security, GDPR compliance, and protecting client data?", opt: { A: "Only the IT Team", B: "Only the Security Guard at the main gate", C: "Only Senior Management & Team Leaders", D: "Every employee, team member, and manager equally" }, ans: "D", hint: "Security sirf IT ka kaam nahi hai — har ek employee ki zimmedari hai!", explain: "Under ISO/IEC 27001:2022 ISMS, information security and privacy compliance are every employee's responsibility." }
+      { id: "Q1", module: "IT Security", q: "What is the mandatory minimum password length and complexity requirement for domain accounts at PBL?", opt: { A: "6 characters, only lowercase letters", B: "8 characters, letters and numbers only", C: "10 characters with uppercase, lowercase, numbers & symbols", D: "12 characters using your name and birth year" }, hint: "PBL ki AD policy mein 8 nahi, usse zyada length aur 4 types ke characters (A-Z, a-z, 0-9, symbol) zaroori hain." },
+      { id: "Q2", module: "IT Security", q: "How often must standard employee passwords be changed, and how many previous passwords cannot be reused?", opt: { A: "Every 90 days; last 10 passwords cannot be reused", B: "Every 30 days; last 2 passwords cannot be reused", C: "Once a year; any old password can be reused", D: "Never expires; only change if forgotten" }, hint: "Teen mahine (90 din) mein change karna padta hai aur pichle das password repeat nahi kar sakte." },
+      { id: "Q3", module: "IT Security", q: "What happens if someone enters the wrong password 5 times in a row on a PBL workstation?", opt: { A: "The computer permanently deletes user files", B: "Nothing happens; unlimited tries are allowed", C: "The account is locked for 24 hours", D: "The account locks out automatically for 15 minutes" }, hint: "5 galat tries ke baad pandrah minute (15 min) ka auto lockout lagta hai." },
+      { id: "Q4", module: "IT Security", q: "What should you do every time you step away from your desk, and after how much idle time does the PBL corporate screensaver auto-lock?", opt: { A: "Only turn off the monitor; auto-lock is 30 minutes", B: "Press Win + L immediately; auto-lock triggers after 3 minutes", C: "Close Edge browser; no auto-lock is configured", D: "Ask the person next to you to keep watching; auto-lock is 1 hour" }, hint: "Seat chhodte hi manual lock key dabao — system khud bhi sirf teen minute idle rehne par lock ho jata hai." },
+      { id: "Q5", module: "IT Security", q: "Under ISO/IEC 27001:2022, a teammate says their PC is slow and asks for your login password to finish an urgent German client batch. What should you do?", opt: { A: "Share it on WhatsApp and delete the message later", B: "Write it on a sticky note and give it only for one hour", C: "Politely refuse — never share passwords; ask them to contact IT/TL", D: "Let them use your ID after office hours" }, hint: "Password kisi ko bhi dena mana hai, chahe kitna bhi urgent kaam ya dost hi kyun na ho." },
+      { id: "Q6", module: "Phishing & Browsing", q: "You receive an email claiming to be from 'IT Support' saying 'Your mailbox will close in 1 hour — click here and enter your password.' What is the right action?", opt: { A: "Enter your password quickly so work does not stop", B: "Do not click or reply — report it immediately to Team IT", C: "Forward it to all production colleagues to warn them", D: "Reply asking for their employee ID and password first" }, hint: "Jaldi aur darr dikhane wale password-maangne wale emails phishing hote hain — click mat karo, IT ko batao." },
+      { id: "Q7", module: "Phishing & Browsing", q: "Which clue best helps you spot a phishing email pretending to be from a genuine company or client?", opt: { A: "Professional company logo in the footer", B: "Correct greeting with your first name", C: "Email sent during normal office hours", D: "Misspelled sender domain (e.g., panbusines-secure.com) and urgent pressure link" }, hint: "Asli logo fake ho sakta hai — hamesha sender ke '@' ke baad wale domain ki spelling check karo!" },
+      { id: "Q8", module: "Phishing & Browsing", q: "You download a helper .exe or .bat file to Desktop or Downloads and try to run it, but Windows blocks it. Why?", opt: { A: "PBL security policy blocks portable executables/scripts from user folders to stop malware", B: "Your mouse or keyboard needs replacement", C: "Only files larger than 1 GB can run from Downloads", D: "Windows only allows .bat files on Sundays" }, hint: "Desktop/Downloads se .exe/.msi/.bat chalana malware rokne ke liye GPO se band kiya gaya hai." },
+      { id: "Q9", module: "Phishing & Browsing", q: "Why are personal browser sign-in, sync, and saving passwords disabled in Microsoft Edge on PBL production PCs?", opt: { A: "Because Microsoft Edge cannot open websites when signed in", B: "To make the monitor brightness lower", C: "To prevent company/client credentials and data from syncing to personal cloud accounts", D: "To save electricity on the server room AC" }, hint: "Agar Edge mein personal account login ya password save hoga toh office data personal cloud mein chala jayega." },
+      { id: "Q10", module: "Phishing & Browsing", q: "While browsing for work, a website suddenly shows a popup saying 'Your PC is infected! Call this number or download FixNow.exe immediately.' What should you do?", opt: { A: "Call the phone number shown on the popup immediately", B: "Close the browser tab without clicking or downloading, and inform Team IT if it keeps appearing", C: "Download and run FixNow.exe to clean the computer", D: "Enter your Windows login password to verify your identity" }, hint: "Aise fake virus warning popup sirf darane aur malware download karwane ke liye aate hain — tab band karo, click mat karo!" },
+      { id: "Q11", module: "GDPR & DLP", q: "While processing invoices or handwritten forms for European clients (Germany, Austria, Italy, Slovenia), which of the following counts as Personal Data under EU GDPR?", opt: { A: "Only a person's full name (not email or phone)", B: "Only government passport numbers", C: "Public holiday calendars and weather reports", D: "Any information that can identify a living person (name, address, email, phone, bank/ID details)" }, hint: "Aisi koi bhi jankari jisse kisi insaan ki pehchan ho sake (naam, pata, phone, email, bank) GDPR mein Personal Data hai." },
+      { id: "Q12", module: "GDPR & DLP", q: "Where MUST you store official work files on PBL workstations?", opt: { A: "Only on the authorized Company Server (P: Drive / Production Share)", B: "Personal OneDrive or Google Drive for easy backup", C: "Local Desktop folder so you can find it fast", D: "Your personal USB pen drive" }, hint: "OneDrive, Google Drive aur USB sab blocked hain — office ka data sirf Company Server (P: Drive) par hi rakho!" },
+      { id: "Q13", module: "GDPR & DLP", q: "Which of these actions is a strict DLP (Data Loss Prevention) violation at PBL?", opt: { A: "Opening PBL Connect (pblconnect.local) in Edge", B: "Accessing authorized Citrix / GDP-207 work portals", C: "Sending client invoice data via WhatsApp Web, WeTransfer, personal email, or USB drive", D: "Reporting a hardware issue to Team IT" }, hint: "Client ka data WhatsApp, personal email, cloud upload ya USB se bahar bhejna sabse bada violation hai." },
+      { id: "Q14", module: "GDPR & DLP", q: "What does PBL's ISO/IEC 27001:2022 Clean Desk & Clean Screen policy require during breaks and at shift end?", opt: { A: "Wipe dust off the desk daily and keep a plant", B: "Lock the screen and secure/remove any printed or sensitive client documents from open view", C: "Leave handwritten forms open so the next shift can read them immediately", D: "Never drink water inside the office" }, hint: "Desk par koi sensitive paper khula na chhodo aur screen lock karke utho." },
+      { id: "Q15", module: "GDPR & DLP", q: "If an operator takes a photo of a client invoice or computer screen on their personal mobile phone to remember a German word or format, that is:", opt: { A: "Completely fine if deleted the next day", B: "Allowed during night shift only", C: "Allowed as long as the phone is on silent mode", D: "Strictly prohibited — it is a serious GDPR/security breach" }, hint: "Client ka screen ya paper personal phone se click karna (chahe baad mein delete kar do) data leak maana jata hai!" },
+      { id: "Q16", module: "POSH & Reporting", q: "What does POSH stand for under workplace compliance law in India?", opt: { A: "Prevention of Sexual Harassment", B: "Policy of Office Safety & Hygiene", C: "Protection of Server Hardware", D: "Polite Office Social Habits" }, hint: "Workplace par harassment rokne ke liye bane law ka poora naam." },
+      { id: "Q17", module: "POSH & Reporting", q: "Which of the following is considered inappropriate workplace behavior under the POSH policy?", opt: { A: "Giving polite feedback about task accuracy", B: "Wishing colleagues good morning professionally", C: "Unwelcome jokes, suggestive comments, messages, or unwanted physical contact", D: "Inviting the full team to an official project meeting" }, hint: "Koi bhi mazaak, comment, message ya touch jo saamne wale ko uncomfortable kare, galat hai." },
+      { id: "Q18", module: "POSH & Reporting", q: "If you experience or witness a POSH incident at the workplace, who should you report it to?", opt: { A: "Internal Committee (IC) / HR Department confidentially", B: "Post about it on Facebook or Instagram", C: "Ignore it and stay silent forever", D: "Discuss it only as gossip with outside friends" }, hint: "POSH mamla confidential tarike se seedha Internal Committee (IC) ya HR ko hi report karna chahiye." },
+      { id: "Q19", module: "POSH & Reporting", q: "You accidentally click a suspicious link, see an unusual popup, or suspect a data leak / malware on your PC. What must you do FIRST?", opt: { A: "Stay quiet and hope nobody notices", B: "Stop using it, do not try to hide it, and report immediately to Team IT", C: "Restart the PC five times and go home", D: "Post a screenshot in a personal WhatsApp group asking friends" }, hint: "Galti chhupane se risk badhta hai — turant kaam rok ke Team IT ko alert karo!" },
+      { id: "Q20", module: "POSH & Reporting", q: "At Pan Business Lists Pvt. Ltd. (an ISO/IEC 27001:2022 certified company), who is responsible for IT security, GDPR compliance, and protecting client data?", opt: { A: "Only the IT Team", B: "Only the Security Guard at the main gate", C: "Only Senior Management & Team Leaders", D: "Every employee, team member, and manager equally" }, hint: "Security sirf IT ka kaam nahi hai — har ek employee ki zimmedari hai!" }
     ];
 
     const MODULES_ORDER = ["IT Security", "Phishing & Browsing", "GDPR & DLP", "POSH & Reporting"];
@@ -1279,8 +2017,13 @@
 
       const pfKey = String(selectedEmp.pfCode).toUpperCase().trim();
       const attemptNum = Number(attemptCounts[pfKey] || 0) + 1;
+      const initials = String(selectedEmp.fullName || "PB")
+        .trim().split(/\s+/).filter(Boolean).slice(0, 2)
+        .map(w => w[0].toUpperCase()).join("") || "PB";
+      document.getElementById("railAvatar").textContent = initials;
       document.getElementById("railName").textContent = selectedEmp.fullName;
-      document.getElementById("railMeta").textContent = `PF: ${selectedEmp.pfCode} • ${selectedEmp.location}`;
+      document.getElementById("railMeta").textContent = `PF: ${selectedEmp.pfCode}`;
+      document.getElementById("railBranch").textContent = selectedEmp.location;
       document.getElementById("railAttempt").textContent = `Attempt ${attemptNum} of ${MAX_ATTEMPTS}`;
       document.getElementById("switchWarn").classList.remove("show");
       document.getElementById("switchCount").textContent = "0";
@@ -1323,13 +2066,46 @@
         box.appendChild(b);
       });
       const count = Object.keys(answers).length;
+      const flagCnt = Object.values(flagged).filter(Boolean).length;
+      const leftCnt = Math.max(0, shuffledQs.length - count);
+      const pct = Math.round((count / shuffledQs.length) * 100);
       document.getElementById("ansCountText").textContent = `${count} / ${shuffledQs.length}`;
-      document.getElementById("progressFill").style.width = `${(count / shuffledQs.length) * 100}%`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("statDone").textContent = String(count);
+      document.getElementById("statFlag").textContent = String(flagCnt);
+      document.getElementById("statLeft").textContent = String(leftCnt);
     }
+
+    const MOD_VISUALS = {
+      "IT Security": {
+        cls: "mod-it",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>`
+      },
+      "Phishing & Browsing": {
+        cls: "mod-phish",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path><path d="m22 8-10 6L2 8"></path></svg>`
+      },
+      "GDPR & DLP": {
+        cls: "mod-dlp",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path><path d="m9 12 2 2 4-4"></path></svg>`
+      },
+      "POSH & Reporting": {
+        cls: "mod-posh",
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>`
+      }
+    };
 
     function renderQuestion() {
       const q = shuffledQs[currentQIdx];
+      const mv = MOD_VISUALS[q.module] || MOD_VISUALS["IT Security"];
+
+      // Dynamic module accent theme & top step progress bar
+      document.getElementById("examMain").className = `card exam-main ${mv.cls}`;
+      document.getElementById("examStepFill").style.width = `${((currentQIdx + 1) / shuffledQs.length) * 100}%`;
+      document.getElementById("qModIcon").innerHTML = mv.svg;
       document.getElementById("qModuleChip").textContent = `Question ${currentQIdx + 1} of ${shuffledQs.length} • ${q.module}`;
+      document.getElementById("qWaterNum").textContent = `Q${currentQIdx + 1}`;
       document.getElementById("qPrompt").textContent = q.q;
 
       const hBox = document.getElementById("hintBox");
@@ -1347,9 +2123,16 @@
       const list = document.getElementById("optionsList");
       list.innerHTML = "";
       q.shuffledOpts.forEach((optObj, idx) => {
+        const isSel = answers[q.id] === optObj.origKey;
         const card = document.createElement("div");
-        card.className = "opt-card" + (answers[q.id] === optObj.origKey ? " selected" : "");
-        card.innerHTML = `<span class="opt-key">${VISUAL_KEYS[idx]}</span><span class="opt-text">${esc(optObj.text)}</span>`;
+        card.className = "opt-card" + (isSel ? " selected" : "");
+        card.innerHTML = `
+          <span class="opt-key">${VISUAL_KEYS[idx]}</span>
+          <span class="opt-text">${esc(optObj.text)}</span>
+          <span class="opt-right">
+            <span class="opt-num-hint">${idx + 1}</span>
+            <span class="opt-radio">${isSel ? "✓" : ""}</span>
+          </span>`;
         card.onclick = () => selectOption(q.id, optObj.origKey);
         list.appendChild(card);
       });
@@ -1514,24 +2297,30 @@
       gc.style.strokeDashoffset = "452.4";
       setTimeout(() => { gc.style.strokeDashoffset = String(452.4 * (1 - pctNum / 100)); }, 80);
 
-      document.getElementById("resHeadline").textContent = isPass ? "Congratulations!" : "Almost There!";
+      const scoreNum = Number(serverRes.scoreNum);
+      const isMaxedOut = !isPass && attemptNo >= MAX_ATTEMPTS;
+      let headline = "Congratulations!";
+      if (!isPass) {
+        if (isMaxedOut) headline = "Attempts Exhausted";
+        else if (!isNaN(scoreNum) && scoreNum >= PASS_MARK - 3) headline = "Almost There!";
+        else headline = "Please Revise & Retry";
+      }
+      document.getElementById("resHeadline").textContent = headline;
       document.getElementById("resSub").textContent = isPass
         ? `Saved as Attempt #${attemptNo} • Record ID: ${serverRes.recordId}`
-        : `You need ${PASS_MARK}/20 (75%) to pass. Attempt ${attemptNo} of ${MAX_ATTEMPTS} recorded.`;
+        : (isMaxedOut
+            ? `Score ${serverRes.score} (${serverRes.percentage}). All ${MAX_ATTEMPTS} attempts used — contact HR / Team IT.`
+            : `You need ${PASS_MARK}/20 (75%) to pass. Attempt ${attemptNo} of ${MAX_ATTEMPTS} recorded.`);
 
-      // Module Breakdown Bars
-      const modStats = {};
-      MODULES_ORDER.forEach(m => modStats[m] = { c: 0, t: 0 });
-      QUESTION_BANK.forEach(q => {
-        modStats[q.module].t++;
-        if (answers[q.id] === q.ans) modStats[q.module].c++;
-      });
-      document.getElementById("modBars").innerHTML = MODULES_ORDER.map(m => {
-        const s = modStats[m];
-        const w = Math.round((s.c / s.t) * 100);
+      // Module Breakdown Bars (Computed strictly server-side)
+      const serverMods = Array.isArray(serverRes.moduleStats) ? serverRes.moduleStats : [];
+      document.getElementById("modBars").innerHTML = serverMods.map(s => {
+        const c = Number(s.correct) || 0;
+        const t = Number(s.total) || 1;
+        const w = Math.round((c / t) * 100);
         const col = w >= 80 ? "#059669" : (w >= 60 ? "#d97706" : "#dc2626");
         return `<div class="mb-row">
-          <div class="mb-lbl"><span>${esc(m)}</span><span>${s.c}/${s.t} (${w}%)</span></div>
+          <div class="mb-lbl"><span>${esc(s.module)}</span><span>${c}/${t} (${w}%)</span></div>
           <div class="mb-track"><div class="mb-fill" style="width:${w}%;background:${col};"></div></div>
         </div>`;
       }).join("");
@@ -1557,25 +2346,65 @@
         certFrame.style.display = "none";
         const canRetry = attemptNo < MAX_ATTEMPTS;
         actions.innerHTML = `
-          ${canRetry ? `<button type="button" class="btn btn-primary btn-block" onclick="retryAfterFail(${attemptNo})">🔁 Review &amp; Retry (Attempt ${attemptNo + 1}/${MAX_ATTEMPTS})</button>` : `<div class="email-note" style="color:#991b1b;background:#fef2f2;border-color:#fecaca;">Max ${MAX_ATTEMPTS} attempts reached. Please contact HR / Team IT.</div>`}
-          ${serverRes.viewPaperUrl ? `<a class="btn btn-secondary btn-block" href="${esc(serverRes.viewPaperUrl)}" target="_blank">🔍 Open Official Answer Sheet</a>` : ""}
+          ${canRetry ? `<button type="button" class="btn btn-primary btn-block" onclick="retryAfterFail(${attemptNo})">🔁 Review Briefing &amp; Retry (Attempt ${attemptNo + 1}/${MAX_ATTEMPTS})</button>` : `<div class="email-note" style="color:#991b1b;background:#fef2f2;border-color:#fecaca;">Max ${MAX_ATTEMPTS} attempts reached. Please contact HR / Team IT for a refresher &amp; re-test.</div>`}
           <button type="button" class="btn btn-secondary btn-block" onclick="location.reload()">&larr; Back to Start</button>`;
       }
 
-      // Answer Review (Wrong answers shown first!)
+      // Answer Review: FULL answers ONLY after PASS; topic-only revision guide on FAIL
       const reviewCard = document.getElementById("reviewCard");
-      reviewCard.style.display = "block";
-      const ordered = QUESTION_BANK.slice().sort((a, b) => Number(answers[a.id] === a.ans) - Number(answers[b.id] === b.ans));
-      document.getElementById("reviewList").innerHTML = ordered.map(q => {
-        const uKey = answers[q.id] || "NA";
-        const isOk = uKey === q.ans;
-        return `<div class="rev-item ${isOk ? "ok" : ""}">
-          <div class="rev-q">${isOk ? "✅" : "❌"} ${q.id} (${esc(q.module)}): ${esc(q.q)}</div>
-          <div><strong>Your Answer:</strong> ${uKey === "NA" ? "Skipped" : esc(q.opt[uKey])}</div>
-          ${isOk ? "" : `<div style="color:#065f46;font-weight:700;"><strong>Correct Answer:</strong> ${esc(q.opt[q.ans])}</div>`}
-          <div class="rev-exp">📘 ${esc(q.explain)}</div>
-        </div>`;
-      }).join("");
+      const reviewTitle = reviewCard.querySelector("h3");
+      const reviewList = document.getElementById("reviewList");
+
+      if (isPass) {
+        const reviewItems = Array.isArray(serverRes.review) ? serverRes.review : [];
+        if (reviewItems.length) {
+          reviewCard.style.display = "block";
+          if (reviewTitle) reviewTitle.textContent = "📋 Answer Review & Policy Explanations";
+          const ordered = reviewItems.slice().sort((a, b) => Number(Boolean(a.isCorrect)) - Number(Boolean(b.isCorrect)));
+          reviewList.innerHTML = ordered.map(item => {
+            const isOk = Boolean(item.isCorrect);
+            const uKey = item.userAns || "NA";
+            const opts = item.opt || {};
+            return `<div class="rev-item ${isOk ? "ok" : ""}">
+              <div class="rev-q">${isOk ? "✅" : "❌"} ${esc(item.id)} (${esc(item.module)}): ${esc(item.q)}</div>
+              <div><strong>Your Answer:</strong> ${uKey === "NA" ? "Skipped" : esc(opts[uKey] || uKey)}</div>
+              ${isOk ? "" : `<div style="color:#065f46;font-weight:700;"><strong>Correct Answer:</strong> ${esc(opts[item.correctAns] || item.correctAns)}</div>`}
+              <div class="rev-exp">📘 ${esc(item.explain || "")}</div>
+            </div>`;
+          }).join("");
+        } else {
+          reviewCard.style.display = "none";
+        }
+      } else {
+        const MODULE_GUIDE = {
+          "IT Security": "Revise Module 1: Password length/complexity, 90-day expiry, 5-try lockout, manual Win + L, 3-min auto-lock & never sharing passwords.",
+          "Phishing & Browsing": "Revise Module 2: Sender domain checks, urgent fake emails, scareware popups, blocked .exe/.bat scripts & Edge sign-in/sync rules.",
+          "GDPR & DLP": "Revise Module 3: Personal Data definitions, approved Company Server (P: Drive ONLY), blocked cloud/USB/WhatsApp, Clean Desk & no mobile photos.",
+          "POSH & Reporting": "Revise Module 4: POSH meaning & zero tolerance, confidential IC/HR reporting, fast incident alerts to Team IT & shared security duty."
+        };
+        const weakMods = Array.isArray(serverRes.weakModules) && serverRes.weakModules.length
+          ? serverRes.weakModules
+          : (Array.isArray(serverRes.moduleStats) ? serverRes.moduleStats.filter(m => Number(m.correct) < Number(m.total)) : []);
+
+        reviewCard.style.display = "block";
+        if (reviewTitle) reviewTitle.textContent = "📚 Topics to Revise Before Your Next Attempt";
+        const lockNote = `
+          <div style="background:var(--warn-soft);border:1px solid var(--warn-border);border-left:4px solid var(--warn);border-radius:9px;padding:12px 14px;margin-bottom:12px;font-size:12.5px;font-weight:600;color:#92400e;line-height:1.45;">
+            🔒 Exact answer keys &amp; the official answer sheet are <strong>hidden until you pass</strong> to ensure fair compliance assessment. Review the weak modules below and read Step 2 carefully before retrying!
+          </div>`;
+        const cards = weakMods.map(m => {
+          const pct = Number(m.pct != null ? m.pct : Math.round(((Number(m.correct) || 0) / (Number(m.total) || 1)) * 100));
+          const col = pct >= 60 ? "var(--warn)" : "var(--bad)";
+          return `<div class="rev-item" style="border-left-color:${col};">
+            <div class="rev-q" style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
+              <span>${esc(m.module)}</span>
+              <span style="color:${col};font-weight:900;">${Number(m.correct) || 0} / ${Number(m.total) || 0} (${pct}%)</span>
+            </div>
+            <div class="rev-exp" style="font-size:12px;">📘 ${esc(MODULE_GUIDE[m.module] || "Review this module in Step 2: Policy Briefing.")}</div>
+          </div>`;
+        }).join("");
+        reviewList.innerHTML = lockNote + (cards || `<div class="rev-item ok"><div class="rev-q">Check your module scores on the left and review Step 2 before retrying.</div></div>`);
+      }
 
       setActiveStage(4);
     }
